@@ -113,7 +113,11 @@
                                 <!--Tipo do projeto-->
                                 <span>Contabilidade App</span>
                                 <!--Descrição do projeto-->
-                                <p>Site e aplicativo onde os clientes acessam seus dados e PDFs, com uma API para organização automática e envio autônomo de documentos.</p>
+                                <p>Sistema completo de gestão documental para contabilidade com arquitetura REST. Backend escalável com API robusta, processamento assíncrono de documentos, autenticação JWT e integração multi-sistema. Hospedado em AWS com alta disponibilidade.</p>
+                                <div style="margin-top: 8px; font-size: 0.85rem; color: #a0a0a0;">
+                                    <strong>Impacto:</strong> 15+ horas economizadas/semana | 0 documentos perdidos<br>
+                                    <strong>Arquitetura:</strong> MVC/REST | Deploy: AWS
+                                </div>
                             </div>
                             <div class="cta-project">
                                 <div class="tag-project">
@@ -123,6 +127,7 @@
                                     <i class="fab fa-java"></i>
                                     <i class="fab fa-node"></i>
                                     <i class="fas fa-mobile-alt"></i>
+                                    <i class="fab fa-aws"></i>
                                 </div>
                                 <div class="btn-project">
                                     <a href="https://enviossdocss.flutterflow.app/login" target="_blank">Acesse o site</a>
@@ -138,28 +143,82 @@
 
                         <div class="content-card">
                             <div class="text-project">
-                                <h2>ChatFlow</h2>
-                                <span>IA</span>
-                                <p>ChatFlow é uma plataforma que integra inteligência artificial ao WhatsApp, automatizando respostas e otimizando a comunicação para empresas e profissionais.</p>
+                                <h2>UaiViu</h2>
+                                <span>IA & WhatsApp Integration</span>
+                                <p>Plataforma SaaS que integra IA ao WhatsApp com arquitetura de microserviços. Sistema de webhooks para sincronização em tempo real, queue de mensagens, cache inteligente e processamento de linguagem natural. Infraestrutura escalável em AWS com Docker.</p>
+                                <div style="margin-top: 8px; font-size: 0.85rem; color: #a0a0a0;">
+                                    <strong>Features:</strong> Webhooks tempo real | Queue de mensagens | Rate limiting<br>
+                                    <strong>Stack:</strong> Node.js, Java, Vue.js, Docker | Deploy: AWS
+                                </div>
                             </div>
                             <div class="cta-project">
                                 <div class="tag-project">
                                     <i class="fab fa-html5"></i>
                                     <i class="fab fa-css3-alt"></i>
-                                    <i class="fab fa-js"></i>            
+                                    <i class="fab fa-js"></i>
                                     <i class="fab fa-java"></i>
                                     <i class="fab fa-node"></i>
-                                    <i class="fab fa-docker"></i> 
-                                    <i class="fab fa-vuejs"></i>       
+                                    <i class="fab fa-docker"></i>
+                                    <i class="fab fa-vuejs"></i>
+                                    <i class="fab fa-aws"></i>
                                 </div>
                                 <div class="btn-project">
-                                    <a href="" target="_blank">Em Atualização</a>
+                                    <a href="https://app.uaiviu.com.br/login" target="_blank">Acesse o site</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!--Card Projeto 2-->
+                    <!--Card Projeto 2 - Rails-->
                     <div class="card-project" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="img-project" style="position: relative; background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 50%, #CC0000 100%); display: flex; align-items: center; justify-content: center; min-height: 250px; overflow: hidden;">
+                            <!-- Padrão de fundo sutil -->
+                            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px);"></div>
+
+                            <!-- Ícone Ruby centralizado -->
+                            <div style="position: relative; text-align: center; z-index: 2;">
+                                <i class="fas fa-gem" style="font-size: 4rem; color: #CC0000; margin-bottom: 16px; filter: drop-shadow(0 0 20px rgba(204,0,0,0.5));"></i>
+                                <h3 style="color: #fff; font-size: 2rem; font-weight: bold; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">ValidaBR</h3>
+                                <p style="color: #ccc; font-size: 0.9rem; margin-top: 8px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Ruby on Rails API</p>
+                            </div>
+
+                            <!-- Efeito de código em background -->
+                            <div style="position: absolute; top: 20px; left: 20px; font-family: 'Courier New', monospace; font-size: 0.7rem; color: rgba(255,255,255,0.2); line-height: 1.4;">
+                                GET /api/v1/cpf/validate<br>
+                                POST /api/v1/cnpj/validate<br>
+                                GET /api/v1/cep/:cep
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="text-project">
+                                <h2>ValidaBR API</h2>
+                                <span>Ruby on Rails - RESTful API</span>
+                                <p>API RESTful para validação e consulta de dados brasileiros. Valida CPF/CNPJ, consulta CEPs com integração ViaCEP, cache inteligente com Redis para otimização, rate limiting e testes automatizados com RSpec. Arquitetura MVC escalável.</p>
+                                <div style="margin-top: 8px; font-size: 0.85rem; color: #a0a0a0;">
+                                    <strong>Features:</strong> Validação CPF/CNPJ | Consulta CEP | Cache Redis | Rate Limiting<br>
+                                    <strong>Stack:</strong> Ruby on Rails 7, PostgreSQL, Redis, RSpec, Docker
+                                </div>
+                            </div>
+                            <div class="cta-project">
+                                <div class="tag-project">
+                                    <i class="fas fa-gem" title="Ruby"></i>
+                                    <i class="fas fa-database" title="PostgreSQL"></i>
+                                    <i class="fab fa-docker" title="Docker"></i>
+                                    <i class="fas fa-server" title="Redis"></i>
+                                    <i class="fas fa-check-circle" title="Testes"></i>
+                                </div>
+                                <div class="btn-project">
+                                    <a href="https://wa.me/5537991470016?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20o%20c%C3%B3digo%20da%20ValidaBR%20API" target="_blank" style="background: #25D366;">
+                                        <i class="fab fa-whatsapp" style="margin-right: 5px;"></i>Solicitar Código
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Card Projeto 2 - Rails-->
+
+                    <!--Card Projeto 3-->
+                    <div class="card-project" data-aos="zoom-in" data-aos-delay="250">
                         <div class="img-project">
                             <img src="assets/image/dnotas.png" alt="Dnotas">
                         </div>
@@ -167,9 +226,12 @@
                         <div class="content-card">
                             <div class="text-project">
                                 <h2>Dnotas</h2>
-                                <span>Startup</span>
-                                <p>Desenvolvido para oferecer um serviço unico, o site reflete a essência da
-                                    startup com design intuitivo e explicativo sobre os serviços da Dnotas .</p>
+                                <span>Startup - Landing Page</span>
+                                <p>Site institucional moderno desenvolvido para startup de serviços fiscais. Design responsivo, otimizado para SEO e conversão, com foco em UX/UI intuitivo. Implementação de animações suaves e carregamento otimizado.</p>
+                                <div style="margin-top: 8px; font-size: 0.85rem; color: #a0a0a0;">
+                                    <strong>Features:</strong> Design responsivo | SEO otimizado | Performance 95+<br>
+                                    <strong>Stack:</strong> HTML5, CSS3, JavaScript
+                                </div>
                             </div>
                             <div class="cta-project">
                                 <div class="tag-project">
@@ -183,12 +245,8 @@
                             </div>
                         </div>
                     </div>
-                    <!--Card Projeto 2-->
-                    <!--Card Projeto 3-->
-                    
                     <!--Card Projeto 3-->
 
-                    
         <div class="chevron-down">
             <img src="assets/image/scroll-icon.png" alt="image">
         </div>
