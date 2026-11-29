@@ -84,6 +84,7 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua
 
 ## 7. Publicação
 
-- [ ] Domínio **wmnoir.com** — verificar disponibilidade e comprar.
-- [ ] Escolher onde publicar (ver `docs/ARQUITETURA.md`, seção "Publicação").
-- [ ] Nada foi publicado nem enviado ao GitHub. A versão pública antiga continua no ar, intacta.
+- [x] Domínio **wmnoir.com.br** comprado no Registro.br.
+- [ ] GitHub → *Settings → Pages*: Source **GitHub Actions** e Custom domain **wmnoir.com.br**.
+- [ ] Registro.br: registros A e CNAME (tabela em `docs/ARQUITETURA.md`, seção "Publicação").
+- [ ] Depois que o DNS propagar: marcar **Enforce HTTPS** no GitHub.

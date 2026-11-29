@@ -128,18 +128,40 @@ A estrutura de dados está em `src/data/journal.ts` (volume, edição, data, cap
 projetos). Quando houver a primeira edição: criar `src/pages/journal/index.astro` e
 `src/pages/journal/[issue].astro`. A Home pode então receber a capa da edição atual.
 
-## Publicação
+## Publicação — wmnoir.com.br no GitHub Pages
 
-O site gera arquivos estáticos em `dist/`. Opções:
+Hospedagem: **GitHub Pages** do próprio repositório (grátis, HTTPS automático).
+Domínio: **wmnoir.com.br**, registrado no **Registro.br**, usando os DNS do próprio Registro.br.
 
-- **GitHub Pages (repositório atual)** — já existe o workflow `.github/workflows/deploy.yml`,
-  disparado **apenas manualmente** (Actions → Deploy → Run workflow). Antes, em
-  *Settings → Pages*, mudar a fonte para "GitHub Actions". Sem domínio próprio, defina a
-  variável `BASE_PATH=/Meu-Site` e `SITE_URL=https://uiwill.github.io`.
-- **Domínio próprio (wmnoir.com)** — Cloudflare Pages, Netlify ou Vercel: comando
-  `npm run build`, pasta `dist`. Com domínio próprio, `BASE_PATH` fica `/` (padrão).
+**Como funciona:** cada `git push` na branch `main` dispara `.github/workflows/deploy.yml`,
+que roda `npm run build` e publica a pasta `dist/`. Para atualizar o site basta editar,
+commitar e dar push na `main`.
 
-Nada foi publicado. A versão pública atual (site antigo na branch `main`) continua intacta.
+**Configuração (uma vez só):**
+
+1. GitHub → repositório → *Settings → Pages* → *Build and deployment* → **Source: GitHub Actions**.
+2. Mesma tela → **Custom domain: `wmnoir.com.br`** → *Save*. Depois que o DNS propagar,
+   marcar **Enforce HTTPS**.
+3. Registro.br → domínio → **Configurar endereçamento → Modo avançado** (sem trocar os
+   servidores DNS) → entradas:
+
+| Tipo | Nome | Dados |
+| --- | --- | --- |
+| A | *(vazio)* | 185.199.108.153 |
+| A | *(vazio)* | 185.199.109.153 |
+| A | *(vazio)* | 185.199.110.153 |
+| A | *(vazio)* | 185.199.111.153 |
+| CNAME | www | uiwill.github.io |
+
+Opcional (IPv6): AAAA com 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 e
+2606:50c0:8003::153. Opcional (segurança): verificar o domínio em *GitHub → Settings (da
+conta) → Pages → Add a domain*, que pede um registro TXT.
+
+O arquivo `public/CNAME` existe por compatibilidade; com publicação via Actions, o domínio
+vale pelo que está configurado em *Settings → Pages*.
+
+**Outra hospedagem** (Cloudflare Pages, Netlify, Vercel): comando `npm run build`, pasta `dist`,
+variável `SITE_URL=https://wmnoir.com.br`.
 
 ## Qualidade medida (build de produção, Lighthouse 12, 29/11/2026, com fotos e vídeo)
 
