@@ -4,6 +4,7 @@ import { initMenu } from './menu';
 import { initCursor } from './cursor';
 import { initLightbox } from './lightbox';
 import { playIntro } from './intro';
+import { initAutoVideos } from './video';
 
 declare global {
   interface Window {
@@ -22,6 +23,7 @@ function initMarquees() {
 initMenu();
 initCursor();
 initLightbox();
+initAutoVideos();
 initMarquees();
 playIntro(() => {
   initMotion().finally(() => (window.__noirReady = true));

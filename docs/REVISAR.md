@@ -14,7 +14,7 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua
 | Home — capa | só tipográfica (sem fotos, a pedido) |
 | Home — card Digital | setup em preto e branco (dois monitores e teclado) |
 | Editorial — Film 001 "The Ride." | vídeo da moto (topo da página) |
-| Home — card Editorial | autorretrato em luz vermelha (chapéu no rosto) |
+| Home — card Editorial | **vídeo da moto** rodando (com botão de pausa) |
 | Editorial — Ensaio 001 "After Hours." | moto à noite, sinuca, luz vermelha, chapéu, lua, caveira, boxe |
 | Editorial — Ensaio 002 "The Art of Being Undefined." | moto no céu carregado, muro de pedra, aquário, capacete, pasto, barco |
 | Editorial — folha de contato | 12 quadros; círculo vermelho na blusa vermelha (5A, meio da 2ª fileira) e X vermelho na caveira (3A, topo da última coluna) |

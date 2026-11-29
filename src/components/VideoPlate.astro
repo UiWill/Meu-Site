@@ -56,7 +56,8 @@ const posterImg = await getImage({ src: poster, format: 'webp', width: poster.wi
       if (!userPaused) video.play().catch(sync);
     };
 
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? tryPlay() : video.pause())).observe(video);
+    // Observa o <figure> (fora da máscara de revelação, cujo clip-path confunde o observer).
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? tryPlay() : video.pause())).observe(root);
     video.addEventListener('play', sync);
     video.addEventListener('pause', sync);
     toggle.addEventListener('click', () => {

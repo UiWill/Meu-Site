@@ -6,18 +6,18 @@
  * filosofia NOIR → footer.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import SectionHeading from '@/components/SectionHeading.astro';
 import EditorialCard from '@/components/EditorialCard.astro';
 import Marquee from '@/components/Marquee.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
-import { photos } from '@/data/photos';
+import { photos, heroVideo } from '@/data/photos';
 
 import { site } from '@/config/site';
 import { url } from '@/lib/url';
 
-const editorialCover = photos.redMask;
+const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width: heroVideo.poster.width, quality: 85 });
 const digitalCover = photos.setup;
 ---
 
@@ -53,9 +53,17 @@ const digitalCover = photos.setup;
     <SectionHeading index="01 — 04" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
 
     <div class="index-grid">
-      <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" cursor="Ver ensaios">
-        <Image src={editorialCover.src} alt={editorialCover.alt} widths={[400, 640, editorialCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${editorialCover.focus}`} quality={84} />
-      </EditorialCard>
+      <div class="ecard-wrap" data-video-root>
+        <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" cursor="Ver ensaios">
+          <video id="editorial-film" class="card-video" muted loop playsinline preload="metadata" poster={filmPoster.src} width={heroVideo.poster.width} height={heroVideo.poster.height} aria-hidden="true" tabindex="-1" data-autoplay>
+            <source src={url(heroVideo.webm)} type="video/webm" />
+            <source src={url(heroVideo.mp4)} type="video/mp4" />
+          </video>
+        </EditorialCard>
+        <button type="button" class="card-video-toggle" data-video-toggle aria-controls="editorial-film" aria-pressed="false">
+          <span class="card-video-icon" aria-hidden="true"></span><span class="sr-only">Pausar ou tocar o vídeo do Editorial</span>
+        </button>
+      </div>
       <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" cursor="Portfólio" delay={0.1}>
         <Image src={digitalCover.src} alt={digitalCover.alt} widths={[400, digitalCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${digitalCover.focus}`} quality={86} />
       </EditorialCard>
@@ -68,28 +76,6 @@ const digitalCover = photos.setup;
         <Crown label={false} />
       </EditorialCard>
     </div>
-  </section>
-
-  <!-- ====================== NOW ====================== -->
-  <section class="now container" aria-label="Agora">
-    <dl class="now-list" data-stagger>
-      <div>
-        <dt class="meta">Now</dt>
-        <dd>Desenvolvedor de software</dd>
-      </div>
-      <div>
-        <dt class="meta">Building</dt>
-        <dd><a class="link-u" href={url('/projects/hollow-crown')}>Hollow Crown</a></dd>
-      </div>
-      <div>
-        <dt class="meta">Based in</dt>
-        <dd>Minas Gerais, Brasil</dd>
-      </div>
-      <div>
-        <dt class="meta">For recruiters</dt>
-        <dd><a class="link-u" href={url('/dev')}>Portfólio & currículo ↗</a></dd>
-      </div>
-    </dl>
   </section>
 
   <Marquee items={['The Art of Irreverence', 'Technology', 'Fashion', 'Art', 'Identity']} />
@@ -230,28 +216,44 @@ const digitalCover = photos.setup;
       var(--c-paper);
   }
 
-  /* ---------- Now ---------- */
-  .now {
-    padding-bottom: clamp(3rem, 7vw, 6rem);
+  /* ---------- Vídeo no card Editorial ---------- */
+  .ecard-wrap {
+    position: relative;
   }
-  .now-list {
+  .card-video {
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+  .card-video-toggle {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--c-line);
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: var(--c-ivory);
+    backdrop-filter: blur(6px);
+    transition: background-color var(--d-fast) ease;
   }
-  .now-list > div {
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.25rem 1.25rem 1.25rem 0;
+  .card-video-toggle:hover {
+    background: var(--c-wine);
   }
-  .now-list > div + div {
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--c-line);
+  .card-video-icon {
+    width: 8px;
+    height: 10px;
+    border-inline: 2px solid currentColor;
   }
-  .now-list dd {
-    font-family: var(--f-display);
-    font-size: var(--t-h4);
-    line-height: 1.2;
+  .card-video-toggle[aria-pressed='true'] .card-video-icon {
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border: 0;
+    border-left: 9px solid currentColor;
+    border-block: 6px solid transparent;
   }
 
   /* ---------- Philosophy ---------- */
@@ -284,18 +286,6 @@ const digitalCover = photos.setup;
   }
 
   /* ---------- Responsivo ---------- */
-  @media (max-width: 900px) {
-    .now-list {
-      grid-template-columns: 1fr 1fr;
-    }
-    .now-list > div:nth-child(3) {
-      padding-left: 0;
-      border-left: 0;
-    }
-    .now-list > div:nth-child(n + 3) {
-      border-top: 1px solid var(--c-line);
-    }
-  }
   @media (max-width: 640px) {
     .index-grid {
       grid-template-columns: 1fr;
