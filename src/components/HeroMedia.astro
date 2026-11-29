@@ -1,0 +1,139 @@
+---
+/**
+ * Mídia principal da Home — tríptico editorial: foto | VÍDEO | foto.
+ * As fotos e o vídeo são verticais (celular); lado a lado, formam uma grande imagem
+ * horizontal sem ampliar nenhum arquivo além da resolução original.
+ *  - desktop (≥ 900 px): três painéis
+ *  - tablet: vídeo + uma foto
+ *  - celular: só o vídeo, em 4:5
+ * O vídeo só toca com movimento permitido e sem "economia de dados"; tem botão de pausa
+ * e pausa sozinho fora da tela.
+ */
+import { Image, getImage } from 'astro:assets';
+import { photos, heroVideo } from '@/data/photos';
+import { url } from '@/lib/url';
+
+const poster = await getImage({ src: heroVideo.poster, format: 'webp', width: heroVideo.poster.width, quality: 85 });
+const left = photos.redSpotlight;
+const right = photos.motoNight;
+---
+
+<div class="hero-media">
+  <figure class="hm-panel hm-left" data-reveal="image" data-immediate data-delay="0.55">
+    <Image src={left.src} alt={left.alt} widths={[360, 540, left.src.width]} sizes="(min-width: 900px) 31vw, 1px" style={`object-position:${left.focus}`} loading="lazy" quality={84} />
+  </figure>
+
+  <figure class="hm-panel hm-main" data-reveal="image" data-immediate data-delay="0.4">
+    <video
+      class="hm-video"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={poster.src}
+      width={heroVideo.poster.width}
+      height={heroVideo.poster.height}
+      aria-label={heroVideo.label}
+      data-hero-video
+    >
+      <source src={url(heroVideo.webm)} type="video/webm" />
+      <source src={url(heroVideo.mp4)} type="video/mp4" />
+    </video>
+  </figure>
+
+  <figure class="hm-panel hm-right" data-reveal="image" data-immediate data-delay="0.7">
+    <Image src={right.src} alt={right.alt} widths={[360, 540, right.src.width]} sizes="(min-width: 640px) 31vw, 1px" style={`object-position:${right.focus}`} loading="lazy" quality={84} />
+  </figure>
+</div>
+
+<script>
+  import { prefersReducedMotion } from '@/scripts/tokens';
+
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+  type NavConnection = { saveData?: boolean };
+  const saveData = (navigator as Navigator & { connection?: NavConnection }).connection?.saveData === true;
+
+  if (video) {
+    let userPaused = prefersReducedMotion() || saveData;
+    const sync = () => {
+      if (!toggle) return;
+      const playing = !video.paused;
+      toggle.setAttribute('aria-pressed', String(!playing));
+      toggle.querySelector('[data-video-label]')!.textContent = playing ? 'Pause' : 'Play';
+    };
+    const tryPlay = () => {
+      if (!userPaused) video.play().catch(() => sync());
+    };
+
+    // Toca só quando visível (economiza bateria em aparelhos fracos).
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) tryPlay();
+      else video.pause();
+    }).observe(video);
+
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    toggle?.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        video.play();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+    sync();
+  }
+</script>
+
+<style>
+  .hero-media {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1vw, 1rem);
+  }
+  .hm-panel {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: var(--c-soft);
+  }
+  .hm-panel :global(img),
+  .hm-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hm-video {
+    object-position: 50% 55%;
+  }
+  .hm-main {
+    aspect-ratio: 3 / 4;
+  }
+  .hm-left :global(img),
+  .hm-right :global(img) {
+    filter: saturate(0.92) contrast(1.04);
+  }
+  @media (max-width: 899px) {
+    .hero-media {
+      grid-template-columns: 1fr 1fr;
+    }
+    .hm-left {
+      display: none;
+    }
+  }
+  @media (max-width: 639px) {
+    .hero-media {
+      grid-template-columns: 1fr;
+    }
+    .hm-right {
+      display: none;
+    }
+    .hm-main {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

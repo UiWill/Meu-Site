@@ -12,3 +12,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# originais das fotos/vídeo: preservados só localmente (podem conter detalhes privados)
+src/assets/photos/originais/

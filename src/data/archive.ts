@@ -3,6 +3,7 @@
  * Só entram aqui criações reais. As primeiras entradas documentam a própria
  * construção da identidade WM NOIR.
  */
+import { photos, type Photo } from './photos';
 
 export type ArchiveEntry = {
   id: string;
@@ -12,7 +13,8 @@ export type ArchiveEntry = {
   date: string;
   description: string;
   /** Peça visual: ilustração vetorial própria ou imagem. */
-  visual: 'imp' | 'wordmark' | 'palette' | 'contact-sheet';
+  visual: 'imp' | 'wordmark' | 'palette' | 'photo';
+  photo?: Photo;
 };
 
 export const archive: ArchiveEntry[] = [
@@ -45,5 +47,16 @@ export const archive: ArchiveEntry[] = [
     description:
       'A paleta oficial: preto absoluto, vinho noir, marfim vintage, tabaco, cinza prata e preto suave. Setenta por cento escuridão, vinte de papel antigo, sete de vinho.',
     visual: 'palette',
+  },
+  {
+    id: 'entry-004',
+    number: '004',
+    title: 'Memento.',
+    category: 'Autorretrato / Fotografia',
+    date: '—',
+    description:
+      'Maquiagem de caveira, chapéu na mão, espelho. Um autorretrato que leva a morte com bom humor — o mesmo espírito do diabinho da entrada 001.',
+    visual: 'photo',
+    photo: photos.skull,
   },
 ];

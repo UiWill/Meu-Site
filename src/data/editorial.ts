@@ -2,28 +2,36 @@
  * Editorial — ensaios fotográficos.
  *
  * Cada ensaio é uma sequência de "blocos" de diagramação (como páginas de revista).
- * Imagens sem `src` aparecem como placa identificada "Aguardando fotografia", para
- * que a composição já possa ser vista antes do ensaio ser fotografado.
+ * As fotos vêm de src/data/photos.ts. Placas sem `src` aparecem como
+ * "Aguardando fotografia".
  *
- * Para publicar um ensaio:
- *   1. coloque as fotos em src/assets/editorial/<slug>/
- *   2. importe-as aqui e preencha `src` em cada placa
- *   3. troque `status` para 'published'
+ * Blocos:
+ *   center     uma foto vertical grande, centralizada
+ *   pair       díptico (duas fotos, a segunda deslocada)
+ *   trio       três fotos lado a lado (ideal para fotos de resolução menor)
+ *   tall-text  foto vertical + título e texto
+ *   statement  frase em destaque
+ *   wide       foto horizontal em tela ampla
+ *
+ * Títulos e frases são rascunhos de direção de arte — revisar (docs/REVISAR.md).
  */
 import type { ImageMetadata } from 'astro';
-import portrait from '@/assets/photos/portrait-bw.png';
+import { photos, type Photo } from './photos';
 
 export type Plate = {
   src?: ImageMetadata;
   alt: string;
   caption?: string;
-  /** Enquadramento (object-position) para preservar rosto e composição. */
   focus?: string;
 };
 
+const plate = (p: Photo, caption: string): Plate => ({ src: p.src, alt: p.alt, focus: p.focus, caption });
+
 export type Block =
   | { type: 'wide'; plate: Plate }
+  | { type: 'center'; plate: Plate }
   | { type: 'pair'; plates: [Plate, Plate] }
+  | { type: 'trio'; plates: [Plate, Plate, Plate] }
   | { type: 'tall-text'; plate: Plate; title?: string; text: string; side?: 'left' | 'right' }
   | { type: 'statement'; text: string };
 
@@ -40,41 +48,89 @@ export type Essay = {
 
 export const essays: Essay[] = [
   {
-    slug: 'essay-001',
+    slug: 'after-hours',
     number: '001',
-    title: 'Beautifully Unconventional.',
-    subtitle: 'Ensaio em produção — título provisório.',
-    status: 'in-production',
+    title: 'After Hours.',
+    subtitle: 'Noite, motores, luz baixa.',
+    status: 'published',
     season: 'Vol. 01',
     credits: [{ role: 'Modelo & direção', name: 'William Martins' }],
     blocks: [
-      {
-        type: 'wide',
-        plate: { src: portrait, alt: 'William Martins em retrato preto e branco, camisa branca aberta', caption: 'Plate I — The Individual', focus: '50% 38%' },
-      },
-      { type: 'statement', text: 'Fotografias que contam histórias. Moda como linguagem, não como uniforme.' },
+      { type: 'center', plate: plate(photos.motoNight, 'Plate I — Night ride') },
+      { type: 'statement', text: 'After dark, everything is a little more honest.' },
       {
         type: 'pair',
-        plates: [
-          { alt: 'Retrato vertical — aguardando fotografia', caption: 'Plate II' },
-          { alt: 'Detalhe de figurino — aguardando fotografia', caption: 'Plate III' },
-        ],
+        plates: [plate(photos.poolNight, 'Plate II — Last game'), plate(photos.redSpotlight, 'Plate III — Spotlight')],
       },
       {
         type: 'tall-text',
         side: 'right',
-        plate: { alt: 'Fotografia de corpo inteiro — aguardando fotografia', caption: 'Plate IV' },
-        title: 'After Hours.',
-        text: 'Espaço reservado para o texto editorial do ensaio: conceito, locação, luz e intenção. Será escrito junto com as fotografias.',
+        plate: plate(photos.redMask, 'Plate IV — Red room'),
+        title: 'An Exercise in Irreverence.',
+        text: 'Luz vermelha, rosto escondido. Nem tudo precisa ser mostrado para ser reconhecido — às vezes o que fica de fora diz mais do que o retrato inteiro.',
       },
-      { type: 'wide', plate: { alt: 'Fotografia panorâmica — aguardando fotografia', caption: 'Plate V' } },
+      {
+        type: 'trio',
+        plates: [plate(photos.moon, 'Plate V — Moon'), plate(photos.skull, 'Plate VI — Memento'), plate(photos.boxing, 'Plate VII — After the round')],
+      },
+    ],
+  },
+  {
+    slug: 'undefined',
+    number: '002',
+    title: 'The Art of Being Undefined.',
+    subtitle: 'Da estrada ao mar, sem categoria fixa.',
+    status: 'published',
+    season: 'Vol. 01',
+    credits: [{ role: 'Modelo & direção', name: 'William Martins' }],
+    blocks: [
+      {
+        type: 'pair',
+        plates: [plate(photos.motoStorm, 'Plate I — Storm'), plate(photos.stoneWall, 'Plate II — Walls')],
+      },
+      { type: 'statement', text: 'Leather, salt water and red dirt. Same person, different weather.' },
+      { type: 'center', plate: plate(photos.aquarium, 'Plate III — Deep blue') },
+      {
+        type: 'trio',
+        plates: [plate(photos.motoStanding, 'Plate IV — Helmet'), plate(photos.farmDog, 'Plate V — Roots'), plate(photos.boat, 'Plate VI — Low tide')],
+      },
     ],
   },
 ];
 
+/** Quadros da folha de contato ("Roll 001") na página Editorial. */
+export const roll = {
+  label: 'WM NOIR — ROLL 001',
+  frames: [
+    photos.motoNight,
+    photos.poolNight,
+    photos.redSpotlight,
+    photos.redMask,
+    photos.moon,
+    photos.skull,
+    photos.boxing,
+    photos.motoStorm,
+    photos.stoneWall,
+    photos.aquarium,
+    photos.farmDog,
+    photos.boat,
+  ],
+  pick: 0,
+};
+
 /** Todas as placas de um ensaio, na ordem — usado pelo visualizador ampliado. */
 export function platesOf(essay: Essay): Plate[] {
-  return essay.blocks.flatMap((b) =>
-    b.type === 'wide' ? [b.plate] : b.type === 'pair' ? b.plates : b.type === 'tall-text' ? [b.plate] : [],
-  );
+  return essay.blocks.flatMap((b) => {
+    switch (b.type) {
+      case 'wide':
+      case 'center':
+      case 'tall-text':
+        return [b.plate];
+      case 'pair':
+      case 'trio':
+        return b.plates;
+      default:
+        return [];
+    }
+  });
 }

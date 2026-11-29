@@ -8,7 +8,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import Imp from '@/components/art/Imp.astro';
 import Wordmark from '@/components/art/Wordmark.astro';
 import Palette from '@/components/art/Palette.astro';
-import ContactSheet from '@/components/art/ContactSheet.astro';
+import { Image } from 'astro:assets';
 import { archive } from '@/data/archive';
 ---
 
@@ -30,7 +30,9 @@ import { archive } from '@/data/archive';
             {entry.visual === 'imp' && <Imp />}
             {entry.visual === 'wordmark' && <Wordmark />}
             {entry.visual === 'palette' && <Palette />}
-            {entry.visual === 'contact-sheet' && <ContactSheet />}
+            {entry.visual === 'photo' && entry.photo && (
+              <Image src={entry.photo.src} alt={entry.photo.alt} widths={[480, entry.photo.src.width]} sizes='(min-width: 900px) 45vw, 94vw' style={`object-position:${entry.photo.focus}`} quality={84} />
+            )}
           </div>
           <div class="entry-text">
             <p class="meta entry-code" data-reveal="fade">Archive / Entry {entry.number}</p>
@@ -94,6 +96,13 @@ import { archive } from '@/data/archive';
     background: radial-gradient(70% 70% at 50% 45%, #1a0a0e, var(--c-black));
     border: 1px solid var(--c-line);
     --wm-size: clamp(3.2rem, 9vw, 8.5rem);
+  }
+  .entry-visual--photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .entry-text {
     display: grid;

@@ -6,7 +6,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ImageReveal from '@/components/ImageReveal.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import portrait from '@/assets/photos/portrait-bw.png';
+import { photos } from '@/data/photos';
+
+const portrait = photos.aquarium;
 import { url } from '@/lib/url';
 
 const disciplines = [
@@ -34,11 +36,11 @@ const disciplines = [
   <section class="container about-main" aria-label="Apresentação">
     <ImageReveal
       class="about-photo"
-      src={portrait}
-      alt="Retrato de William Martins em preto e branco"
-      caption="Fig. 02 — W.M."
+      src={portrait.src}
+      alt={portrait.alt}
+      caption="Fig. 02 — Deep blue"
       ratio="4 / 5"
-      focus="50% 35%"
+      focus={portrait.focus}
       sizes="(min-width: 900px) 40vw, 94vw"
       parallax={0.08}
     />

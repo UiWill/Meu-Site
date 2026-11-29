@@ -92,7 +92,7 @@ function revealLines(el: HTMLElement) {
 }
 
 function revealImage(el: HTMLElement) {
-  const media = el.querySelector('img, svg, .plate-inner, .sheet');
+  const media = el.querySelector('img, svg, video, .plate-inner, .sheet');
   const tl = gsap.timeline({ paused: true, delay: delayOf(el) });
   tl.to(el, { clipPath: 'inset(0% 0 0 0)', duration: motion.reveal * 1.1, ease: motion.easeInOut });
   if (media) {

@@ -7,13 +7,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import ImageReveal from '@/components/ImageReveal.astro';
 import Lightbox from '@/components/Lightbox.astro';
-import { essays, platesOf, type Plate } from '@/data/editorial';
+import ContactSheet from '@/components/art/ContactSheet.astro';
+import { essays, platesOf, roll, type Plate } from '@/data/editorial';
 import type { ImageMetadata } from 'astro';
 
-const withLightbox = essays.map((essay) => {
-  const real = platesOf(essay).filter((p): p is Plate & { src: ImageMetadata } => Boolean(p.src));
-  const indexOf = (p: Plate) => real.indexOf(p as Plate & { src: ImageMetadata });
-  return { essay, real, indexOf };
+type RealPlate = Plate & { src: ImageMetadata };
+const prepared = essays.map((essay) => {
+  const real = platesOf(essay).filter((p): p is RealPlate => Boolean(p.src));
+  const lb = (p: Plate) => (p.src ? { group: essay.slug, index: real.indexOf(p as RealPlate) } : undefined);
+  return { essay, real, lb };
 });
 ---
 
@@ -23,13 +25,37 @@ const withLightbox = essays.map((essay) => {
     section="Editorial"
     title="Editorial"
     italic="Fashion & visual expression."
-    intro="Uma revista fotográfica em construção. Moda como linguagem, fotografia como narrativa — cada ensaio diagramado como uma página impressa."
+    intro="Uma revista fotográfica independente. Moda como linguagem, fotografia como narrativa — cada ensaio diagramado como uma página impressa."
     aside="Vol. 01"
   />
 
+  <section class="container roll" aria-labelledby="roll-title">
+    <div class="roll-sheet sheet-host" data-reveal="image">
+      <ContactSheet frames={roll.frames} pick={roll.pick} label={roll.label} />
+    </div>
+    <div class="roll-text">
+      <p class="meta" data-reveal="fade">Roll 001 — Contact sheet</p>
+      <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one choice.</span></h2>
+      <p class="muted" data-reveal="up">
+        Antes da revista, o rolo. Cada quadro aqui vira página nos ensaios abaixo — toque em qualquer foto para ver em tamanho ampliado.
+      </p>
+      <ol class="roll-index" role="list" data-stagger>
+        {
+          essays.map((e) => (
+            <li>
+              <a class="link-u" href={`#${e.slug}`}>
+                <span class="meta">Essay {e.number}</span> {e.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
   {
-    withLightbox.map(({ essay, real, indexOf }) => (
-      <article class="essay" aria-labelledby={`${essay.slug}-title`}>
+    prepared.map(({ essay, real, lb }) => (
+      <article class="essay" id={essay.slug} aria-labelledby={`${essay.slug}-title`}>
         <div class="container">
           <div class="essay-head">
             <p class="meta" data-reveal="fade">
@@ -42,69 +68,60 @@ const withLightbox = essays.map((essay) => {
           <h2 class="essay-title display" id={`${essay.slug}-title`} data-reveal="lines">
             {essay.title}
           </h2>
-          <p class="essay-sub muted" data-reveal="up">{essay.subtitle}</p>
+          <p class="essay-sub muted" data-reveal="up">
+            {essay.subtitle}
+          </p>
 
           <div class="essay-body">
             {essay.blocks.map((block) => {
-              if (block.type === 'wide')
-                return (
-                  <ImageReveal
-                    class="b-wide"
-                    src={block.plate.src}
-                    alt={block.plate.alt}
-                    caption={block.plate.caption}
-                    focus={block.plate.focus}
-                    ratio="var(--wide-ratio)"
-                    sizes="(min-width: 1720px) 1620px, 94vw"
-                    parallax={0.1}
-                    lightbox={block.plate.src ? { group: essay.slug, index: indexOf(block.plate) } : undefined}
-                  />
-                );
-              if (block.type === 'pair')
-                return (
-                  <div class="b-pair">
-                    {block.plates.map((p) => (
-                      <ImageReveal
-                        src={p.src}
-                        alt={p.alt}
-                        caption={p.caption}
-                        focus={p.focus}
-                        ratio="3 / 4"
-                        sizes="(min-width: 900px) 46vw, 94vw"
-                        lightbox={p.src ? { group: essay.slug, index: indexOf(p) } : undefined}
-                      />
-                    ))}
-                  </div>
-                );
-              if (block.type === 'tall-text')
-                return (
-                  <div class:list={['b-tall', { 'b-tall--flip': block.side === 'left' }]}>
-                    <ImageReveal
-                      src={block.plate.src}
-                      alt={block.plate.alt}
-                      caption={block.plate.caption}
-                      focus={block.plate.focus}
-                      ratio="3 / 4"
-                      sizes="(min-width: 900px) 40vw, 94vw"
-                      lightbox={block.plate.src ? { group: essay.slug, index: indexOf(block.plate) } : undefined}
-                    />
-                    <div class="b-tall-text">
-                      {block.title && (
-                        <h3 class="display b-tall-title" data-reveal="lines">
-                          {block.title}
-                        </h3>
-                      )}
-                      <p class="dropcap" data-reveal="up">
-                        {block.text}
-                      </p>
+              switch (block.type) {
+                case 'wide':
+                  return (
+                    <ImageReveal class="b-wide" src={block.plate.src} alt={block.plate.alt} caption={block.plate.caption} focus={block.plate.focus} ratio="var(--wide-ratio)" sizes="(min-width: 1720px) 1620px, 94vw" parallax={0.1} lightbox={lb(block.plate)} />
+                  );
+                case 'center':
+                  return (
+                    <ImageReveal class="b-center" src={block.plate.src} alt={block.plate.alt} caption={block.plate.caption} focus={block.plate.focus} ratio="4 / 5" sizes="(min-width: 900px) 48vw, 94vw" parallax={0.08} lightbox={lb(block.plate)} />
+                  );
+                case 'pair':
+                  return (
+                    <div class="b-pair">
+                      {block.plates.map((p) => (
+                        <ImageReveal src={p.src} alt={p.alt} caption={p.caption} focus={p.focus} ratio="3 / 4" sizes="(min-width: 640px) 46vw, 94vw" lightbox={lb(p)} />
+                      ))}
                     </div>
-                  </div>
-                );
-              return (
-                <blockquote class="b-statement display" data-reveal="lines">
-                  {block.text}
-                </blockquote>
-              );
+                  );
+                case 'trio':
+                  return (
+                    <div class="b-trio">
+                      {block.plates.map((p) => (
+                        <ImageReveal src={p.src} alt={p.alt} caption={p.caption} focus={p.focus} ratio="3 / 4" sizes="(min-width: 640px) 31vw, 94vw" lightbox={lb(p)} />
+                      ))}
+                    </div>
+                  );
+                case 'tall-text':
+                  return (
+                    <div class:list={['b-tall', { 'b-tall--flip': block.side === 'left' }]}>
+                      <ImageReveal src={block.plate.src} alt={block.plate.alt} caption={block.plate.caption} focus={block.plate.focus} ratio="3 / 4" sizes="(min-width: 900px) 40vw, 94vw" lightbox={lb(block.plate)} />
+                      <div class="b-tall-text">
+                        {block.title && (
+                          <h3 class="display b-tall-title" data-reveal="lines">
+                            {block.title}
+                          </h3>
+                        )}
+                        <p class="dropcap" data-reveal="up">
+                          {block.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                default:
+                  return (
+                    <blockquote class="b-statement display" data-reveal="lines">
+                      {block.text}
+                    </blockquote>
+                  );
+              }
             })}
           </div>
 
@@ -123,17 +140,50 @@ const withLightbox = essays.map((essay) => {
       </article>
     ))
   }
-
 </BaseLayout>
 
 <style>
+  .roll {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: center;
+    padding-bottom: var(--section);
+  }
+  .roll-sheet {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+  }
+  .roll-text {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 36rem;
+  }
+  .roll-title {
+    font-size: var(--t-h2);
+  }
+  .roll-index {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+    font-family: var(--f-display);
+    font-size: var(--t-h4);
+  }
+  .roll-index .meta {
+    margin-right: 0.6rem;
+  }
   .essay {
     --wide-ratio: 16 / 9;
     padding-bottom: var(--section);
+    scroll-margin-top: var(--header-h);
   }
   .essay-head {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding-block: 1rem;
     border-top: 1px solid var(--c-line);
   }
@@ -156,6 +206,10 @@ const withLightbox = essays.map((essay) => {
     gap: clamp(3rem, 8vw, 8rem);
     margin-top: clamp(2.5rem, 6vw, 5rem);
   }
+  .essay-body > :global(.b-center) {
+    width: min(100%, 44rem);
+    justify-self: center;
+  }
   .b-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -164,6 +218,18 @@ const withLightbox = essays.map((essay) => {
   }
   .b-pair > :global(:last-child) {
     margin-top: clamp(3rem, 12vw, 12rem);
+  }
+  .b-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    align-items: start;
+    max-width: 72rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .b-trio > :global(:nth-child(2)) {
+    margin-top: clamp(2rem, 6vw, 6rem);
   }
   .b-tall {
     display: grid;
@@ -218,6 +284,7 @@ const withLightbox = essays.map((essay) => {
     font-size: var(--t-h4);
   }
   @media (max-width: 900px) {
+    .roll,
     .b-tall {
       grid-template-columns: 1fr;
     }
@@ -229,10 +296,12 @@ const withLightbox = essays.map((essay) => {
     .essay {
       --wide-ratio: 4 / 5;
     }
-    .b-pair {
+    .b-pair,
+    .b-trio {
       grid-template-columns: 1fr;
     }
-    .b-pair > :global(:last-child) {
+    .b-pair > :global(:last-child),
+    .b-trio > :global(:nth-child(2)) {
       margin-top: 0;
     }
   }

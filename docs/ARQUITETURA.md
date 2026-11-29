@@ -20,6 +20,7 @@ Sem rastreadores, sem jQuery, sem CDN externa: tudo é servido pelo próprio sit
 src/
   config/site.ts        marca, slogans, navegação, redes, contato, assuntos do contato
   data/
+    photos.ts           biblioteca de fotos (import, descrição e enquadramento de cada uma)
     profile.ts          carreira (página /dev)
     projects.ts         projetos (/projects, /projects/[slug] e /dev)
     editorial.ts        ensaios fotográficos (/editorial)
@@ -65,9 +66,18 @@ npm run brand       # regenera logotipos, favicon e imagem de compartilhamento
 
 ## Como atualizar conteúdo
 
-**Trocar a foto principal da Home** — coloque a foto em `src/assets/photos/` e troque o
-`import portrait from ...` em `src/pages/index.astro`. Ajuste `focus="50% 32%"` para
-enquadrar o rosto (horizontal% vertical%).
+**Fotos novas** — coloque o arquivo em `src/assets/photos/` (o original em
+`src/assets/photos/originais/`), registre em `src/data/photos.ts` com descrição (`alt`) e
+enquadramento (`focus`, ex. `"50% 35%"` = horizontal% vertical%) e use pelo nome nas páginas.
+
+**Hero da Home** — `src/components/HeroMedia.astro`: tríptico foto | vídeo | foto no desktop,
+vídeo + foto no tablet, só o vídeo no celular. Trocar o vídeo: substitua `public/video/moto-ride.mp4`
+e `.webm` (sem áudio; ver comando ffmpeg abaixo) e o pôster `src/assets/photos/moto-ride-poster.webp`.
+
+```bash
+ffmpeg -i original.mp4 -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart public/video/moto-ride.mp4
+ffmpeg -i original.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 public/video/moto-ride.webm
+```
 
 **Publicar um ensaio** — veja as instruções no topo de `src/data/editorial.ts`. Cada bloco é
 uma "página": `wide` (tela ampla), `pair` (díptico), `tall-text` (vertical + texto),
@@ -131,19 +141,18 @@ O site gera arquivos estáticos em `dist/`. Opções:
 
 Nada foi publicado. A versão pública atual (site antigo na branch `main`) continua intacta.
 
-## Qualidade medida (build de produção, Lighthouse 12, 29/11/2026)
+## Qualidade medida (build de produção, Lighthouse 12, 29/11/2026, com fotos e vídeo)
 
 | Página | Desempenho | Acessibilidade | Boas práticas | SEO |
 | --- | --- | --- | --- | --- |
 | Home (desktop) | 100 | 100 | 100 | 100 |
-| Home (mobile, 4G simulado) | 93 | 100 | 100 | 100 |
-| /dev (mobile) | 98 | 100 | 100 | 100 |
-| /editorial (mobile) | 98 | 100 | 100 | 100 |
-| /archive (mobile) | 98 | 100 | 100 | 100 |
-| /projects/hollow-crown (mobile) | 95 | 100 | 100 | 100 |
-| /about (mobile) | 98 | 100 | 100 | 100 |
-| /contact (mobile) | 98 | 100 | 100 | 100 |
+| Home (mobile, 4G simulado) | 92 | 100 | 100 | 100 |
+| /editorial (mobile) | 94 | 100 | 100 | 100 |
+| /about (mobile) | 97 | 100 | 100 | 100 |
+| /archive (mobile) | 97 | 100 | 100 | 100 |
+| /dev (mobile, medição anterior) | 98 | 100 | 100 | 100 |
+| /contact (mobile, medição anterior) | 98 | 100 | 100 | 100 |
 
 No mobile da Home, o LCP (~3 s simulado) inclui a abertura editorial da primeira visita.
-Sem estouro horizontal em 375 px em nenhuma página; com `prefers-reduced-motion` todo o
-conteúdo aparece imediatamente.
+Sem estouro horizontal em 375 px; com `prefers-reduced-motion` o conteúdo aparece na hora e o
+vídeo não toca sozinho (fica o pôster, com botão Play).

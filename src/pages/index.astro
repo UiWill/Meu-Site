@@ -6,15 +6,17 @@
  * filosofia NOIR → footer.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ImageReveal from '@/components/ImageReveal.astro';
+import { Image } from 'astro:assets';
+import HeroMedia from '@/components/HeroMedia.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import EditorialCard from '@/components/EditorialCard.astro';
 import Marquee from '@/components/Marquee.astro';
-import ContactSheet from '@/components/art/ContactSheet.astro';
 import Desk from '@/components/art/Desk.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
-import portrait from '@/assets/photos/portrait-bw.png';
+import { photos } from '@/data/photos';
+
+const editorialCover = photos.redMask;
 import { site } from '@/config/site';
 import { url } from '@/lib/url';
 ---
@@ -33,20 +35,14 @@ import { url } from '@/lib/url';
       <span class="hero-line hero-line--italic" data-reveal="chars" data-immediate data-delay="0.25">Martins.</span>
     </h1>
 
-    <ImageReveal
-      class="hero-figure"
-      src={portrait}
-      alt="William Martins em retrato preto e branco, com camisa branca aberta e colares, à noite"
-      ratio="var(--hero-ratio)"
-      focus="50% 32%"
-      sizes="(min-width: 1720px) 1620px, 94vw"
-      eager
-      immediate
-      delay={0.45}
-      parallax={0.14}
-    />
+    <div class="hero-figure">
+      <HeroMedia />
+    </div>
     <div class="hero-caption" data-reveal="fade" data-immediate data-delay="0.9">
-      <span class="meta">Fig. 01 — The Individual</span>
+      <span class="meta">Fig. 01 — The Ride</span>
+      <button type="button" class="hero-video-toggle meta" data-video-toggle aria-pressed="false">
+        <span class="hero-video-icon" aria-hidden="true"></span><span data-video-label>Pause</span><span class="sr-only"> vídeo</span>
+      </button>
       <a href="#index" class="hero-scroll" aria-label="Role para o índice">
         <span class="hero-scroll-line" aria-hidden="true"></span>
         <span aria-hidden="true">↓</span>
@@ -61,8 +57,8 @@ import { url } from '@/lib/url';
     <SectionHeading index="01 — 04" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
 
     <div class="index-grid">
-      <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" host="sheet-host">
-        <ContactSheet />
+      <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" cursor="Ver ensaios">
+        <Image src={editorialCover.src} alt={editorialCover.alt} widths={[400, 640, editorialCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${editorialCover.focus}`} quality={84} />
       </EditorialCard>
       <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" host="desk-host" delay={0.1}>
         <Desk />
@@ -123,7 +119,6 @@ import { url } from '@/lib/url';
 <style>
   /* ---------- Hero ---------- */
   .hero {
-    --hero-ratio: 3 / 2;
     padding-top: 0;
   }
   .hero-meta {
@@ -158,8 +153,29 @@ import { url } from '@/lib/url';
   .hero :global(.hero-figure) {
     margin-top: clamp(2rem, 5vw, 4.5rem);
   }
-  .hero :global(.hero-figure img) {
-    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  .hero-video-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+    margin-right: 1.5rem;
+    color: var(--c-ivory-dim);
+  }
+  .hero-video-toggle:hover {
+    color: var(--c-ivory);
+  }
+  .hero-video-icon {
+    width: 8px;
+    height: 10px;
+    border-inline: 2px solid currentColor;
+  }
+  .hero-video-toggle[aria-pressed='true'] .hero-video-icon {
+    border: 0;
+    border-left: 8px solid currentColor;
+    border-block: 5px solid transparent;
+    width: 0;
+    height: 0;
   }
   .hero-caption {
     display: flex;
@@ -297,9 +313,6 @@ import { url } from '@/lib/url';
     }
   }
   @media (max-width: 640px) {
-    .hero {
-      --hero-ratio: 4 / 5;
-    }
     .index-grid {
       grid-template-columns: 1fr;
       padding-bottom: 0;

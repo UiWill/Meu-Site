@@ -3,17 +3,36 @@
 Nada foi inventado. Tudo que veio do site antigo ou do currículo e não pôde ser
 confirmado está listado aqui. Marque cada item quando resolver.
 
-## 1. Fotografias (prioridade)
+## 1. Fotografias e vídeo
 
-- [ ] **Foto principal da Home** — hoje é provisória: `src/assets/photos/portrait-bw.png`
-      (a selfie em preto e branco do site antigo, 1000×1000 px). Ela fica um pouco suave no
-      desktop. Ideal: foto horizontal com pelo menos **2400 px de largura**, cinematográfica
-      (moto, moda, luz artística). Para trocar, substitua o arquivo ou mude o `import` em
-      `src/pages/index.astro`.
-- [ ] **Ensaio 001 (Editorial)** — 4 placas estão como "Aguardando fotografia".
-      Ver `src/data/editorial.ts` (instruções no topo do arquivo).
-- [ ] **About** — usa o mesmo retrato. Trocar por outra foto sua quando houver.
-- [ ] A mesma foto aparece em 4 lugares (Home, folha de contato, Editorial, About) até chegarem as novas.
+Fotos recebidas em 29/11/2026 já aplicadas (biblioteca em `src/data/photos.ts`; originais
+intactos em `src/assets/photos/originais/` — só no seu computador, fora do Git, porque o original
+da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua em `legacy/`).
+
+| Onde | Foto |
+| --- | --- |
+| Home — tríptico | luz vermelha / **vídeo da moto** / moto à noite |
+| Home — card Editorial | autorretrato em luz vermelha (chapéu no rosto) |
+| Editorial — Ensaio 001 "After Hours." | moto à noite, sinuca, luz vermelha, chapéu, lua, caveira, boxe |
+| Editorial — Ensaio 002 "The Art of Being Undefined." | moto no céu carregado, muro de pedra, aquário, capacete, pasto, barco |
+| Editorial — folha de contato | 12 quadros dos dois ensaios |
+| About | aquário (perfil) |
+| Archive — Entry 004 "Memento." | caveira no espelho |
+
+- [ ] **Cortes**: na foto da caveira tirei a etiqueta de entrega que aparecia na mesa; na do
+      boxe, a legenda de música no topo. Originais preservados.
+- [ ] **Ficou de fora**: a selfie com flash que tem o selo "Ai" no canto (edição por IA —
+      o documento pede para não usar).
+- [ ] **Resolução**: as fotos vieram comprimidas (máx. 1600 px; algumas com ~330 px, como
+      pasto, lua, barco e capacete). Se tiver os **arquivos originais** (da câmera/galeria, não
+      do WhatsApp), mande — ficam bem mais nítidos, principalmente no desktop.
+- [ ] **Vídeo**: veio do WhatsApp em 464×832. O original em resolução maior melhora muito o
+      hero. Hoje: MP4 1,7 MB + WebM 1,6 MB, sem áudio, toca só quando visível, com botão de pausa.
+- [ ] **Textos de direção de arte (rascunhos meus)**: títulos dos ensaios ("After Hours." e
+      "The Art of Being Undefined." vieram das sugestões do documento), legendas "Plate I —
+      Night ride" etc., as frases "After dark, everything is a little more honest." e
+      "Leather, salt water and red dirt. Same person, different weather.", o texto ao lado da
+      foto em luz vermelha e a descrição do "Memento".
 
 ## 2. Dados profissionais (`src/data/profile.ts`)
 
@@ -56,7 +75,6 @@ confirmado está listado aqui. Marque cada item quando resolver.
 - [ ] **About** (`src/pages/about.astro`) — é um rascunho escrito a partir das suas informações.
       Leia e reescreva do seu jeito; o tom deve ser seu.
 - [ ] Frase de abertura do About (do documento mestre): "I exist somewhere between technology and art…"
-- [ ] Ensaio 001 — título provisório "Beautifully Unconventional." (sugestão do documento, não publicado ainda).
 
 ## 6. Rastreamento
 
