@@ -1,0 +1,64 @@
+---
+/**
+ * Logotipo tipográfico WM NOIR em HTML (texto real, acessível e nítido em qualquer tela).
+ * As versões em arquivo (SVG/PNG) ficam em public/brand, geradas por `npm run brand`.
+ */
+interface Props {
+  tone?: 'ivory' | 'black' | 'wine';
+  slogan?: boolean;
+  class?: string;
+}
+const { tone = 'ivory', slogan = true, class: className = '' } = Astro.props;
+---
+
+<div class:list={['wordmark', `wordmark--${tone}`, className]} role="img" aria-label="WM NOIR — The Art of Irreverence">
+  <span class="wm" aria-hidden="true">WM</span>
+  <span class="noir" aria-hidden="true">NOIR</span>
+  <span class="line" aria-hidden="true"></span>
+  {slogan && <span class="slogan" aria-hidden="true">The Art of Irreverence</span>}
+</div>
+
+<style>
+  .wordmark {
+    display: grid;
+    justify-items: center;
+    gap: 0.06em;
+    font-size: var(--wm-size, clamp(3rem, 11vw, 9rem));
+    color: var(--c-ivory);
+  }
+  .wordmark--black {
+    color: var(--c-black);
+  }
+  .wordmark--wine {
+    color: var(--c-wine);
+  }
+  .wm {
+    font-family: var(--f-display);
+    font-size: 0.28em;
+    letter-spacing: 0.42em;
+    margin-right: -0.42em;
+    font-variation-settings: 'opsz' 28;
+    font-weight: 500;
+  }
+  .noir {
+    font-family: var(--f-display);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+  }
+  .line {
+    width: 0.46em;
+    height: max(2px, 0.016em);
+    margin-block: 0.22em 0.18em;
+    background: var(--c-wine);
+  }
+  .wordmark--wine .line {
+    background: var(--c-black);
+  }
+  .slogan {
+    font-family: var(--f-sans);
+    font-size: max(0.6rem, 0.1em);
+    letter-spacing: 0.42em;
+    margin-right: -0.42em;
+    text-transform: uppercase;
+  }
+</style>

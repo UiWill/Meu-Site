@@ -1,0 +1,239 @@
+---
+/**
+ * EDITORIAL — revista fotográfica digital.
+ * Os ensaios vêm de src/data/editorial.ts; cada bloco vira uma "página" diagramada.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ImageReveal from '@/components/ImageReveal.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import { essays, platesOf, type Plate } from '@/data/editorial';
+import type { ImageMetadata } from 'astro';
+
+const withLightbox = essays.map((essay) => {
+  const real = platesOf(essay).filter((p): p is Plate & { src: ImageMetadata } => Boolean(p.src));
+  const indexOf = (p: Plate) => real.indexOf(p as Plate & { src: ImageMetadata });
+  return { essay, real, indexOf };
+});
+---
+
+<BaseLayout title="Editorial" description="Editorial — moda, fotografia e expressão visual por William Martins. Ensaios diagramados como uma revista independente.">
+  <PageHeader
+    index="01 / 04"
+    section="Editorial"
+    title="Editorial"
+    italic="Fashion & visual expression."
+    intro="Uma revista fotográfica em construção. Moda como linguagem, fotografia como narrativa — cada ensaio diagramado como uma página impressa."
+    aside="Vol. 01"
+  />
+
+  {
+    withLightbox.map(({ essay, real, indexOf }) => (
+      <article class="essay" aria-labelledby={`${essay.slug}-title`}>
+        <div class="container">
+          <div class="essay-head">
+            <p class="meta" data-reveal="fade">
+              Essay {essay.number} {essay.season && <>— {essay.season}</>}
+            </p>
+            <p class="eyebrow essay-status" data-reveal="fade">
+              {essay.status === 'published' ? 'Published' : 'In production'}
+            </p>
+          </div>
+          <h2 class="essay-title display" id={`${essay.slug}-title`} data-reveal="lines">
+            {essay.title}
+          </h2>
+          <p class="essay-sub muted" data-reveal="up">{essay.subtitle}</p>
+
+          <div class="essay-body">
+            {essay.blocks.map((block) => {
+              if (block.type === 'wide')
+                return (
+                  <ImageReveal
+                    class="b-wide"
+                    src={block.plate.src}
+                    alt={block.plate.alt}
+                    caption={block.plate.caption}
+                    focus={block.plate.focus}
+                    ratio="var(--wide-ratio)"
+                    sizes="(min-width: 1720px) 1620px, 94vw"
+                    parallax={0.1}
+                    lightbox={block.plate.src ? { group: essay.slug, index: indexOf(block.plate) } : undefined}
+                  />
+                );
+              if (block.type === 'pair')
+                return (
+                  <div class="b-pair">
+                    {block.plates.map((p) => (
+                      <ImageReveal
+                        src={p.src}
+                        alt={p.alt}
+                        caption={p.caption}
+                        focus={p.focus}
+                        ratio="3 / 4"
+                        sizes="(min-width: 900px) 46vw, 94vw"
+                        lightbox={p.src ? { group: essay.slug, index: indexOf(p) } : undefined}
+                      />
+                    ))}
+                  </div>
+                );
+              if (block.type === 'tall-text')
+                return (
+                  <div class:list={['b-tall', { 'b-tall--flip': block.side === 'left' }]}>
+                    <ImageReveal
+                      src={block.plate.src}
+                      alt={block.plate.alt}
+                      caption={block.plate.caption}
+                      focus={block.plate.focus}
+                      ratio="3 / 4"
+                      sizes="(min-width: 900px) 40vw, 94vw"
+                      lightbox={block.plate.src ? { group: essay.slug, index: indexOf(block.plate) } : undefined}
+                    />
+                    <div class="b-tall-text">
+                      {block.title && (
+                        <h3 class="display b-tall-title" data-reveal="lines">
+                          {block.title}
+                        </h3>
+                      )}
+                      <p class="dropcap" data-reveal="up">
+                        {block.text}
+                      </p>
+                    </div>
+                  </div>
+                );
+              return (
+                <blockquote class="b-statement display" data-reveal="lines">
+                  {block.text}
+                </blockquote>
+              );
+            })}
+          </div>
+
+          {essay.credits && (
+            <dl class="essay-credits" data-stagger>
+              {essay.credits.map((c) => (
+                <div>
+                  <dt class="meta">{c.role}</dt>
+                  <dd>{c.name}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+        {real.length > 0 && <Lightbox group={essay.slug} slides={real.map((p) => ({ src: p.src, alt: p.alt, caption: p.caption }))} />}
+      </article>
+    ))
+  }
+
+</BaseLayout>
+
+<style>
+  .essay {
+    --wide-ratio: 16 / 9;
+    padding-bottom: var(--section);
+  }
+  .essay-head {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .essay-status {
+    padding: 0.35em 0.8em;
+    background: var(--c-wine);
+    color: var(--c-ivory);
+  }
+  .essay-title {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    font-size: var(--t-h2);
+    font-style: italic;
+  }
+  .essay-sub {
+    margin-top: 0.75rem;
+    font-size: var(--t-small);
+  }
+  .essay-body {
+    display: grid;
+    gap: clamp(3rem, 8vw, 8rem);
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+  }
+  .b-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+  .b-pair > :global(:last-child) {
+    margin-top: clamp(3rem, 12vw, 12rem);
+  }
+  .b-tall {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: end;
+  }
+  .b-tall--flip > :global(:first-child) {
+    order: 2;
+  }
+  .b-tall-text {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 38rem;
+    padding-bottom: 2rem;
+  }
+  .b-tall-title {
+    font-size: var(--t-h2);
+    font-style: italic;
+  }
+  .dropcap {
+    color: var(--c-ivory-dim);
+    text-align: justify;
+    hyphens: auto;
+  }
+  .dropcap::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    font-family: var(--f-display);
+    font-size: 4.2em;
+    line-height: 0.8;
+    font-style: italic;
+    color: var(--c-ivory);
+  }
+  .b-statement {
+    max-width: 22ch;
+    margin-inline: auto;
+    text-align: center;
+    font-size: var(--t-h2);
+    font-style: italic;
+    line-height: 1.05;
+  }
+  .essay-credits {
+    display: flex;
+    gap: 3rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .essay-credits dd {
+    font-family: var(--f-display);
+    font-size: var(--t-h4);
+  }
+  @media (max-width: 900px) {
+    .b-tall {
+      grid-template-columns: 1fr;
+    }
+    .b-tall--flip > :global(:first-child) {
+      order: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .essay {
+      --wide-ratio: 4 / 5;
+    }
+    .b-pair {
+      grid-template-columns: 1fr;
+    }
+    .b-pair > :global(:last-child) {
+      margin-top: 0;
+    }
+  }
+</style>

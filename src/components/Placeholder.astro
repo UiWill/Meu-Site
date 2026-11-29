@@ -1,0 +1,96 @@
+---
+/**
+ * Placa provisória — ocupa o lugar de uma fotografia que ainda não existe.
+ * É explicitamente identificada ("Aguardando fotografia") para nunca ser confundida
+ * com conteúdo final. Basta preencher `src` no arquivo de dados para substituí-la.
+ */
+interface Props {
+  label?: string;
+  caption?: string;
+  ratio?: string;
+  class?: string;
+}
+const { label = 'Aguardando fotografia', caption, ratio, class: className = '' } = Astro.props;
+---
+
+<div class:list={['plate', className]} style={ratio ? `aspect-ratio:${ratio}` : undefined} role="img" aria-label={`${label}${caption ? ` — ${caption}` : ''}`}>
+  <div class="plate-inner" aria-hidden="true">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <span class="cross"></span>
+    <span class="plate-label">{label}</span>
+    {caption && <span class="plate-caption">{caption}</span>}
+  </div>
+</div>
+
+<style>
+  .plate {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--c-soft);
+  }
+  .plate-inner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    background:
+      radial-gradient(90% 70% at 30% 25%, rgb(80 64 56 / 0.5), transparent 65%),
+      radial-gradient(70% 60% at 80% 90%, rgb(113 29 43 / 0.22), transparent 70%),
+      linear-gradient(180deg, #171310, #0a0908);
+  }
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 0 solid var(--c-line-strong);
+  }
+  .tl {
+    top: 14px;
+    left: 14px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .tr {
+    top: 14px;
+    right: 14px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .bl {
+    bottom: 14px;
+    left: 14px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .br {
+    bottom: 14px;
+    right: 14px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+  .cross {
+    width: 28px;
+    height: 28px;
+    background:
+      linear-gradient(var(--c-line-strong), var(--c-line-strong)) center / 1px 100% no-repeat,
+      linear-gradient(var(--c-line-strong), var(--c-line-strong)) center / 100% 1px no-repeat;
+  }
+  .plate-label {
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-ivory-dim);
+  }
+  .plate-caption {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-h4);
+    color: var(--c-ash);
+  }
+</style>

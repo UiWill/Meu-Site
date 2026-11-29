@@ -1,0 +1,311 @@
+---
+/**
+ * HOME — capa da revista WM NOIR.
+ * Composição aprovada: header minimalista → "The independent world of" →
+ * WILLIAM / MARTINS. → grande fotografia → tagline → índice de 4 entradas →
+ * filosofia NOIR → footer.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ImageReveal from '@/components/ImageReveal.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import EditorialCard from '@/components/EditorialCard.astro';
+import Marquee from '@/components/Marquee.astro';
+import ContactSheet from '@/components/art/ContactSheet.astro';
+import Desk from '@/components/art/Desk.astro';
+import Imp from '@/components/art/Imp.astro';
+import Crown from '@/components/art/Crown.astro';
+import portrait from '@/assets/photos/portrait-bw.png';
+import { site } from '@/config/site';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout intro>
+  <!-- ====================== HERO ====================== -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-meta" data-reveal="fade" data-immediate>
+      <span class="eyebrow muted">Independent Identity</span>
+      <span class="eyebrow muted">Est. {site.established}</span>
+    </div>
+
+    <p class="hero-kicker eyebrow" data-reveal="up" data-immediate data-delay="0.05">The Independent World of</p>
+    <h1 class="hero-title display" id="hero-title">
+      <span class="hero-line" data-reveal="chars" data-immediate data-delay="0.1">William</span>{' '}
+      <span class="hero-line hero-line--italic" data-reveal="chars" data-immediate data-delay="0.25">Martins.</span>
+    </h1>
+
+    <ImageReveal
+      class="hero-figure"
+      src={portrait}
+      alt="William Martins em retrato preto e branco, com camisa branca aberta e colares, à noite"
+      ratio="var(--hero-ratio)"
+      focus="50% 32%"
+      sizes="(min-width: 1720px) 1620px, 94vw"
+      eager
+      immediate
+      delay={0.45}
+      parallax={0.14}
+    />
+    <div class="hero-caption" data-reveal="fade" data-immediate data-delay="0.9">
+      <span class="meta">Fig. 01 — The Individual</span>
+      <a href="#index" class="hero-scroll" aria-label="Role para o índice">
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <p class="hero-tagline" data-reveal="lines">{site.tagline}</p>
+  </section>
+
+  <!-- ====================== INDEX ====================== -->
+  <section class="index container" id="index" aria-labelledby="index-title">
+    <SectionHeading index="01 — 04" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
+
+    <div class="index-grid">
+      <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" host="sheet-host">
+        <ContactSheet />
+      </EditorialCard>
+      <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" host="desk-host" delay={0.1}>
+        <Desk />
+      </EditorialCard>
+      <EditorialCard number="03" title="Archive" description="Art, Ideas & Experiments." href="/archive" host="imp-host">
+        <div class="paper-art">
+          <Imp />
+        </div>
+      </EditorialCard>
+      <EditorialCard number="04" title="Projects" description="Independent Creations." href="/projects" host="crown-host" delay={0.1}>
+        <Crown />
+      </EditorialCard>
+    </div>
+  </section>
+
+  <!-- ====================== NOW ====================== -->
+  <section class="now container" aria-label="Agora">
+    <dl class="now-list" data-stagger>
+      <div>
+        <dt class="meta">Now</dt>
+        <dd>Desenvolvedor de software</dd>
+      </div>
+      <div>
+        <dt class="meta">Building</dt>
+        <dd><a class="link-u" href={url('/projects/hollow-crown')}>Hollow Crown</a></dd>
+      </div>
+      <div>
+        <dt class="meta">Based in</dt>
+        <dd>Minas Gerais, Brasil</dd>
+      </div>
+      <div>
+        <dt class="meta">For recruiters</dt>
+        <dd><a class="link-u" href={url('/dev')}>Portfólio & currículo ↗</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <Marquee items={['The Art of Irreverence', 'Technology', 'Fashion', 'Art', 'Identity']} />
+
+  <!-- ====================== PHILOSOPHY ====================== -->
+  <section class="philosophy" aria-labelledby="philosophy-title">
+    <div class="container">
+      <div class="philosophy-card">
+        <p class="eyebrow philosophy-eyebrow" data-reveal="fade">The Noir Philosophy</p>
+        <h2 class="philosophy-title display" id="philosophy-title">
+          <span data-reveal="lines">Beautifully</span>{' '}
+          <span class="italic" data-reveal="lines" data-delay="0.12">Unconventional.</span>
+        </h2>
+        <p class="philosophy-text" data-reveal="up">An independent expression of technology, art and identity.</p>
+        <a href={url('/about')} class="btn philosophy-btn" data-reveal="up" data-delay="0.1">
+          About William <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    --hero-ratio: 3 / 2;
+    padding-top: 0;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+  }
+  .hero-kicker {
+    margin-top: clamp(2.5rem, 7vw, 6rem);
+    text-align: center;
+    letter-spacing: var(--tracking-wide);
+    font-size: clamp(0.62rem, 0.55rem + 0.3vw, 0.85rem);
+    color: var(--c-ivory);
+  }
+  .hero-title {
+    display: grid;
+    justify-items: center;
+    margin-top: clamp(0.75rem, 2vw, 1.75rem);
+    font-size: clamp(3.3rem, 18.2vw, 20.5rem);
+    line-height: 0.84;
+    letter-spacing: -0.012em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .hero-line {
+    display: block;
+  }
+  .hero-line--italic {
+    font-style: italic;
+    margin-top: -0.02em;
+  }
+  .hero :global(.hero-figure) {
+    margin-top: clamp(2rem, 5vw, 4.5rem);
+  }
+  .hero :global(.hero-figure img) {
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  }
+  .hero-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+  }
+  .hero-scroll-line {
+    position: relative;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--c-line-strong);
+    overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--c-ivory);
+    transform: translateX(-100%);
+    animation: scroll-hint 2.6s var(--ease-in-out) 3;
+  }
+  @keyframes scroll-hint {
+    60%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .hero-tagline {
+    padding-block: clamp(2.5rem, 7vw, 5.5rem);
+    text-align: center;
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-h3);
+    line-height: 1.15;
+    color: var(--c-ivory);
+  }
+
+  /* ---------- Index ---------- */
+  .index {
+    padding-bottom: var(--section);
+  }
+  .index-grid {
+    --offset: clamp(3rem, 9vw, 9rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem) var(--gap);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: var(--offset);
+  }
+  .index-grid > :global(:nth-child(even)) {
+    translate: 0 var(--offset);
+  }
+  .paper-art {
+    display: grid;
+    place-items: center;
+    padding: 12% 14% 8%;
+    background:
+      radial-gradient(80% 60% at 50% 40%, #ece5d8, transparent 70%),
+      var(--c-paper);
+  }
+
+  /* ---------- Now ---------- */
+  .now {
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+  .now-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--c-line);
+  }
+  .now-list > div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 1.25rem 0;
+  }
+  .now-list > div + div {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--c-line);
+  }
+  .now-list dd {
+    font-family: var(--f-display);
+    font-size: var(--t-h4);
+    line-height: 1.2;
+  }
+
+  /* ---------- Philosophy ---------- */
+  .philosophy {
+    padding-block: var(--section) 0;
+  }
+  .philosophy-card {
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    padding: clamp(3rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+    background: var(--c-wine);
+    border-radius: var(--r-photo);
+    text-align: center;
+  }
+  .philosophy-eyebrow {
+    justify-self: start;
+  }
+  .philosophy-title {
+    display: grid;
+    font-size: clamp(3rem, 11vw, 11rem);
+    line-height: 0.95;
+  }
+  .philosophy-text {
+    font-size: var(--t-small);
+    color: var(--c-ivory);
+  }
+  .philosophy-btn {
+    border-color: rgb(222 213 197 / 0.4);
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 900px) {
+    .now-list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .now-list > div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .now-list > div:nth-child(n + 3) {
+      border-top: 1px solid var(--c-line);
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      --hero-ratio: 4 / 5;
+    }
+    .index-grid {
+      grid-template-columns: 1fr;
+      padding-bottom: 0;
+    }
+    .index-grid > :global(:nth-child(even)) {
+      translate: none;
+    }
+  }
+</style>

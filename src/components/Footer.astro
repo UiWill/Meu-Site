@@ -1,0 +1,81 @@
+---
+import { footerSocial, site } from '@/config/site';
+import SocialLinks from './SocialLinks.astro';
+import Imp from './art/Imp.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <hr class="rule" />
+    <div class="footer-body">
+      <SocialLinks ids={footerSocial} />
+      <p class="footer-copy">© WM NOIR — {site.slogan.toUpperCase()}</p>
+      <a href="#top" class="footer-top meta link-u">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">
+    <span class="footer-noir" data-text="NOIR"></span>
+    <span class="footer-imp imp-host" title="Psst.">
+      <Imp tone="noir" title="" />
+    </span>
+  </div>
+  <p class="sr-only">WM NOIR, {year}. {site.tagline}</p>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding-top: clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+  .footer-body {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    padding-block: 2rem 1rem;
+    text-align: center;
+  }
+  .footer-copy {
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    color: var(--c-ash);
+  }
+  .footer-top {
+    color: var(--c-ash);
+  }
+  .footer-mark {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1rem, 4vw, 3rem);
+    height: clamp(5rem, 17vw, 17rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .footer-noir::before {
+    content: attr(data-text);
+  }
+  .footer-noir {
+    font-family: var(--f-display);
+    font-size: clamp(9rem, 34vw, 34rem);
+    line-height: 0.78;
+    letter-spacing: -0.01em;
+    color: var(--c-soft);
+    user-select: none;
+  }
+  .footer-imp {
+    position: absolute;
+    bottom: 0;
+    right: clamp(1rem, 10vw, 12rem);
+    width: clamp(3.4rem, 7vw, 6.5rem);
+    transform: translateY(18%);
+    pointer-events: auto;
+    cursor: default;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .footer-imp:hover {
+    transform: translateY(4%) rotate(-4deg);
+  }
+</style>

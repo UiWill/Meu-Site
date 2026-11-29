@@ -1,0 +1,192 @@
+---
+/**
+ * ABOUT — apresentação pessoal (não é currículo).
+ * TEXTO EM RASCUNHO para revisão do William antes da publicação (docs/REVISAR.md).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ImageReveal from '@/components/ImageReveal.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import portrait from '@/assets/photos/portrait-bw.png';
+import { url } from '@/lib/url';
+
+const disciplines = [
+  { n: '01', title: 'Software', text: 'Minha profissão. Sistemas, APIs e integrações que precisam funcionar todos os dias.', href: '/dev', link: 'Digital' },
+  { n: '02', title: 'Fashion', text: 'Moda alternativa, fotografia editorial e modelagem fotográfica. Roupa como linguagem.', href: '/editorial', link: 'Editorial' },
+  { n: '03', title: 'Art', text: 'Ilustração, direção de arte e experimentos visuais — com humor quando possível.', href: '/archive', link: 'Archive' },
+  { n: '04', title: 'Independent', text: 'Jogos, produtos e ideias próprias, como o Hollow Crown.', href: '/projects', link: 'Projects' },
+];
+---
+
+<BaseLayout title="About" description="Sobre William Martins — desenvolvedor de software, moda, arte e projetos independentes. A filosofia por trás da WM NOIR.">
+  <header class="about-head container">
+    <h1 class="sr-only">Sobre William Martins</h1>
+    <div class="about-meta" data-reveal="fade" data-immediate>
+      <span class="meta">About</span>
+      <span class="eyebrow muted">William Martins</span>
+    </div>
+    <blockquote class="about-quote display">
+      <p data-reveal="lines" data-immediate data-delay="0.1">
+        I exist somewhere between technology and art. <span class="italic">Between structure and chaos.</span>
+      </p>
+    </blockquote>
+  </header>
+
+  <section class="container about-main" aria-label="Apresentação">
+    <ImageReveal
+      class="about-photo"
+      src={portrait}
+      alt="Retrato de William Martins em preto e branco"
+      caption="Fig. 02 — W.M."
+      ratio="4 / 5"
+      focus="50% 35%"
+      sizes="(min-width: 900px) 40vw, 94vw"
+      parallax={0.08}
+    />
+    <div class="about-text">
+      <p class="lead" data-reveal="up">
+        Sou William Martins. Desenvolvo software profissionalmente — sistemas, APIs e integrações que precisam funcionar todos os dias.
+        Mas código é só uma das linguagens que eu uso.
+      </p>
+      <p data-reveal="up">
+        Moda, fotografia e direção de arte são as outras. Gosto de imagens que contam histórias, de roupas que dizem alguma coisa e de
+        criar coisas que não cabem em uma categoria só — como o Hollow Crown, o jogo independente que estou desenvolvendo.
+      </p>
+      <p data-reveal="up">
+        A WM NOIR nasceu dessa mistura: um lugar para reunir tudo o que eu crio, exploro e me recuso a separar. Técnica e expressão.
+        Seriedade e um pouco de irreverência.
+      </p>
+      <p class="about-sign display" data-reveal="fade">— W.M.</p>
+    </div>
+  </section>
+
+  <section class="container about-disc" aria-labelledby="disc-title">
+    <SectionHeading index="01 — 04" label="Four languages" id="disc-title" />
+    <ul class="disc-list" role="list">
+      {
+        disciplines.map((d) => (
+          <li data-reveal="up">
+            <a href={url(d.href)} data-cursor={d.link}>
+              <span class="meta">{d.n}</span>
+              <h3 class="display disc-title">{d.title}</h3>
+              <p class="muted">{d.text}</p>
+              <span class="eyebrow disc-link">
+                {d.link} <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container about-philo" aria-labelledby="philo-title">
+    <p class="eyebrow muted" data-reveal="fade">The Noir Philosophy</p>
+    <h2 class="display philo-title" id="philo-title" data-reveal="lines">
+      WM NOIR is the independent expression of everything I create, explore and refuse to be limited by.
+    </h2>
+    <div class="philo-actions" data-reveal="up">
+      <a class="btn btn--wine" href={url('/contact')}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn" href={url('/dev')}>Portfólio profissional <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-meta {
+    display: flex;
+    gap: 1.25rem;
+    padding-block: 1.1rem;
+  }
+  .about-quote {
+    padding-block: clamp(3rem, 9vw, 8rem);
+    font-size: clamp(2.3rem, 1rem + 5.6vw, 7rem);
+    line-height: 1;
+    max-width: 16ch;
+  }
+  .about-quote .italic {
+    color: var(--c-ivory-dim);
+  }
+  .about-main {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    align-items: end;
+    padding-bottom: var(--section);
+  }
+  .about-text {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 40rem;
+    color: var(--c-ivory-dim);
+  }
+  .about-text .lead {
+    color: var(--c-ivory);
+  }
+  .about-sign {
+    font-size: var(--t-h3);
+    font-style: italic;
+    color: var(--c-ivory);
+  }
+  .about-disc {
+    padding-bottom: var(--section);
+  }
+  .disc-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+    margin-top: 1.5rem;
+  }
+  .disc-list a {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    height: 100%;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line-strong);
+    transition: border-color var(--d-fast) ease;
+  }
+  .disc-list a:hover {
+    border-color: var(--c-wine);
+  }
+  .disc-title {
+    font-size: var(--t-h3);
+    transition: transform 0.7s var(--ease-out);
+  }
+  .disc-list a:hover .disc-title {
+    font-style: italic;
+    transform: translateX(0.2rem);
+  }
+  .disc-link {
+    margin-top: auto;
+  }
+  .about-philo {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: var(--section);
+  }
+  .philo-title {
+    max-width: 22ch;
+    font-size: var(--t-h2);
+    line-height: 1.05;
+  }
+  .philo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  @media (max-width: 1000px) {
+    .disc-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 800px) {
+    .about-main {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .disc-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

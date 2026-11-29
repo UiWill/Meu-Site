@@ -1,0 +1,129 @@
+---
+/**
+ * Entrada editorial do índice: grande imagem/ilustração, numeração, título,
+ * descrição e seta. A mídia entra pelo slot (foto, ilustração ou placa).
+ */
+import { url } from '@/lib/url';
+
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  cursor?: string;
+  /** classe extra no link (ativa o hover da ilustração: imp-host, crown-host…) */
+  host?: string;
+  ratio?: string;
+  delay?: number;
+}
+const { number, title, description, href, cursor = 'Explore', host = '', ratio = '4 / 5', delay = 0 } = Astro.props;
+---
+
+<a class:list={['ecard', host]} href={url(href)} data-cursor={cursor}>
+  <div class="ecard-media" style={`aspect-ratio:${ratio}`} data-reveal="image" data-delay={delay}>
+    <div class="ecard-inner">
+      <slot />
+    </div>
+  </div>
+  <div class="ecard-row">
+    <span class="ecard-num meta">{number}</span>
+    <h3 class="ecard-title">{title}</h3>
+    <span class="ecard-arrow" aria-hidden="true">↗</span>
+  </div>
+  <p class="ecard-desc">{description}</p>
+</a>
+
+<style>
+  .ecard {
+    display: block;
+    position: relative;
+  }
+  .ecard-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: var(--c-soft);
+    isolation: isolate;
+  }
+  .ecard-inner {
+    position: absolute;
+    inset: 0;
+    transition:
+      transform 1.4s var(--ease-out),
+      filter 0.8s ease;
+  }
+  .ecard-inner > :global(*) {
+    width: 100%;
+    height: 100%;
+  }
+  .ecard-inner :global(img) {
+    object-fit: cover;
+  }
+  .ecard:hover .ecard-inner,
+  .ecard:focus-visible .ecard-inner {
+    transform: scale(1.045);
+  }
+  .ecard-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    pointer-events: none;
+  }
+  .ecard-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-top: 1.1rem;
+  }
+  .ecard-num {
+    transition: color var(--d-fast) ease;
+  }
+  .ecard-title {
+    position: relative;
+    font-family: var(--f-display);
+    font-size: var(--t-h3);
+    line-height: 1;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .ecard-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 2.2rem;
+    height: 2px;
+    background: var(--c-wine);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .ecard-arrow {
+    font-size: 1.05rem;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .ecard-desc {
+    margin-top: 0.55rem;
+    padding-left: calc(1.4rem + 0.9rem);
+    font-size: var(--t-small);
+    color: var(--c-ash);
+  }
+  .ecard:hover .ecard-title,
+  .ecard:focus-visible .ecard-title {
+    font-style: italic;
+    transform: translateX(0.2rem);
+  }
+  .ecard:hover .ecard-title::after,
+  .ecard:focus-visible .ecard-title::after {
+    transform: scaleX(1);
+  }
+  .ecard:hover .ecard-arrow,
+  .ecard:focus-visible .ecard-arrow {
+    transform: rotate(45deg);
+  }
+  .ecard:hover .ecard-num {
+    color: var(--c-ivory);
+  }
+</style>

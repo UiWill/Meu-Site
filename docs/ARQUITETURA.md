@@ -1,0 +1,149 @@
+# WM NOIR — Arquitetura e manual de atualização
+
+## Visão geral
+
+| Camada | Escolha | Por quê |
+| --- | --- | --- |
+| Framework | **Astro 7** (site estático) | HTML pronto no build, zero JS desnecessário, ótimo para site editorial; hospeda em qualquer lugar. |
+| Linguagem | **TypeScript** (modo strict) | Dados profissionais e projetos tipados: erro de digitação quebra o build, não o site. |
+| Estilo | **CSS moderno + design tokens** | `src/styles/tokens.css` concentra paleta, tipografia, espaçamento e tempos. |
+| Animação | **GSAP** (SplitText + ScrollTrigger) | Revelações de texto e imagem; ScrollTrigger só no parallax. Uma única biblioteca. |
+| Transição entre páginas | **View Transitions nativas** (CSS) | Cortina vinho entre páginas sem framework de roteamento. Navegadores sem suporte trocam de página normalmente. |
+| Fontes | **Bodoni Moda**, **Inter**, **IBM Plex Mono** (Fontsource, licença SIL OFL) | Auto-hospedadas, com preload das principais. |
+| Imagens | `astro:assets` | WebP responsivo com várias larguras, `width/height` definidos, lazy loading fora da dobra. |
+
+Sem rastreadores, sem jQuery, sem CDN externa: tudo é servido pelo próprio site.
+
+## Estrutura
+
+```
+src/
+  config/site.ts        marca, slogans, navegação, redes, contato, assuntos do contato
+  data/
+    profile.ts          carreira (página /dev)
+    projects.ts         projetos (/projects, /projects/[slug] e /dev)
+    editorial.ts        ensaios fotográficos (/editorial)
+    archive.ts          entradas do Archive
+    journal.ts          estrutura do futuro NOIR JOURNAL (sem páginas ainda)
+  i18n/ui.ts            textos de interface PT/EN
+  styles/
+    tokens.css          design tokens
+    global.css          base, utilitários, grão, transições entre páginas
+  scripts/
+    main.ts             ponto de entrada
+    motion.ts           sistema de animação declarativo (data-reveal, data-stagger, data-parallax)
+    menu.ts             menu em tela cheia acessível
+    cursor.ts           cursor personalizado (só mouse)
+    lightbox.ts         visualizador ampliado (<dialog>)
+    intro.ts            abertura editorial (1ª visita da sessão)
+  components/
+    Header, Menu, Footer, SocialLinks, SectionHeading, PageHeader,
+    EditorialCard, ProjectCard, ImageReveal, Placeholder, Lightbox,
+    Marquee, Cursor, Intro
+    art/                ilustrações vetoriais próprias: Imp (mascote), Crown, Desk,
+                        ContactSheet, Wordmark, Palette
+  layouts/BaseLayout.astro   SEO, Open Graph, fontes, scripts globais
+  pages/                rotas: / /editorial /dev /archive /projects /projects/[slug]
+                        /about /contact /404 /robots.txt
+public/
+  brand/                logotipos oficiais (SVG/PNG) gerados por `npm run brand`
+  cv/                   currículo em PDF
+  favicon.svg, favicon-32.png, apple-touch-icon.png, og.png
+scripts/build-brand.mjs gerador da identidade tipográfica (texto → contornos vetoriais)
+legacy/                 site antigo preservado (HTML/CSS/JS, imagens, documentos)
+```
+
+## Comandos
+
+```bash
+npm install         # instala dependências
+npm run dev         # servidor local em http://localhost:4321
+npm run build       # checa tipos + gera dist/
+npm run preview     # serve dist/ localmente
+npm run brand       # regenera logotipos, favicon e imagem de compartilhamento
+```
+
+## Como atualizar conteúdo
+
+**Trocar a foto principal da Home** — coloque a foto em `src/assets/photos/` e troque o
+`import portrait from ...` em `src/pages/index.astro`. Ajuste `focus="50% 32%"` para
+enquadrar o rosto (horizontal% vertical%).
+
+**Publicar um ensaio** — veja as instruções no topo de `src/data/editorial.ts`. Cada bloco é
+uma "página": `wide` (tela ampla), `pair` (díptico), `tall-text` (vertical + texto),
+`statement` (frase). Placas sem `src` aparecem como "Aguardando fotografia".
+
+**Novo projeto** — acrescente um objeto em `src/data/projects.ts`. `kinds: ['independent']`
+aparece em /projects; `['professional']` aparece em /dev; os dois, nos dois lugares.
+A página `/projects/<slug>` é criada automaticamente.
+
+**Carreira** — `src/data/profile.ts` (experiência, stack, serviços, formação).
+
+**Nova entrada no Archive** — `src/data/archive.ts`.
+
+**Redes e e-mail** — `src/config/site.ts`.
+
+## Sistema de animação
+
+Os componentes só declaram atributos; `src/scripts/motion.ts` faz o resto:
+
+| Atributo | Efeito |
+| --- | --- |
+| `data-reveal="chars"` | letras sobem por máscara (manchetes) |
+| `data-reveal="lines"` | linhas reveladas por máscara |
+| `data-reveal="image"` | imagem revelada por recorte + zoom suave |
+| `data-reveal="up"` / `"fade"` | bloco aparece (subindo ou não) |
+| `data-stagger` | filhos entram em sequência |
+| `data-parallax="0.12"` | parallax sutil (só telas ≥ 900 px) |
+| `data-delay="0.2"` | atraso |
+| `data-immediate` | anima ao carregar, sem esperar a rolagem |
+
+Regras respeitadas: sem scroll hijacking, rolagem nativa, `prefers-reduced-motion` desliga
+tudo (inclusive a abertura e as transições), conteúdo visível sem JavaScript (o estado
+escondido só existe com a classe `html.js.motion`, e um temporizador de segurança remove
+essa classe se o script falhar). O marquee só anima quando visível. O grão é estático.
+
+## Idiomas
+
+Português é o idioma principal; nomes editoriais ficam em inglês. `src/i18n/ui.ts` já tem
+os textos de interface em PT e EN. Para lançar o inglês depois da revisão:
+1. ativar `i18n` no `astro.config.mjs` (`locales: ['pt', 'en']`, `defaultLocale: 'pt'`);
+2. criar `src/pages/en/...` reaproveitando os componentes;
+3. traduzir os arquivos de `src/data` (ex.: `profile.en.ts`).
+Nada em inglês incompleto foi publicado.
+
+## NOIR JOURNAL (futuro)
+
+A estrutura de dados está em `src/data/journal.ts` (volume, edição, data, capa, ensaio,
+projetos). Quando houver a primeira edição: criar `src/pages/journal/index.astro` e
+`src/pages/journal/[issue].astro`. A Home pode então receber a capa da edição atual.
+
+## Publicação
+
+O site gera arquivos estáticos em `dist/`. Opções:
+
+- **GitHub Pages (repositório atual)** — já existe o workflow `.github/workflows/deploy.yml`,
+  disparado **apenas manualmente** (Actions → Deploy → Run workflow). Antes, em
+  *Settings → Pages*, mudar a fonte para "GitHub Actions". Sem domínio próprio, defina a
+  variável `BASE_PATH=/Meu-Site` e `SITE_URL=https://uiwill.github.io`.
+- **Domínio próprio (wmnoir.com)** — Cloudflare Pages, Netlify ou Vercel: comando
+  `npm run build`, pasta `dist`. Com domínio próprio, `BASE_PATH` fica `/` (padrão).
+
+Nada foi publicado. A versão pública atual (site antigo na branch `main`) continua intacta.
+
+## Qualidade medida (build de produção, Lighthouse 12, 29/11/2026)
+
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO |
+| --- | --- | --- | --- | --- |
+| Home (desktop) | 100 | 100 | 100 | 100 |
+| Home (mobile, 4G simulado) | 93 | 100 | 100 | 100 |
+| /dev (mobile) | 98 | 100 | 100 | 100 |
+| /editorial (mobile) | 98 | 100 | 100 | 100 |
+| /archive (mobile) | 98 | 100 | 100 | 100 |
+| /projects/hollow-crown (mobile) | 95 | 100 | 100 | 100 |
+| /about (mobile) | 98 | 100 | 100 | 100 |
+| /contact (mobile) | 98 | 100 | 100 | 100 |
+
+No mobile da Home, o LCP (~3 s simulado) inclui a abertura editorial da primeira visita.
+Sem estouro horizontal em 375 px em nenhuma página; com `prefers-reduced-motion` todo o
+conteúdo aparece imediatamente.

@@ -1,0 +1,207 @@
+---
+import { nav, site, footerSocial } from '@/config/site';
+import { url, isCurrent } from '@/lib/url';
+import { useTranslations } from '@/i18n/ui';
+import SocialLinks from './SocialLinks.astro';
+
+const t = useTranslations('pt');
+const path = Astro.url.pathname;
+---
+
+<div id="site-menu" class="menu" hidden>
+  <div class="menu-panel">
+    <div class="container menu-top">
+      <a href={url('/')} class="menu-logo">WM NOIR<span>.</span></a>
+      <button
+        type="button"
+        class="menu-close"
+        data-menu-toggle
+        aria-expanded="true"
+        aria-controls="site-menu"
+        aria-label={t('menu.close')}
+        data-label-open={t('menu.open')}
+        data-label-close={t('menu.close')}
+      >
+        <span data-menu-text>Close</span>
+        <span class="x" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="container menu-nav" aria-label={t('menu.label')}>
+      <ol role="list">
+        {
+          nav.map((item, i) => (
+            <li>
+              <a href={url(item.href)} aria-current={isCurrent(path, item.href) ? 'page' : undefined} data-cursor="Ir">
+                <span class="menu-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="menu-mask">
+                  <span class="menu-label" data-menu-item>
+                    {item.label}
+                  </span>
+                </span>
+                <span class="menu-desc">{item.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="container menu-foot">
+      <p class="eyebrow" data-menu-extra>{site.slogan}</p>
+      <div data-menu-extra><SocialLinks ids={footerSocial} /></div>
+      <p class="eyebrow" data-menu-extra>{site.tagline}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu);
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  .menu-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--c-wine);
+    color: var(--c-ivory);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+    border-bottom: 1px solid rgb(222 213 197 / 0.2);
+    max-width: none;
+  }
+  .menu-logo {
+    font-family: var(--f-display);
+    font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem);
+    font-weight: 500;
+    font-variation-settings: 'opsz' 28;
+  }
+  .menu-logo span {
+    color: var(--c-black);
+  }
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .x {
+    position: relative;
+    width: 18px;
+    height: 18px;
+  }
+  .x::before,
+  .x::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .x::after {
+    transform: rotate(-45deg);
+  }
+  .menu-nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(1.5rem, 5vh, 4rem);
+    max-width: none;
+  }
+  .menu-nav ol {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+  }
+  .menu-nav li + li {
+    border-top: 1px solid rgb(222 213 197 / 0.16);
+  }
+  .menu-nav a {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.15em;
+  }
+  .menu-num {
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    color: rgb(222 213 197 / 0.6);
+    transition: color var(--d-fast) ease;
+  }
+  .menu-mask {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.06em;
+  }
+  .menu-label {
+    display: inline-block;
+    font-family: var(--f-display);
+    font-size: clamp(2.3rem, 1.2rem + 5.6vw, 7.2rem);
+    line-height: 1;
+    transition:
+      transform 0.7s var(--ease-out),
+      color var(--d-fast) ease;
+  }
+  .menu-desc {
+    font-size: var(--t-small);
+    color: rgb(222 213 197 / 0.7);
+    text-align: right;
+  }
+  .menu-nav a:hover .menu-label,
+  .menu-nav a:focus-visible .menu-label {
+    font-style: italic;
+    transform: translateX(0.18em);
+  }
+  .menu-nav a:hover .menu-num,
+  .menu-nav a[aria-current='page'] .menu-num {
+    color: var(--c-black);
+  }
+  .menu-nav a[aria-current='page'] .menu-label {
+    font-style: italic;
+  }
+  .menu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(222 213 197 / 0.2);
+    max-width: none;
+  }
+  .menu-foot :global(.social--icons a:hover) {
+    background: var(--c-black);
+  }
+  @media (max-width: 700px) {
+    .menu-nav a {
+      grid-template-columns: 2.4rem 1fr;
+    }
+    .menu-desc {
+      display: none;
+    }
+    .menu-foot {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+</style>

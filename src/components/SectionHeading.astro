@@ -1,0 +1,57 @@
+---
+/**
+ * Cabeçalho de seção editorial: linha fina + índice à esquerda + rótulo/link à direita.
+ * Ex.: "01 — 04 / The Index" ........ "Explore the world"
+ */
+import { url } from '@/lib/url';
+
+interface Props {
+  index?: string;
+  label: string;
+  aside?: string;
+  href?: string;
+  id?: string;
+  class?: string;
+}
+const { index, label, aside, href, id, class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-heading', className]} data-reveal="fade">
+  <h2 class="sh-left" id={id}>
+    {index && <span class="meta sh-index">{index}</span>}
+    <span class="eyebrow">{label}</span>
+  </h2>
+  {
+    aside &&
+      (href ? (
+        <a class="eyebrow sh-aside link-u" href={url(href)}>
+          {aside}
+        </a>
+      ) : (
+        <span class="eyebrow sh-aside">{aside}</span>
+      ))
+  }
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .sh-left {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-size: inherit;
+  }
+  .sh-index {
+    color: var(--c-ash);
+  }
+  .sh-aside {
+    color: var(--c-ivory);
+  }
+</style>

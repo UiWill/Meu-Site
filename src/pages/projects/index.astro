@@ -1,0 +1,30 @@
+---
+/** PROJECTS — criações independentes (jogos, produtos autorais, a própria marca). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { independentProjects } from '@/data/projects';
+---
+
+<BaseLayout title="Projects" description="Projects — criações independentes de William Martins: o jogo Hollow Crown, a marca WM NOIR e produtos autorais.">
+  <PageHeader
+    index="04 / 04"
+    section="Projects"
+    title="Projects"
+    italic="Independent creations."
+    intro="Jogos, produtos e ideias próprias. Nem tudo aqui é trabalho — mas tudo aqui é autoral."
+    aside={`${independentProjects.length} projects`}
+  />
+
+  <div class="container projects-list">
+    {independentProjects.map((project, i) => <ProjectCard project={project} index={i} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .projects-list {
+    display: grid;
+    gap: clamp(5rem, 12vw, 10rem);
+    padding-bottom: var(--section);
+  }
+</style>

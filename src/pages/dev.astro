@@ -1,0 +1,564 @@
+---
+/**
+ * DIGITAL / PORTFÓLIO PROFISSIONAL — para recrutadores, clientes e contatos.
+ * Navegação objetiva: currículo, projetos e contato encontráveis em segundos.
+ * Todo o conteúdo vem de src/data/profile.ts e src/data/projects.ts.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { profile, specializations, experience, skills, services, education, languagesSpoken } from '@/data/profile';
+import { professionalProjects } from '@/data/projects';
+import { contact, social } from '@/config/site';
+import { url, mailto } from '@/lib/url';
+
+const sections = [
+  { id: 'perfil', label: 'Perfil' },
+  { id: 'experiencia', label: 'Experiência' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'servicos', label: 'Serviços' },
+  { id: 'formacao', label: 'Formação' },
+  { id: 'contato', label: 'Contato' },
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<BaseLayout
+  title="Digital — Desenvolvedor de Software"
+  description="William Martins — Desenvolvedor Full Stack: Node.js, Ruby on Rails, APIs REST e integrações fiscais. Experiência, projetos, stack e currículo para download."
+>
+  <!-- ============ Apresentação ============ -->
+  <header class="dev-hero container">
+    <div class="dev-meta" data-reveal="fade" data-immediate>
+      <span class="meta">02 / 04</span>
+      <span class="eyebrow muted">Digital — Development & Technology</span>
+      <span class="eyebrow dev-available"><i aria-hidden="true"></i>{profile.availability}</span>
+    </div>
+    <h1 class="dev-title display">
+      <span data-reveal="chars" data-immediate data-delay="0.05">{profile.name}</span>{' '}
+      <span class="italic dev-role" data-reveal="lines" data-immediate data-delay="0.25">{profile.role}</span>
+    </h1>
+    <div class="dev-intro">
+      <p class="lead" data-reveal="up" data-immediate data-delay="0.4">{profile.summary}</p>
+      <div class="dev-actions" data-reveal="up" data-immediate data-delay="0.5">
+        <a class="btn btn--wine" href={url(contact.cv)} download>Baixar currículo (PDF) <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn" href={social.github.href} target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href={social.linkedin.href} target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href={mailto(contact.email, 'Contato profissional')}>E-mail <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <nav class="dev-toc" aria-label="Seções desta página" data-reveal="fade" data-immediate data-delay="0.6">
+      <ol role="list">
+        {sections.map((s, i) => (
+          <li><a class="link-u" href={`#${s.id}`}><span class="meta">{pad(i + 1)}</span> {s.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+  </header>
+
+  <!-- ============ 01 Perfil ============ -->
+  <section class="container dev-section" id="perfil" aria-labelledby="h-perfil">
+    <SectionHeading index="01" label="Perfil" id="h-perfil" aside={profile.location} />
+    <div class="split">
+      <p class="display dev-statement" data-reveal="lines">{profile.values}</p>
+      <ul class="spec-list" role="list" data-stagger>
+        {specializations.map((s) => (
+          <li>
+            <h3 class="spec-title">{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 02 Experiência ============ -->
+  <section class="container dev-section" id="experiencia" aria-labelledby="h-exp">
+    <SectionHeading index="02" label="Experiência" id="h-exp" />
+    <ol class="xp-list" role="list">
+      {experience.map((x) => (
+        <li class="xp" data-reveal="up">
+          <div class="xp-side">
+            <p class="meta">{x.period}</p>
+            <p class="xp-company display">{x.company}</p>
+          </div>
+          <div class="xp-main">
+            <h3 class="xp-role">{x.role}</h3>
+            <p class="muted xp-context">{x.context}</p>
+            <ul class="xp-points">
+              {x.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            <p class="chips" aria-label="Tecnologias">
+              {x.stack.map((t) => <span class="chip">{t}</span>)}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ============ 03 Projetos ============ -->
+  <section class="container dev-section" id="projetos" aria-labelledby="h-proj">
+    <SectionHeading index="03" label="Projetos" id="h-proj" aside={`${professionalProjects.length} projetos`} />
+    <div class="proj-list">
+      {professionalProjects.map((p, i) => (
+        <details class="proj" name="projects">
+          <summary data-cursor="Abrir">
+            <span class="meta">{pad(i + 1)}</span>
+            <span class="proj-name display">{p.name}</span>
+            <span class="proj-concept muted">{p.concept}</span>
+            <span class="proj-status eyebrow">{p.statusLabel}</span>
+            <span class="proj-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="proj-body">
+            <div class="proj-text">
+              <p>{p.description}</p>
+              {p.problem && (
+                <p>
+                  <span class="eyebrow muted">Problema resolvido</span>
+                  <br />
+                  {p.problem}
+                </p>
+              )}
+              {p.role && (
+                <p>
+                  <span class="eyebrow muted">Participação</span>
+                  <br />
+                  {p.role}
+                </p>
+              )}
+              <p class="chips" aria-label="Tecnologias">
+                {p.stack.map((t) => <span class="chip">{t}</span>)}
+              </p>
+              <div class="proj-links">
+                {p.links.map((l) => (
+                  <a class="btn" href={url(l.href)} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                    {l.label} <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+                {p.kinds.includes('independent') && (
+                  <a class="btn" href={url(`/projects/${p.slug}`)}>Página do projeto <span class="arrow" aria-hidden="true">→</span></a>
+                )}
+                {p.links.length === 0 && !p.kinds.includes('independent') && (
+                  <a class="btn" href={mailto(contact.email, `Código — ${p.name}`)}>Solicitar código <span class="arrow" aria-hidden="true">↗</span></a>
+                )}
+              </div>
+            </div>
+            {p.image && (
+              <div class="proj-media">
+                <Image src={p.image} alt={p.imageAlt ?? p.name} widths={[480, 800, 1000]} sizes="(min-width: 900px) 40vw, 90vw" />
+              </div>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+    <p class="meta dev-note">Também em desenvolvimento: <a class="link-u" href={url('/projects/hollow-crown')}>Hollow Crown</a>, jogo independente na Unreal Engine.</p>
+  </section>
+
+  <!-- ============ 04 Stack ============ -->
+  <section class="container dev-section" id="stack" aria-labelledby="h-stack">
+    <SectionHeading index="04" label="Stack" id="h-stack" aside="Sem barras de porcentagem" />
+    <dl class="stack-grid" data-stagger="0.05">
+      {skills.map((g) => (
+        <div class="stack-group">
+          <dt class="meta">{g.group}</dt>
+          <dd>
+            <ul role="list">
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- ============ 05 Serviços ============ -->
+  <section class="container dev-section" id="servicos" aria-labelledby="h-serv">
+    <SectionHeading index="05" label="Serviços" id="h-serv" />
+    <ol class="serv-list" role="list">
+      {services.map((s, i) => (
+        <li data-reveal="up">
+          <span class="meta">{pad(i + 1)}</span>
+          <h3 class="display serv-title">{s.title}</h3>
+          <p class="muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ============ 06 Formação ============ -->
+  <section class="container dev-section" id="formacao" aria-labelledby="h-edu">
+    <SectionHeading index="06" label="Formação & idiomas" id="h-edu" />
+    <div class="edu-grid">
+      <ul role="list" class="edu-list" data-stagger>
+        {education.map((e) => (
+          <li>
+            <p class="meta">{e.period}</p>
+            <h3 class="edu-title">{e.title}</h3>
+            <p class="muted">{e.institution}</p>
+          </li>
+        ))}
+      </ul>
+      <ul role="list" class="edu-list" data-stagger>
+        {languagesSpoken.map((l) => (
+          <li>
+            <p class="meta">Idioma</p>
+            <h3 class="edu-title">{l.language}</h3>
+            <p class="muted">{l.level}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 07 Contato ============ -->
+  <section class="container dev-section" id="contato" aria-labelledby="h-contact">
+    <SectionHeading index="07" label="Contato profissional" id="h-contact" />
+    <div class="dev-cta">
+      <h2 class="display dev-cta-title" data-reveal="lines">Vamos construir <span class="italic">algo sólido.</span></h2>
+      <div class="dev-actions">
+        <a class="btn btn--wine" href={mailto(contact.email, 'Contato profissional')}>{contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href={url(contact.cv)} download>Currículo (PDF) <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn" href={url('/contact')}>Outras formas de contato <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dev-hero {
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+  .dev-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+  }
+  .dev-available {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+  }
+  .dev-available i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-ivory);
+    box-shadow: 0 0 0 4px rgb(113 29 43 / 0.75);
+  }
+  .dev-title {
+    display: grid;
+    margin-top: clamp(2rem, 6vw, 5rem);
+    font-size: clamp(2.9rem, 1rem + 8.4vw, 9.6rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .dev-role {
+    color: var(--c-ivory-dim);
+  }
+  .dev-intro {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: end;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  .dev-intro .lead {
+    max-width: 52ch;
+  }
+  .dev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .dev-toc {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .dev-toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    padding-block: 1rem;
+    list-style: none;
+  }
+  .dev-toc a {
+    font-size: var(--t-small);
+  }
+  .dev-section {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: 2rem;
+  }
+  .dev-statement {
+    font-size: var(--t-h2);
+    font-style: italic;
+    line-height: 1.02;
+  }
+  .spec-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .spec-title,
+  .xp-role,
+  .edu-title {
+    font-size: var(--t-body);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .spec-list li {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .xp-list {
+    display: grid;
+  }
+  .xp {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(1.25rem, 5vw, 5rem);
+    padding-block: 2.25rem;
+  }
+  .xp + .xp {
+    border-top: 1px solid var(--c-line);
+  }
+  .xp-company {
+    margin-top: 0.4rem;
+    font-size: var(--t-h3);
+  }
+  .xp-main {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .xp-points {
+    display: grid;
+    gap: 0.55rem;
+    padding-left: 1.1rem;
+    color: var(--c-ivory-dim);
+  }
+  .xp-points li::marker {
+    color: var(--c-wine);
+    content: '— ';
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+  }
+  .chip {
+    padding: 0.3em 0.7em;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.04em;
+    color: var(--c-ivory-dim);
+  }
+
+  .proj-list {
+    margin-top: 0.5rem;
+  }
+  .proj {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .proj summary {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(9rem, 1.1fr) 2fr auto 2rem;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 1.5rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .proj summary::-webkit-details-marker {
+    display: none;
+  }
+  .proj-name {
+    font-size: var(--t-h3);
+    line-height: 1;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .proj summary:hover .proj-name,
+  .proj[open] .proj-name {
+    font-style: italic;
+    transform: translateX(0.2rem);
+  }
+  .proj-concept {
+    font-size: var(--t-small);
+  }
+  .proj-status {
+    color: var(--c-ivory-dim);
+  }
+  .proj-toggle {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    justify-self: end;
+    align-self: center;
+  }
+  .proj-toggle::before,
+  .proj-toggle::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .proj-toggle::after {
+    transform: rotate(90deg);
+  }
+  .proj[open] .proj-toggle::after {
+    transform: rotate(0deg);
+  }
+  .proj-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: 0 0 2.5rem calc(2.5rem + 1.25rem);
+  }
+  .proj-text {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    color: var(--c-ivory-dim);
+  }
+  .proj-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .proj-media {
+    background: var(--c-paper);
+    border-radius: var(--r-photo);
+    padding: 4%;
+  }
+  .proj-media :global(img) {
+    mix-blend-mode: multiply;
+  }
+  .dev-note {
+    margin-top: 1.5rem;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 1rem;
+    border-left: 1px solid var(--c-line);
+  }
+  .stack-group {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .stack-group ul {
+    display: grid;
+    gap: 0.3rem;
+    list-style: none;
+    padding: 0;
+    font-family: var(--f-display);
+    font-size: var(--t-h4);
+    line-height: 1.25;
+  }
+
+  .serv-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap);
+    margin-top: 1.5rem;
+  }
+  .serv-list li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-wine);
+  }
+  .serv-title {
+    font-size: var(--t-h4);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    margin-top: 1rem;
+  }
+  .edu-list {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+  }
+  .edu-list li {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .dev-cta {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  .dev-cta-title {
+    font-size: var(--t-h2);
+  }
+
+  @media (max-width: 1100px) {
+    .serv-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stack-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .dev-intro,
+    .split,
+    .xp,
+    .proj-body,
+    .edu-grid {
+      grid-template-columns: 1fr;
+    }
+    .proj summary {
+      grid-template-columns: 2rem 1fr 1.5rem;
+    }
+    .proj-concept,
+    .proj-status {
+      grid-column: 2;
+    }
+    .proj-toggle {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .proj-body {
+      padding-left: 0;
+    }
+    .dev-available {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .serv-list,
+    .stack-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

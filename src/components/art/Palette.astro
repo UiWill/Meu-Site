@@ -1,0 +1,57 @@
+---
+/** Paleta oficial WM NOIR em faixas proporcionais ao uso (70 / 20 / 7 / 3). */
+const swatches = [
+  { name: 'Absolute Black', hex: '#000000', use: 'Fundo principal', flex: 30, ink: '#DED5C5' },
+  { name: 'Soft Black', hex: '#141414', use: 'Superfícies', flex: 22, ink: '#DED5C5' },
+  { name: 'Vintage Ivory', hex: '#DED5C5', use: 'Tipografia editorial', flex: 20, ink: '#000' },
+  { name: 'Noir Wine', hex: '#711D2B', use: 'Assinatura', flex: 12, ink: '#DED5C5' },
+  { name: 'Dark Tobacco', hex: '#504038', use: 'Texturas', flex: 9, ink: '#DED5C5' },
+  { name: 'Silver Ash', hex: '#929292', use: 'Textos secundários', flex: 7, ink: '#000' },
+];
+---
+
+<div class="palette" role="img" aria-label="Paleta oficial: Absolute Black, Soft Black, Vintage Ivory, Noir Wine, Dark Tobacco e Silver Ash">
+  {
+    swatches.map((s) => (
+      <div class="swatch" style={`--bg:${s.hex};--ink:${s.ink};--flex:${s.flex}`} aria-hidden="true">
+        <span class="swatch-name">{s.name}</span>
+        <span class="swatch-hex">{s.hex}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .palette {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--c-line);
+  }
+  .swatch {
+    flex: var(--flex);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: flex 0.9s var(--ease-out);
+  }
+  .swatch:hover {
+    flex: calc(var(--flex) * 2);
+  }
+  .swatch-name {
+    font-family: var(--f-display);
+    font-size: 1.35rem;
+    letter-spacing: 0;
+    text-transform: none;
+    font-style: italic;
+  }
+</style>

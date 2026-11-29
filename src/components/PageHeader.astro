@@ -1,0 +1,62 @@
+---
+/**
+ * Capa das páginas internas: linha de metadados, título editorial grande
+ * (parte normal + parte em itálico) e texto de abertura.
+ */
+interface Props {
+  index: string;
+  section: string;
+  title: string;
+  italic?: string;
+  intro?: string;
+  aside?: string;
+}
+const { index, section, title, italic, intro, aside } = Astro.props;
+---
+
+<header class="page-header container">
+  <div class="ph-meta" data-reveal="fade" data-immediate>
+    <span class="meta">{index}</span>
+    <span class="eyebrow muted">{section}</span>
+    {aside && <span class="eyebrow muted ph-aside">{aside}</span>}
+  </div>
+  <h1 class="ph-title display">
+    <span data-reveal="chars" data-immediate data-delay="0.05">{title}</span>
+    {italic && <>{' '}<span class="italic ph-italic" data-reveal="lines" data-immediate data-delay="0.25">{italic}</span></>}
+  </h1>
+  {intro && <p class="ph-intro lead" data-reveal="up" data-immediate data-delay="0.45">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-header {
+    padding-bottom: clamp(3rem, 8vw, 7rem);
+  }
+  .ph-meta {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+  }
+  .ph-aside {
+    margin-left: auto;
+  }
+  .ph-title {
+    display: grid;
+    margin-top: clamp(2.5rem, 7vw, 6rem);
+    font-size: var(--t-h1);
+    line-height: 0.9;
+  }
+  .ph-italic {
+    font-size: 0.62em;
+    line-height: 1;
+    color: var(--c-ivory-dim);
+    padding-left: 0.08em;
+  }
+  .ph-intro {
+    max-width: 46ch;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    margin-left: auto;
+    color: var(--c-ivory-dim);
+  }
+</style>

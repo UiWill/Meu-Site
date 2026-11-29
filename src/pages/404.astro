@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Imp from '@/components/art/Imp.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout title="Página não encontrada" description="Esta página não existe — ou existe em outro mundo." noindex>
+  <section class="nf container">
+    <div class="nf-art imp-host" tabindex="0" aria-label="O diabinho da WM NOIR, rindo da situação">
+      <Imp tone="noir" title="O diabinho da WM NOIR" />
+    </div>
+    <div class="nf-text">
+      <p class="meta">Error 404</p>
+      <h1 class="display nf-title" data-reveal="chars" data-immediate>Lost.</h1>
+      <p class="display italic nf-sub" data-reveal="lines" data-immediate data-delay="0.2">The art of getting lost.</p>
+      <p class="muted">Esta página não existe — ou alguém pegou emprestado sem avisar.</p>
+      <a class="btn btn--wine" href={url('/')}>Voltar ao índice <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    min-height: 70svh;
+    padding-block: var(--section);
+  }
+  .nf-art {
+    max-width: 22rem;
+    justify-self: center;
+    width: 100%;
+  }
+  .nf-text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .nf-title {
+    font-size: var(--t-h1);
+  }
+  .nf-sub {
+    font-size: var(--t-h3);
+    color: var(--c-ivory-dim);
+  }
+  @media (max-width: 760px) {
+    .nf {
+      grid-template-columns: 1fr;
+    }
+    .nf-art {
+      max-width: 14rem;
+    }
+  }
+</style>

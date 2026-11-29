@@ -1,0 +1,137 @@
+---
+import { url, isCurrent } from '@/lib/url';
+import { useTranslations } from '@/i18n/ui';
+
+const t = useTranslations('pt');
+const path = Astro.url.pathname;
+---
+
+<header class="site-header" data-header>
+  <div class="container header-row">
+    <a href={url('/')} class="logo" aria-label="WM NOIR — início">WM NOIR<span class="logo-dot">.</span></a>
+    <nav class="header-nav" aria-label="Atalhos">
+      <a href={url('/')} class="link-u nav-link hide-sm" aria-current={isCurrent(path, '/') ? 'page' : undefined}>Index</a>
+      <a href={url('/about')} class="link-u nav-link hide-sm" aria-current={isCurrent(path, '/about') ? 'page' : undefined}>About</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="site-menu"
+        aria-label={t('menu.open')}
+        data-label-open={t('menu.open')}
+        data-label-close={t('menu.close')}
+      >
+        <span data-menu-text>Menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </nav>
+  </div>
+  <hr class="rule header-rule" />
+</header>
+
+<script>
+  // Esconde o cabeçalho ao rolar para baixo e mostra ao rolar para cima.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    let last = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      const menuOpen = document.documentElement.classList.contains('menu-open');
+      header.classList.toggle('is-hidden', !menuOpen && y > last && y > 160);
+      header.classList.toggle('is-scrolled', y > 8);
+      last = y;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--c-black);
+    transition: transform 0.55s var(--ease-out);
+  }
+  .site-header.is-hidden {
+    transform: translateY(-101%);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+  .logo {
+    font-family: var(--f-display);
+    font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-variation-settings: 'opsz' 28;
+  }
+  .logo-dot {
+    color: var(--c-wine);
+    transition: color var(--d-fast) ease;
+  }
+  .logo:hover .logo-dot {
+    color: var(--c-ivory);
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+  }
+  .nav-link,
+  .menu-toggle {
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+  }
+  .burger {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+  }
+  .burger i {
+    display: block;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--d-base) var(--ease-out);
+  }
+  .burger i:last-child {
+    width: 60%;
+    justify-self: end;
+  }
+  .menu-toggle:hover .burger i:last-child {
+    transform: scaleX(1.66);
+    transform-origin: right;
+  }
+  .header-rule {
+    border-color: var(--c-line);
+  }
+  @media (max-width: 640px) {
+    .hide-sm {
+      display: none;
+    }
+  }
+</style>

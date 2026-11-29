@@ -1,0 +1,134 @@
+---
+/**
+ * ARCHIVE — arquivo criativo: ilustrações, estudos e experimentos.
+ * Entradas em src/data/archive.ts. A seção de maior liberdade artística.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Imp from '@/components/art/Imp.astro';
+import Wordmark from '@/components/art/Wordmark.astro';
+import Palette from '@/components/art/Palette.astro';
+import ContactSheet from '@/components/art/ContactSheet.astro';
+import { archive } from '@/data/archive';
+---
+
+<BaseLayout title="Archive" description="Archive — arte, ideias e experimentos da WM NOIR: ilustrações, identidade, direção de arte e estudos.">
+  <PageHeader
+    index="03 / 04"
+    section="Archive"
+    title="Archive"
+    italic="Art, ideas & experiments."
+    intro="Um arquivo pessoal de estudos, ilustrações e experimentos. O lugar onde as coisas existem antes de terem uma categoria."
+    aside={`${archive.length} entries`}
+  />
+
+  <div class="container archive-list">
+    {
+      archive.map((entry, i) => (
+        <article class:list={['entry', { 'entry--flip': i % 2 === 1 }]} id={entry.id} aria-labelledby={`${entry.id}-title`}>
+          <div class:list={['entry-visual', `entry-visual--${entry.visual}`, { 'imp-host': entry.visual === 'imp' }]} data-reveal="image" tabindex={entry.visual === 'imp' ? 0 : undefined}>
+            {entry.visual === 'imp' && <Imp />}
+            {entry.visual === 'wordmark' && <Wordmark />}
+            {entry.visual === 'palette' && <Palette />}
+            {entry.visual === 'contact-sheet' && <ContactSheet />}
+          </div>
+          <div class="entry-text">
+            <p class="meta entry-code" data-reveal="fade">Archive / Entry {entry.number}</p>
+            <h2 class="display entry-title" id={`${entry.id}-title`} data-reveal="lines">
+              {entry.title}
+            </h2>
+            <dl class="entry-facts" data-reveal="fade">
+              <div>
+                <dt class="meta">Category</dt>
+                <dd>{entry.category}</dd>
+              </div>
+              <div>
+                <dt class="meta">Date</dt>
+                <dd>{entry.date}</dd>
+              </div>
+            </dl>
+            <p class="entry-desc" data-reveal="up">{entry.description}</p>
+          </div>
+        </article>
+      ))
+    }
+
+    <p class="archive-end meta">— Fim do arquivo, por enquanto. Novas entradas chegam sem aviso. —</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .archive-list {
+    display: grid;
+    gap: clamp(5rem, 12vw, 11rem);
+    padding-bottom: var(--section);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: center;
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .entry--flip .entry-visual {
+    order: 2;
+  }
+  .entry-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    display: grid;
+    place-items: center;
+  }
+  .entry-visual--imp {
+    padding: 12% 14% 8%;
+    background:
+      radial-gradient(80% 60% at 50% 40%, #ece5d8, transparent 70%),
+      var(--c-paper);
+  }
+  .entry-visual--imp:focus-visible {
+    outline-offset: 6px;
+  }
+  .entry-visual--wordmark {
+    background: radial-gradient(70% 70% at 50% 45%, #1a0a0e, var(--c-black));
+    border: 1px solid var(--c-line);
+    --wm-size: clamp(3.2rem, 9vw, 8.5rem);
+  }
+  .entry-text {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 34rem;
+  }
+  .entry-code {
+    color: var(--c-ivory-dim);
+  }
+  .entry-title {
+    font-size: var(--t-h2);
+    font-style: italic;
+  }
+  .entry-facts {
+    display: flex;
+    gap: 2.5rem;
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--c-line);
+  }
+  .entry-facts dd {
+    margin-top: 0.25rem;
+    font-size: var(--t-small);
+  }
+  .entry-desc {
+    color: var(--c-ivory-dim);
+  }
+  .archive-end {
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .entry {
+      grid-template-columns: 1fr;
+    }
+    .entry--flip .entry-visual {
+      order: 0;
+    }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+/**
+ * Layout base de todas as páginas: metadados/SEO, fontes, cabeçalho, menu,
+ * rodapé, cursor, grão analógico e scripts globais.
+ */
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@/styles/global.css';
+
+import bodoniNormal from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import bodoniItalic from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import Header from '@/components/Header.astro';
+import Menu from '@/components/Menu.astro';
+import Footer from '@/components/Footer.astro';
+import Cursor from '@/components/Cursor.astro';
+import Intro from '@/components/Intro.astro';
+import { site, social } from '@/config/site';
+import { url } from '@/lib/url';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** caminho de imagem em public/ para Open Graph */
+  image?: string;
+  /** mostra a abertura editorial na primeira visita (Home) */
+  intro?: boolean;
+  noindex?: boolean;
+  /** dados estruturados extras (JSON-LD) */
+  schema?: Record<string, unknown>;
+}
+
+const { title, description = site.defaultDescription, image = '/og.png', intro = false, noindex = false, schema } = Astro.props;
+const t = useTranslations('pt');
+const fullTitle = title ? `${title} — WM NOIR` : 'WM NOIR — The Independent World of William Martins';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(image), Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.founder,
+  jobTitle: 'Desenvolvedor de Software',
+  url: new URL(url('/'), Astro.site).href,
+  sameAs: [social.instagram.href, social.github.href, social.linkedin.href],
+  brand: { '@type': 'Brand', name: site.brand, slogan: site.slogan },
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" data-intro={intro ? 'true' : undefined} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content={site.founder} />
+
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WM NOIR — William Martins" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href={bodoniNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodoniItalic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) d.classList.add('motion');
+        try {
+          if (!reduced && d.dataset.intro === 'true' && !sessionStorage.getItem('noir-intro')) d.classList.add('intro-on');
+        } catch (e) {}
+        // Segurança: se o JavaScript principal falhar, nada fica escondido.
+        setTimeout(function () {
+          if (!window.__noirReady) d.classList.remove('motion', 'intro-on');
+        }, 6000);
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema ?? person)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    {intro && <Intro />}
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Menu />
+    <Cursor />
+    <div class="grain" aria-hidden="true"></div>
+
+    <script>
+      import '@/scripts/main';
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+/**
+ * CONTACT — canais reais e funcionais (e-mail com assunto pré-preenchido e redes).
+ * Sem formulário falso: não há backend de envio configurado nesta versão.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { contact, contactChannels, site } from '@/config/site';
+import { mailto } from '@/lib/url';
+---
+
+<BaseLayout title="Contact" description="Contato com William Martins — desenvolvimento, projetos criativos, moda e fotografia, colaborações e parcerias.">
+  <PageHeader index="—" section="Contact" title="Contact" italic="Let's talk." aside={site.location} />
+
+  <section class="container contact-mail" aria-label="E-mail">
+    <a class="mail-big display" href={mailto(contact.email, 'WM NOIR — Contato')} data-cursor="Escrever">
+      <span data-reveal="lines">{contact.email}</span>
+    </a>
+    <div class="mail-actions" data-reveal="up">
+      <button type="button" class="btn" data-copy={contact.email}>
+        <span data-copy-label>Copiar e-mail</span>
+      </button>
+      <p class="meta" data-copy-status role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="container contact-channels" aria-labelledby="channels-title">
+    <SectionHeading index="01 — 04" label="Sobre o que vamos falar?" id="channels-title" />
+    <ul class="channel-list" role="list">
+      {
+        contactChannels.map((c) => (
+          <li data-reveal="up">
+            <a href={mailto(contact.email, c.subject)} data-cursor="Escrever">
+              <span class="meta">{c.number}</span>
+              <span class="channel-title display">{c.title}</span>
+              <span class="channel-sub">{c.subtitle}</span>
+              <span class="channel-text muted">{c.text}</span>
+              <span class="channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container contact-social" aria-labelledby="social-title">
+    <SectionHeading index="—" label="Elsewhere" id="social-title" />
+    <SocialLinks ids={['instagram', 'linkedin', 'github', 'tiktok']} variant="list" />
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (status) status.textContent = 'E-mail copiado.';
+      } catch {
+        if (status) status.textContent = 'Não foi possível copiar — selecione o endereço acima.';
+      }
+      setTimeout(() => status && (status.textContent = ''), 3500);
+    });
+  });
+</script>
+
+<style>
+  .contact-mail {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: var(--section);
+  }
+  .mail-big {
+    font-size: clamp(1.6rem, 0.6rem + 4.6vw, 6rem);
+    line-height: 1.05;
+    word-break: break-word;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--c-wine);
+    transition: text-decoration-color var(--d-fast) ease;
+  }
+  .mail-big:hover {
+    font-style: italic;
+    text-decoration-color: var(--c-ivory);
+  }
+  .mail-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .contact-channels,
+  .contact-social {
+    padding-bottom: var(--section);
+  }
+  .channel-list li + li {
+    border-top: 1px solid var(--c-line);
+  }
+  .channel-list a {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(12rem, 1.2fr) 1fr 1.2fr 1.5rem;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 1.6rem;
+  }
+  .channel-title {
+    font-size: var(--t-h3);
+    line-height: 1;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .channel-sub {
+    font-size: var(--t-small);
+  }
+  .channel-text {
+    font-size: var(--t-small);
+  }
+  .channel-arrow {
+    transition: transform var(--d-base) var(--ease-out);
+  }
+  .channel-list a:hover .channel-title {
+    font-style: italic;
+    transform: translateX(0.2rem);
+  }
+  .channel-list a:hover .channel-arrow {
+    transform: translate(3px, -3px);
+  }
+  @media (max-width: 900px) {
+    .channel-list a {
+      grid-template-columns: 2rem 1fr 1.5rem;
+    }
+    .channel-sub,
+    .channel-text {
+      grid-column: 2;
+    }
+    .channel-arrow {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>

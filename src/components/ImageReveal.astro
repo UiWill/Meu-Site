@@ -1,0 +1,111 @@
+---
+/**
+ * Fotografia editorial com revelação por máscara, parallax sutil opcional,
+ * legenda e abertura no visualizador ampliado. Sem `src`, mostra a placa provisória.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Placeholder from './Placeholder.astro';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  caption?: string;
+  ratio?: string;
+  /** object-position — preserva rosto e composição */
+  focus?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  parallax?: number;
+  delay?: number;
+  immediate?: boolean;
+  lightbox?: { group: string; index: number };
+  class?: string;
+}
+const {
+  src,
+  alt,
+  caption,
+  ratio = '4 / 5',
+  focus = '50% 50%',
+  sizes = '(min-width: 1100px) 50vw, 100vw',
+  widths,
+  eager = false,
+  parallax,
+  delay = 0,
+  immediate = false,
+  lightbox,
+  class: className = '',
+} = Astro.props;
+const t = useTranslations('pt');
+const w = widths ?? (src ? [480, 800, 1200, 1600, 2200].filter((n) => n <= src.width).concat(src.width > 2200 ? [] : [src.width]) : []);
+const Tag = lightbox && src ? 'button' : 'div';
+---
+
+<figure class:list={['ireveal', className]}>
+  <Tag
+    class="ireveal-frame"
+    style={`aspect-ratio:${ratio}`}
+    data-reveal="image"
+    data-delay={delay}
+    data-immediate={immediate ? '' : undefined}
+    {...Tag === 'button' && lightbox
+      ? { type: 'button', 'data-lightbox': lightbox.group, 'data-index': lightbox.index, 'aria-label': `${t('image.open')}: ${alt}`, 'data-cursor': 'Ampliar' }
+      : {}}
+  >
+    {
+      src ? (
+        <Image
+          src={src}
+          alt={alt}
+          widths={[...new Set(w)]}
+          sizes={sizes}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? "high" : "auto"}
+          quality={82}
+          style={`object-position:${focus}`}
+          data-parallax={parallax}
+        />
+      ) : (
+        <Placeholder label={t('placeholder')} caption={caption} />
+      )
+    }
+  </Tag>
+  {caption && src && <figcaption class="meta ireveal-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .ireveal {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .ireveal-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: var(--c-soft);
+    padding: 0;
+    text-align: inherit;
+  }
+  .ireveal-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+  }
+  .ireveal-frame :global(img[data-parallax]) {
+    height: 112%;
+    margin-top: -6%;
+  }
+  button.ireveal-frame:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .ireveal-caption {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
