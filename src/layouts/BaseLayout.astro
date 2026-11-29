@@ -53,7 +53,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-intro={intro ? 'true' : undefined} id="top">
+<html lang="pt-BR" translate="no" data-intro={intro ? 'true' : undefined} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -64,6 +64,8 @@ const person = {
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <meta name="author" content={site.founder} />
+    <!-- Impede o tradutor automático de trocar a marca (ex.: "WM NOIR" → "WM PRETO"). -->
+    <meta name="google" content="notranslate" />
 
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />

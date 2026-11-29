@@ -8,6 +8,9 @@ import PageHeader from '@/components/PageHeader.astro';
 import ImageReveal from '@/components/ImageReveal.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import ContactSheet from '@/components/art/ContactSheet.astro';
+import VideoPlate from '@/components/VideoPlate.astro';
+import { Image } from 'astro:assets';
+import { heroVideo, mood } from '@/data/photos';
 import { essays, platesOf, roll, type Plate } from '@/data/editorial';
 import type { ImageMetadata } from 'astro';
 
@@ -29,15 +32,24 @@ const prepared = essays.map((essay) => {
     aside="Vol. 01"
   />
 
+  <section class="container film" aria-labelledby="film-title">
+    <VideoPlate class="film-video" poster={heroVideo.poster} webm={heroVideo.webm} mp4={heroVideo.mp4} label={heroVideo.label} caption="Film 001 — 0:15" />
+    <div class="film-text">
+      <p class="meta" data-reveal="fade">Film 001</p>
+      <h2 class="display film-title" id="film-title" data-reveal="lines">The <span class="italic">Ride.</span></h2>
+      <p class="muted" data-reveal="up">Céu carregado, motor frio, capacete na mão. Quinze segundos sem som — o barulho fica por sua conta.</p>
+    </div>
+  </section>
+
   <section class="container roll" aria-labelledby="roll-title">
     <div class="roll-sheet sheet-host" data-reveal="image">
-      <ContactSheet frames={roll.frames} pick={roll.pick} label={roll.label} />
+      <ContactSheet frames={roll.frames} pick={roll.pick} cross={roll.cross} label={roll.label} />
     </div>
     <div class="roll-text">
       <p class="meta" data-reveal="fade">Roll 001 — Contact sheet</p>
-      <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one choice.</span></h2>
+      <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one keeper.</span></h2>
       <p class="muted" data-reveal="up">
-        Antes da revista, o rolo. Cada quadro aqui vira página nos ensaios abaixo — toque em qualquer foto para ver em tamanho ampliado.
+        Antes da revista, o rolo. Um quadro fica, um vai pro lixo — e o resto vira página nos ensaios abaixo. Toque em qualquer foto para ampliar.
       </p>
       <ol class="roll-index" role="list" data-stagger>
         {
@@ -140,9 +152,78 @@ const prepared = essays.map((essay) => {
       </article>
     ))
   }
+
+  <section class="container moodboard" aria-labelledby="mood-title">
+    <div class="essay-head">
+      <p class="meta" data-reveal="fade">Mood board — Vol. 01</p>
+      <p class="eyebrow muted" data-reveal="fade">References</p>
+    </div>
+    <h2 class="display essay-title" id="mood-title" data-reveal="lines">Influences.</h2>
+    <p class="essay-sub muted" data-reveal="up">O que está na parede, na vitrola e na cabeça enquanto as fotos acontecem.</p>
+    <div class="mood-grid">
+      {
+        mood.map((m) => (
+          <figure class="mood-item">
+            <div class="mood-frame" data-reveal="image">
+              <Image src={m.src} alt={m.alt} widths={[420, 720, m.src.width]} sizes="(min-width: 640px) 31vw, 94vw" style={`object-position:${m.focus}`} quality={84} />
+            </div>
+            <figcaption class="meta">{m.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .film {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) 1fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    align-items: center;
+    padding-bottom: var(--section);
+  }
+  .film-text {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 30rem;
+  }
+  .film-title {
+    font-size: var(--t-h1);
+  }
+  .moodboard {
+    padding-bottom: var(--section);
+  }
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    align-items: start;
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+  }
+  .mood-grid > :nth-child(2) {
+    margin-top: clamp(2rem, 7vw, 7rem);
+  }
+  .mood-item {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .mood-frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: var(--c-soft);
+  }
+  .mood-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+  }
+  .mood-item:hover .mood-frame :global(img) {
+    transform: scale(1.04);
+  }
   .roll {
     display: grid;
     grid-template-columns: 5fr 6fr;
@@ -284,6 +365,13 @@ const prepared = essays.map((essay) => {
     font-size: var(--t-h4);
   }
   @media (max-width: 900px) {
+    .film {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .film :global(.film-video) {
+      width: min(100%, 24rem);
+    }
     .roll,
     .b-tall {
       grid-template-columns: 1fr;
@@ -297,8 +385,12 @@ const prepared = essays.map((essay) => {
       --wide-ratio: 4 / 5;
     }
     .b-pair,
-    .b-trio {
+    .b-trio,
+    .mood-grid {
       grid-template-columns: 1fr;
+    }
+    .mood-grid > :nth-child(2) {
+      margin-top: 0;
     }
     .b-pair > :global(:last-child),
     .b-trio > :global(:nth-child(2)) {

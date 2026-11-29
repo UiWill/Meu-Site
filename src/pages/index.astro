@@ -2,23 +2,23 @@
 /**
  * HOME — capa da revista WM NOIR.
  * Composição aprovada: header minimalista → "The independent world of" →
- * WILLIAM / MARTINS. → grande fotografia → tagline → índice de 4 entradas →
+ * WILLIAM / MARTINS. → tagline (capa só tipográfica) → índice de 4 entradas →
  * filosofia NOIR → footer.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import HeroMedia from '@/components/HeroMedia.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import EditorialCard from '@/components/EditorialCard.astro';
 import Marquee from '@/components/Marquee.astro';
-import Desk from '@/components/art/Desk.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
 import { photos } from '@/data/photos';
 
-const editorialCover = photos.redMask;
 import { site } from '@/config/site';
 import { url } from '@/lib/url';
+
+const editorialCover = photos.redMask;
+const digitalCover = photos.setup;
 ---
 
 <BaseLayout intro>
@@ -29,27 +29,23 @@ import { url } from '@/lib/url';
       <span class="eyebrow muted">Est. {site.established}</span>
     </div>
 
-    <p class="hero-kicker eyebrow" data-reveal="up" data-immediate data-delay="0.05">The Independent World of</p>
-    <h1 class="hero-title display" id="hero-title">
-      <span class="hero-line" data-reveal="chars" data-immediate data-delay="0.1">William</span>{' '}
-      <span class="hero-line hero-line--italic" data-reveal="chars" data-immediate data-delay="0.25">Martins.</span>
-    </h1>
-
-    <div class="hero-figure">
-      <HeroMedia />
+    <div class="hero-center">
+      <p class="hero-kicker eyebrow" data-reveal="up" data-immediate data-delay="0.05">The Independent World of</p>
+      <h1 class="hero-title display" id="hero-title">
+        <span class="hero-line" data-reveal="chars" data-immediate data-delay="0.1">William</span>{' '}
+        <span class="hero-line hero-line--italic" data-reveal="chars" data-immediate data-delay="0.25">Martins.</span>
+      </h1>
+      <span class="hero-rule" aria-hidden="true" data-reveal="fade" data-immediate data-delay="0.7"></span>
+      <p class="hero-tagline" data-reveal="lines" data-immediate data-delay="0.75">{site.tagline}</p>
     </div>
+
     <div class="hero-caption" data-reveal="fade" data-immediate data-delay="0.9">
-      <span class="meta">Fig. 01 — The Ride</span>
-      <button type="button" class="hero-video-toggle meta" data-video-toggle aria-pressed="false">
-        <span class="hero-video-icon" aria-hidden="true"></span><span data-video-label>Pause</span><span class="sr-only"> vídeo</span>
-      </button>
+      <span class="meta">{site.slogan}</span>
       <a href="#index" class="hero-scroll" aria-label="Role para o índice">
         <span class="hero-scroll-line" aria-hidden="true"></span>
         <span aria-hidden="true">↓</span>
       </a>
     </div>
-
-    <p class="hero-tagline" data-reveal="lines">{site.tagline}</p>
   </section>
 
   <!-- ====================== INDEX ====================== -->
@@ -60,8 +56,8 @@ import { url } from '@/lib/url';
       <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" cursor="Ver ensaios">
         <Image src={editorialCover.src} alt={editorialCover.alt} widths={[400, 640, editorialCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${editorialCover.focus}`} quality={84} />
       </EditorialCard>
-      <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" host="desk-host" delay={0.1}>
-        <Desk />
+      <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" cursor="Portfólio" delay={0.1}>
+        <Image src={digitalCover.src} alt={digitalCover.alt} widths={[400, digitalCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${digitalCover.focus}`} quality={86} />
       </EditorialCard>
       <EditorialCard number="03" title="Archive" description="Art, Ideas & Experiments." href="/archive" host="imp-host">
         <div class="paper-art">
@@ -69,7 +65,7 @@ import { url } from '@/lib/url';
         </div>
       </EditorialCard>
       <EditorialCard number="04" title="Projects" description="Independent Creations." href="/projects" host="crown-host" delay={0.1}>
-        <Crown />
+        <Crown label={false} />
       </EditorialCard>
     </div>
   </section>
@@ -104,10 +100,10 @@ import { url } from '@/lib/url';
       <div class="philosophy-card">
         <p class="eyebrow philosophy-eyebrow" data-reveal="fade">The Noir Philosophy</p>
         <h2 class="philosophy-title display" id="philosophy-title">
-          <span data-reveal="lines">Beautifully</span>{' '}
-          <span class="italic" data-reveal="lines" data-delay="0.12">Unconventional.</span>
+          <span data-reveal="lines">Leather, Ink</span>{' '}
+          <span class="italic" data-reveal="lines" data-delay="0.12">&amp; Code.</span>
         </h2>
-        <p class="philosophy-text" data-reveal="up">An independent expression of technology, art and identity.</p>
+        <p class="philosophy-text" data-reveal="up">Engines, tattoos and systems — one independent world.</p>
         <a href={url('/about')} class="btn philosophy-btn" data-reveal="up" data-delay="0.1">
           About William <span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -119,6 +115,9 @@ import { url } from '@/lib/url';
 <style>
   /* ---------- Hero ---------- */
   .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-h));
     padding-top: 0;
   }
   .hero-meta {
@@ -126,8 +125,20 @@ import { url } from '@/lib/url';
     justify-content: space-between;
     padding-block: 1.1rem;
   }
+  .hero-center {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding-block: clamp(2rem, 6vh, 5rem);
+  }
+  .hero-rule {
+    width: clamp(3rem, 7vw, 6.5rem);
+    height: 2px;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    background: var(--c-wine);
+  }
   .hero-kicker {
-    margin-top: clamp(2.5rem, 7vw, 6rem);
     text-align: center;
     letter-spacing: var(--tracking-wide);
     font-size: clamp(0.62rem, 0.55rem + 0.3vw, 0.85rem);
@@ -150,39 +161,12 @@ import { url } from '@/lib/url';
     font-style: italic;
     margin-top: -0.02em;
   }
-  .hero :global(.hero-figure) {
-    margin-top: clamp(2rem, 5vw, 4.5rem);
-  }
-  .hero-video-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.75rem;
-    margin-left: auto;
-    margin-right: 1.5rem;
-    color: var(--c-ivory-dim);
-  }
-  .hero-video-toggle:hover {
-    color: var(--c-ivory);
-  }
-  .hero-video-icon {
-    width: 8px;
-    height: 10px;
-    border-inline: 2px solid currentColor;
-  }
-  .hero-video-toggle[aria-pressed='true'] .hero-video-icon {
-    border: 0;
-    border-left: 8px solid currentColor;
-    border-block: 5px solid transparent;
-    width: 0;
-    height: 0;
-  }
   .hero-caption {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding-block: 0.9rem;
-    border-bottom: 1px solid var(--c-line);
+    border-top: 1px solid var(--c-line);
   }
   .hero-scroll {
     display: inline-flex;
@@ -213,7 +197,7 @@ import { url } from '@/lib/url';
     }
   }
   .hero-tagline {
-    padding-block: clamp(2.5rem, 7vw, 5.5rem);
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
     text-align: center;
     font-family: var(--f-display);
     font-style: italic;

@@ -11,14 +11,22 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua
 
 | Onde | Foto |
 | --- | --- |
-| Home — tríptico | luz vermelha / **vídeo da moto** / moto à noite |
+| Home — capa | só tipográfica (sem fotos, a pedido) |
+| Home — card Digital | setup em preto e branco (dois monitores e teclado) |
+| Editorial — Film 001 "The Ride." | vídeo da moto (topo da página) |
 | Home — card Editorial | autorretrato em luz vermelha (chapéu no rosto) |
 | Editorial — Ensaio 001 "After Hours." | moto à noite, sinuca, luz vermelha, chapéu, lua, caveira, boxe |
 | Editorial — Ensaio 002 "The Art of Being Undefined." | moto no céu carregado, muro de pedra, aquário, capacete, pasto, barco |
-| Editorial — folha de contato | 12 quadros dos dois ensaios |
+| Editorial — folha de contato | 12 quadros; círculo vermelho na blusa vermelha (5A, meio da 2ª fileira) e X vermelho na caveira (3A, topo da última coluna) |
+| Editorial — Mood board "Influences." | boca com crucifixo, parede Helmut Newton, vinil Måneskin |
 | About | aquário (perfil) |
 | Archive — Entry 004 "Memento." | caveira no espelho |
 
+- [ ] **Mood board**: as três imagens novas (crucifixo, parede de pôsteres do Helmut Newton e o vinil
+      do Måneskin) entraram como **referências**, identificadas assim na página, e não como fotos suas.
+      Os pôsteres e o selo do disco são obras/marcas de terceiros. Se alguma for foto sua, me avise
+      que eu levo para um ensaio. Se forem do Pinterest, o ideal é trocar por fotos suas com o tempo.
+- [ ] **Foto do setup** (card Digital): confirmar se é sua.
 - [ ] **Cortes**: na foto da caveira tirei a etiqueta de entrega que aparecia na mesa; na do
       boxe, a legenda de música no topo. Originais preservados.
 - [ ] **Ficou de fora**: a selfie com flash que tem o selo "Ai" no canto (edição por IA —
@@ -26,8 +34,10 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua
 - [ ] **Resolução**: as fotos vieram comprimidas (máx. 1600 px; algumas com ~330 px, como
       pasto, lua, barco e capacete). Se tiver os **arquivos originais** (da câmera/galeria, não
       do WhatsApp), mande — ficam bem mais nítidos, principalmente no desktop.
-- [ ] **Vídeo**: veio do WhatsApp em 464×832. O original em resolução maior melhora muito o
-      hero. Hoje: MP4 1,7 MB + WebM 1,6 MB, sem áudio, toca só quando visível, com botão de pausa.
+- [ ] **Vídeo**: veio do WhatsApp em 464×832 (agora no topo do Editorial, no tamanho real). O
+      original em resolução maior melhora a nitidez. Hoje: MP4 1,7 MB + WebM 1,6 MB, sem áudio, toca só quando visível, com botão de pausa.
+- [ ] **Frase da Home** trocada para **"Leather, Ink & Code."** + "Engines, tattoos and systems — one
+      independent world." Texto do Film 001 e "Twelve frames, one keeper." também são rascunhos.
 - [ ] **Textos de direção de arte (rascunhos meus)**: títulos dos ensaios ("After Hours." e
       "The Art of Being Undefined." vieram das sugestões do documento), legendas "Plate I —
       Night ride" etc., as frases "After dark, everything is a little more honest." e

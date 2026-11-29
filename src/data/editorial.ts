@@ -98,24 +98,29 @@ export const essays: Essay[] = [
   },
 ];
 
-/** Quadros da folha de contato ("Roll 001") na página Editorial. */
+/**
+ * Folha de contato ("Roll 001") na página Editorial — grade de 3 colunas × 4 fileiras.
+ *   pick  = quadro circulado em vermelho (blusa vermelha na moto: meio da 2ª fileira → 5A)
+ *   cross = quadro marcado com X vermelho (maquiagem de caveira: topo da última coluna → 3A)
+ */
 export const roll = {
   label: 'WM NOIR — ROLL 001',
   frames: [
-    photos.motoNight,
-    photos.poolNight,
-    photos.redSpotlight,
-    photos.redMask,
-    photos.moon,
-    photos.skull,
-    photos.boxing,
-    photos.motoStorm,
-    photos.stoneWall,
-    photos.aquarium,
-    photos.farmDog,
-    photos.boat,
+    photos.motoNight, //   1A
+    photos.poolNight, //   2A
+    photos.skull, //       3A  ✕
+    photos.redMask, //     4A
+    photos.redSpotlight, // 5A ◯
+    photos.moon, //        6A
+    photos.boxing, //      7A
+    photos.motoStorm, //   8A
+    photos.stoneWall, //   9A
+    photos.aquarium, //   10A
+    photos.farmDog, //    11A
+    photos.boat, //       12A
   ],
-  pick: 0,
+  pick: 4,
+  cross: 2,
 };
 
 /** Todas as placas de um ensaio, na ordem — usado pelo visualizador ampliado. */

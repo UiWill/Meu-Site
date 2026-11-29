@@ -1,10 +1,10 @@
 /**
  * Cursor personalizado (opcional): ponto marfim + anel que cresce sobre links e
- * imagens, com rótulo ("Ver", "Abrir"…) vindo de data-cursor.
+ * imagens. Acompanha o mouse sem atraso (posição aplicada direto, no mesmo quadro).
+ * Rótulos ("Ver", "Abrir"…) vêm de data-cursor.
  * Só existe em dispositivos com mouse preciso e sem movimento reduzido.
  * Some sobre campos de formulário, onde o cursor do sistema é mantido.
  */
-import { gsap } from 'gsap';
 import { finePointer, prefersReducedMotion } from './tokens';
 
 export function initCursor() {
@@ -14,8 +14,9 @@ export function initCursor() {
   const label = el.querySelector<HTMLElement>('.cursor-label');
   document.documentElement.classList.add('has-cursor');
 
-  const xTo = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' });
-  const yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' });
+  const move = (x: number, y: number) => {
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
   let visible = false;
 
   window.addEventListener(
@@ -24,11 +25,9 @@ export function initCursor() {
       if (e.pointerType !== 'mouse') return;
       if (!visible) {
         visible = true;
-        gsap.set(el, { x: e.clientX, y: e.clientY });
         el.classList.add('is-visible');
       }
-      xTo(e.clientX);
-      yTo(e.clientY);
+      move(e.clientX, e.clientY);
     },
     { passive: true },
   );

@@ -41,7 +41,8 @@ src/
     Header, Menu, Footer, SocialLinks, SectionHeading, PageHeader,
     EditorialCard, ProjectCard, ImageReveal, Placeholder, Lightbox,
     Marquee, Cursor, Intro
-    art/                ilustrações vetoriais próprias: Imp (mascote), Crown, Desk,
+    VideoPlate          vídeo vertical com pôster, legenda e Play/Pause
+    art/                ilustrações vetoriais próprias: Imp (mascote), Crown,
                         ContactSheet, Wordmark, Palette
   layouts/BaseLayout.astro   SEO, Open Graph, fontes, scripts globais
   pages/                rotas: / /editorial /dev /archive /projects /projects/[slug]
@@ -70,9 +71,11 @@ npm run brand       # regenera logotipos, favicon e imagem de compartilhamento
 `src/assets/photos/originais/`), registre em `src/data/photos.ts` com descrição (`alt`) e
 enquadramento (`focus`, ex. `"50% 35%"` = horizontal% vertical%) e use pelo nome nas páginas.
 
-**Hero da Home** — `src/components/HeroMedia.astro`: tríptico foto | vídeo | foto no desktop,
-vídeo + foto no tablet, só o vídeo no celular. Trocar o vídeo: substitua `public/video/moto-ride.mp4`
-e `.webm` (sem áudio; ver comando ffmpeg abaixo) e o pôster `src/assets/photos/moto-ride-poster.webp`.
+**Capa da Home** — só tipográfica (WILLIAM / MARTINS. + tagline), ocupando a primeira tela.
+
+**Vídeo** — `src/components/VideoPlate.astro`, usado no topo do Editorial ("Film 001"). Trocar o vídeo:
+substitua `public/video/moto-ride.mp4` e `.webm` (sem áudio; comandos abaixo) e o pôster
+`src/assets/photos/moto-ride-poster.webp`.
 
 ```bash
 ffmpeg -i original.mp4 -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart public/video/moto-ride.mp4
