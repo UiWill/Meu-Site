@@ -12,10 +12,10 @@ const portrait = photos.aquarium;
 import { url } from '@/lib/url';
 
 const disciplines = [
-  { n: '01', title: 'Software', text: 'Minha profissão. Sistemas, APIs e integrações que precisam funcionar todos os dias.', href: '/dev', link: 'Digital' },
+  { n: '01', title: 'Software', text: 'Minha profissão. Sistemas, APIs e integrações que precisam funcionar todos os dias.', href: '/projects', link: 'Projects' },
   { n: '02', title: 'Fashion', text: 'Moda alternativa, fotografia editorial e modelagem fotográfica. Roupa como linguagem.', href: '/editorial', link: 'Editorial' },
   { n: '03', title: 'Art', text: 'Ilustração, direção de arte e experimentos visuais — com humor quando possível.', href: '/archive', link: 'Archive' },
-  { n: '04', title: 'Independent', text: 'Jogos, produtos e ideias próprias, como o Hollow Crown.', href: '/projects', link: 'Projects' },
+  { n: '04', title: 'Independent', text: 'Jogos, marca e ideias próprias, como o Hollow Crown.', href: '/archive', link: 'Archive' },
 ];
 ---
 
@@ -88,7 +88,7 @@ const disciplines = [
     </h2>
     <div class="philo-actions" data-reveal="up">
       <a class="btn btn--wine" href={url('/contact')}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="btn" href={url('/dev')}>Portfólio profissional <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={url('/projects')}>Portfólio profissional <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

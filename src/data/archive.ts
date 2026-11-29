@@ -1,7 +1,6 @@
 /**
- * Archive — entradas do arquivo criativo.
- * Só entram aqui criações reais. As primeiras entradas documentam a própria
- * construção da identidade WM NOIR.
+ * Archive — projetos independentes, arte e experimentos, tudo no mesmo arquivo.
+ * Só entram criações reais. Para adicionar: um objeto novo na lista.
  */
 import { photos, type Photo } from './photos';
 
@@ -10,52 +9,55 @@ export type ArchiveEntry = {
   number: string;
   title: string;
   category: string;
+  /** Ano ou status (ex.: "Em desenvolvimento"). */
   date: string;
-  description: string;
-  /** Peça visual: ilustração vetorial própria ou imagem. */
-  visual: 'imp' | 'wordmark' | 'palette' | 'photo';
+  /** Uma linha, opcional. Sem descrever a imagem. */
+  note?: string;
+  visual: 'crown' | 'imp' | 'wordmark' | 'palette' | 'photo';
   photo?: Photo;
 };
 
 export const archive: ArchiveEntry[] = [
   {
-    id: 'entry-001',
+    id: 'hollow-crown',
     number: '001',
-    title: 'The Imp.',
-    category: 'Ilustração / Mascote',
-    date: '2026',
-    description:
-      'Primeiro estudo do mascote NOIR: um diabinho elegante e travesso, desenhado na linguagem rubber hose dos desenhos animados dos anos 1930. Gravata-borboleta, caneta-tinteiro no lugar do tridente. Passe o cursor para ver a piscadela.',
-    visual: 'imp',
+    title: 'Hollow Crown.',
+    category: 'Projeto independente — Jogo',
+    date: 'Em desenvolvimento',
+    note: 'Jogo independente feito do zero na Unreal Engine.',
+    visual: 'crown',
   },
   {
-    id: 'entry-002',
+    id: 'wm-noir',
     number: '002',
     title: 'WM / NOIR.',
-    category: 'Identidade tipográfica',
+    category: 'Projeto independente — Marca',
     date: '2026',
-    description:
-      'O logotipo em Bodoni Moda no maior tamanho óptico: hastes finas como fio de cabelo, contraste de revista de moda. WM pequeno e espaçado, NOIR dominante, um traço vinho como assinatura.',
+    note: 'Marca, identidade visual e este site.',
     visual: 'wordmark',
   },
   {
-    id: 'entry-003',
+    id: 'the-imp',
     number: '003',
+    title: 'The Imp.',
+    category: 'Ilustração — Mascote',
+    date: '2026',
+    visual: 'imp',
+  },
+  {
+    id: 'palette',
+    number: '004',
     title: 'Six colours, one mood.',
     category: 'Direção de arte',
     date: '2026',
-    description:
-      'A paleta oficial: preto absoluto, vinho noir, marfim vintage, tabaco, cinza prata e preto suave. Setenta por cento escuridão, vinte de papel antigo, sete de vinho.',
     visual: 'palette',
   },
   {
-    id: 'entry-004',
-    number: '004',
+    id: 'memento',
+    number: '005',
     title: 'Memento.',
-    category: 'Autorretrato / Fotografia',
+    category: 'Autorretrato',
     date: '—',
-    description:
-      'Maquiagem de caveira, chapéu na mão, espelho. Um autorretrato que leva a morte com bom humor — o mesmo espírito do diabinho da entrada 001.',
     visual: 'photo',
     photo: photos.skull,
   },

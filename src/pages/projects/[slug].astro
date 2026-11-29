@@ -2,8 +2,6 @@
 /** Página individual de projeto — gerada para cada item de src/data/projects.ts. */
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Crown from '@/components/art/Crown.astro';
-import Wordmark from '@/components/art/Wordmark.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import { projects, type Project } from '@/data/projects';
 import { url } from '@/lib/url';
@@ -33,19 +31,13 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
         <span class="eyebrow project-status">{project.statusLabel}</span>
       </div>
       <h1 class="display project-title" data-reveal="chars" data-immediate data-delay="0.05">{project.name}</h1>
-      <p class="project-kicker" data-reveal="up" data-immediate data-delay="0.3">{project.kicker}</p>
+      <p class="project-kicker" data-reveal="up" data-immediate data-delay="0.3">{project.concept}</p>
     </header>
 
     <div class="container">
-      <div class:list={['project-visual', { 'crown-host': project.art === 'crown' }]} data-reveal="image" data-immediate data-delay="0.35">
+      <div class="project-visual" data-reveal="image" data-immediate data-delay="0.35">
         {
-          project.art === 'crown' ? (
-            <Crown label={false} />
-          ) : project.art === 'noir' ? (
-            <div class="visual-noir">
-              <Wordmark />
-            </div>
-          ) : project.image ? (
+          project.image ? (
             <div class="visual-paper">
               <Image src={project.image} alt={project.imageAlt ?? project.name} widths={[640, 1000]} sizes="(min-width: 1100px) 70vw, 94vw" loading="eager" />
             </div>

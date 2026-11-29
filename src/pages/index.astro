@@ -12,13 +12,13 @@ import EditorialCard from '@/components/EditorialCard.astro';
 import Marquee from '@/components/Marquee.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
+import ProjectsBoard from '@/components/art/ProjectsBoard.astro';
 import { photos, heroVideo } from '@/data/photos';
 
 import { site } from '@/config/site';
 import { url } from '@/lib/url';
 
 const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width: heroVideo.poster.width, quality: 85 });
-const digitalCover = photos.setup;
 ---
 
 <BaseLayout intro>
@@ -50,7 +50,7 @@ const digitalCover = photos.setup;
 
   <!-- ====================== INDEX ====================== -->
   <section class="index container" id="index" aria-labelledby="index-title">
-    <SectionHeading index="01 — 04" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
+    <SectionHeading index="01 — 03" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
 
     <div class="index-grid">
       <div class="ecard-wrap" data-video-root>
@@ -64,16 +64,15 @@ const digitalCover = photos.setup;
           <span class="card-video-icon" aria-hidden="true"></span><span class="sr-only">Pausar ou tocar o vídeo do Editorial</span>
         </button>
       </div>
-      <EditorialCard number="02" title="Digital" description="Development & Technology." href="/dev" cursor="Portfólio" delay={0.1}>
-        <Image src={digitalCover.src} alt={digitalCover.alt} widths={[400, digitalCover.src.width]} sizes="(min-width: 640px) 46vw, 92vw" style={`object-position:${digitalCover.focus}`} quality={86} />
+      <EditorialCard number="02" title="Projects" description="Software development." href="/projects" host="board-host" cursor="Ver projetos" delay={0.1}>
+        <ProjectsBoard />
       </EditorialCard>
-      <EditorialCard number="03" title="Archive" description="Art, Ideas & Experiments." href="/archive" host="imp-host">
-        <div class="paper-art">
-          <Imp />
+      <EditorialCard number="03" title="Archive" description="Independent work & experiments." href="/archive" host="imp-host crown-host" delay={0.2}>
+        <div class="impcrown">
+          <Crown layer="back" label={false} />
+          <div class="impcrown-imp"><Imp tone="noir" title="O diabinho da WM NOIR dentro da coroa de espinhos" /></div>
+          <Crown layer="front" label={false} />
         </div>
-      </EditorialCard>
-      <EditorialCard number="04" title="Projects" description="Independent Creations." href="/projects" host="crown-host" delay={0.1}>
-        <Crown label={false} />
       </EditorialCard>
     </div>
   </section>
@@ -199,13 +198,24 @@ const digitalCover = photos.setup;
   .index-grid {
     --offset: clamp(3rem, 9vw, 9rem);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: clamp(2.5rem, 5vw, 5rem) var(--gap);
     margin-top: clamp(1.5rem, 3vw, 2.5rem);
     padding-bottom: var(--offset);
   }
-  .index-grid > :global(:nth-child(even)) {
+  .index-grid > :global(:nth-child(2)) {
     translate: 0 var(--offset);
+  }
+  .impcrown {
+    position: relative;
+  }
+  .impcrown > :global(*) {
+    position: absolute;
+    inset: 0;
+  }
+  .impcrown > .impcrown-imp {
+    inset: 11.5% auto auto 26%;
+    width: 48%;
   }
   .paper-art {
     display: grid;
@@ -291,7 +301,7 @@ const digitalCover = photos.setup;
       grid-template-columns: 1fr;
       padding-bottom: 0;
     }
-    .index-grid > :global(:nth-child(even)) {
+    .index-grid > :global(:nth-child(2)) {
       translate: none;
     }
   }

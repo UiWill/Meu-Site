@@ -9,8 +9,13 @@ interface Props {
   class?: string;
   /** Mostra o nome dentro da ilustração (desligar quando o título já aparece ao lado). */
   label?: boolean;
+  /** Camadas, para colocar algo DENTRO do anel: 'back' (fundo + metade de trás) e 'front' (metade da frente). */
+  layer?: 'all' | 'back' | 'front';
 }
-const { title = 'Coroa de espinhos em vinho sobre preto', class: className = '', label = true } = Astro.props;
+const { title = 'Coroa de espinhos em vinho sobre preto', class: className = '', label = true, layer = 'all' } = Astro.props;
+const showBack = layer !== 'front';
+const showFront = layer !== 'back';
+const uid = `crown-${layer}`;
 
 const W = 600;
 const H = 750;
@@ -75,36 +80,54 @@ for (let i = 0; i < 46; i++) {
 <svg class:list={['crown', className]} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} preserveAspectRatio="xMidYMid slice">
   <title>{title}</title>
   <defs>
-    <radialGradient id="crown-glow" cx="50%" cy="56%" r="55%">
+    <radialGradient id={`${uid}-glow`} cx="50%" cy="56%" r="55%">
       <stop offset="0" stop-color="#711D2B" stop-opacity=".55"></stop>
       <stop offset=".55" stop-color="#2a0b11" stop-opacity=".5"></stop>
       <stop offset="1" stop-color="#000" stop-opacity="0"></stop>
     </radialGradient>
-    <linearGradient id="crown-fade" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id={`${uid}-fade`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#000" stop-opacity="0"></stop>
       <stop offset="1" stop-color="#000" stop-opacity=".85"></stop>
     </linearGradient>
   </defs>
-  <rect width={W} height={H} fill="#060304"></rect>
-  <rect width={W} height={H} fill="url(#crown-glow)"></rect>
+  {
+    showBack && (
+      <>
+        <rect width={W} height={H} fill="#060304" />
+        <rect width={W} height={H} fill={`url(#${uid}-glow)`} />
+      </>
+    )
+  }
 
   <g class="crown-ring">
-    <g fill="none" stroke="#3a1018" stroke-width="7" stroke-linecap="round">
-      {back.map((d) => <path d={d}></path>)}
-    </g>
-    <g fill="#3a1018">{thorns.filter((t) => !t.front).map((t) => <path d={t.d}></path>)}</g>
+    {
+      showBack && (
+        <>
+          <g fill="none" stroke="#3a1018" stroke-width="7" stroke-linecap="round">
+            {back.map((d) => <path d={d} />)}
+          </g>
+          <g fill="#3a1018">{thorns.filter((t) => !t.front).map((t) => <path d={t.d} />)}</g>
+        </>
+      )
+    }
 
-    <g fill="none" stroke="#711D2B" stroke-width="9" stroke-linecap="round">
-      {front.map((d) => <path d={d}></path>)}
-    </g>
-    <g fill="none" stroke="#DED5C5" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round">
-      {front.map((d) => <path d={d} transform="translate(0 -3)"></path>)}
-    </g>
-    <g fill="#8e2637">{thorns.filter((t) => t.front).map((t) => <path d={t.d}></path>)}</g>
+    {
+      showFront && (
+        <>
+          <g fill="none" stroke="#711D2B" stroke-width="9" stroke-linecap="round">
+            {front.map((d) => <path d={d} />)}
+          </g>
+          <g fill="none" stroke="#DED5C5" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round">
+            {front.map((d) => <path d={d} transform="translate(0 -3)" />)}
+          </g>
+          <g fill="#8e2637">{thorns.filter((t) => t.front).map((t) => <path d={t.d} />)}</g>
+        </>
+      )
+    }
   </g>
 
-  <rect y={H * 0.55} width={W} height={H * 0.45} fill="url(#crown-fade)"></rect>
-  {label && (
+  {showFront && <rect y={H * 0.55} width={W} height={H * 0.45} fill={`url(#${uid}-fade)`} />}
+  {label && layer === 'all' && (
     <>
       <text x={W / 2} y="640" text-anchor="middle" fill="#DED5C5" style="font-family:var(--f-display)" font-size="44" font-style="italic" letter-spacing="1">Hollow Crown</text>
       <text x={W / 2} y="676" text-anchor="middle" fill="#929292" style="font-family:var(--f-mono)" font-size="13" letter-spacing="4">COROA DE ESPINHOS — IN DEVELOPMENT</text>

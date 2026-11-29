@@ -1,0 +1,137 @@
+---
+/**
+ * Prancha de projetos — capa do card "Projects" na Home: os sistemas reais do William
+ * em uma folha numerada, no mesmo idioma visual da folha de contato do Editorial.
+ */
+import { Image } from 'astro:assets';
+import { projects } from '@/data/projects';
+
+const withImage = projects.filter((p) => p.image).slice(0, 3);
+const textOnly = projects.find((p) => !p.image);
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+
+<div class="board on-ivory" role="img" aria-label={`Projetos de software: ${projects.map((p) => p.name).join(', ')}`}>
+  <div class="board-head" aria-hidden="true">
+    <span>WM NOIR — PROJECTS</span>
+    <span>SOFTWARE</span>
+  </div>
+  <div class="board-grid" aria-hidden="true">
+    {
+      withImage.map((p, i) => (
+        <div class="cell">
+          <div class="cell-img">
+            <Image src={p.image!} alt="" widths={[260, 420]} sizes="(min-width: 900px) 15vw, 40vw" quality={80} />
+          </div>
+          <span class="cell-label">
+            {pad(i + 1)} {p.name}
+          </span>
+        </div>
+      ))
+    }
+    {
+      textOnly && (
+        <div class="cell cell--text">
+          <div class="cell-card">
+            <span class="cell-name">{textOnly.name}</span>
+            <span class="cell-stack">{textOnly.stack.slice(0, 3).join(' · ')}</span>
+            <span class="cell-status">{textOnly.statusLabel}</span>
+          </div>
+          <span class="cell-label">
+            {pad(withImage.length + 1)} {textOnly.name}
+          </span>
+        </div>
+      )
+    }
+  </div>
+  <div class="board-foot" aria-hidden="true">
+    <span>{projects.length} PROJECTS</span>
+    <span>NODE · JAVA · RAILS · FLUTTER</span>
+  </div>
+</div>
+
+<style>
+  .board {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4%;
+    padding: 7% 7% 6%;
+    background: var(--c-paper);
+    color: var(--c-black);
+    font-family: var(--f-mono);
+    font-size: clamp(0.5rem, 0.72vw, 0.66rem);
+    letter-spacing: 0.08em;
+  }
+  .board-head,
+  .board-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-transform: uppercase;
+  }
+  .board-foot {
+    margin-top: auto;
+    color: var(--c-wine);
+  }
+  .board-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5% 6%;
+    min-height: 0;
+  }
+  .cell {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.5em;
+    min-height: 0;
+  }
+  .cell-img {
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    background: #fff;
+  }
+  .cell-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    transform: scale(1.18);
+    mix-blend-mode: multiply;
+    transition: transform 1.2s var(--ease-out);
+  }
+  :global(.board-host:hover) .cell-img :global(img) {
+    transform: scale(1.26);
+  }
+  .cell-card {
+    display: grid;
+    align-content: center;
+    gap: 0.6em;
+    padding: 10%;
+    min-height: 0;
+    background: var(--c-black);
+    color: var(--c-ivory);
+  }
+  .cell-name {
+    font-family: var(--f-display);
+    font-size: 1.9em;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  .cell-stack {
+    color: var(--c-ash);
+  }
+  .cell-status {
+    justify-self: start;
+    padding: 0.3em 0.6em;
+    background: var(--c-wine);
+    text-transform: uppercase;
+  }
+  .cell-label {
+    text-transform: uppercase;
+  }
+</style>

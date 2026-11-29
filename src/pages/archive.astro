@@ -6,6 +6,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Imp from '@/components/art/Imp.astro';
+import Crown from '@/components/art/Crown.astro';
 import Wordmark from '@/components/art/Wordmark.astro';
 import Palette from '@/components/art/Palette.astro';
 import { Image } from 'astro:assets';
@@ -14,12 +15,11 @@ import { archive } from '@/data/archive';
 
 <BaseLayout title="Archive" description="Archive — arte, ideias e experimentos da WM NOIR: ilustrações, identidade, direção de arte e estudos.">
   <PageHeader
-    index="03 / 04"
+    index="03 / 03"
     section="Archive"
     title="Archive"
-    italic="Art, ideas & experiments."
-    intro="Um arquivo pessoal de estudos, ilustrações e experimentos. O lugar onde as coisas existem antes de terem uma categoria."
-    aside={`${archive.length} entries`}
+    italic="Independent work & experiments."
+        aside={`${archive.length} entries`}
   />
 
   <div class="container archive-list">
@@ -27,6 +27,7 @@ import { archive } from '@/data/archive';
       archive.map((entry, i) => (
         <article class:list={['entry', { 'entry--flip': i % 2 === 1 }]} id={entry.id} aria-labelledby={`${entry.id}-title`}>
           <div class:list={['entry-visual', `entry-visual--${entry.visual}`, { 'imp-host': entry.visual === 'imp' }]} data-reveal="image" tabindex={entry.visual === 'imp' ? 0 : undefined}>
+            {entry.visual === 'crown' && <Crown label={false} />}
             {entry.visual === 'imp' && <Imp />}
             {entry.visual === 'wordmark' && <Wordmark />}
             {entry.visual === 'palette' && <Palette />}
@@ -49,13 +50,13 @@ import { archive } from '@/data/archive';
                 <dd>{entry.date}</dd>
               </div>
             </dl>
-            <p class="entry-desc" data-reveal="up">{entry.description}</p>
+            {entry.note && <p class="entry-desc" data-reveal="up">{entry.note}</p>}
           </div>
         </article>
       ))
     }
 
-    <p class="archive-end meta">— Fim do arquivo, por enquanto. Novas entradas chegam sem aviso. —</p>
+    
   </div>
 </BaseLayout>
 

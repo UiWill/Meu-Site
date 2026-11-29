@@ -14,6 +14,7 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   integrations: [sitemap()],
+  redirects: { '/dev': '/projects' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: { format: 'directory', inlineStylesheets: 'auto' },
   image: { responsiveStyles: false },

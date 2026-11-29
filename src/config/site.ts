@@ -27,9 +27,8 @@ export type NavItem = {
 export const nav: NavItem[] = [
   { label: 'Index', href: '/', description: 'The independent world' },
   { label: 'Editorial', href: '/editorial', description: 'Fashion & visual expression' },
-  { label: 'Digital', href: '/dev', description: 'Development & technology' },
-  { label: 'Archive', href: '/archive', description: 'Art, ideas & experiments' },
-  { label: 'Projects', href: '/projects', description: 'Independent creations' },
+  { label: 'Projects', href: '/projects', description: 'Software development' },
+  { label: 'Archive', href: '/archive', description: 'Independent work & experiments' },
   { label: 'About', href: '/about', description: 'William Martins' },
   { label: 'Contact', href: '/contact', description: 'Conversations & collaborations' },
 ];
