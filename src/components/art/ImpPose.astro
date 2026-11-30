@@ -1,0 +1,186 @@
+---
+/**
+ * The Imp — uma pose do mascote (biblioteca em src/data/imp.ts).
+ *
+ * - `pose`: a pose padrão.
+ * - `hover`: pose mostrada quando o ponteiro passa (ou o foco entra) no ancestral
+ *   `.imp-host` mais próximo — ou no próprio Imp, com `host`.
+ * - `extra`: poses carregadas para a página trocar por CSS, com
+ *   `.imp[data-state="nome"]` ou um seletor `:has()` (ver a 404).
+ * - `float`: balanço leve parado (só com movimento permitido).
+ *
+ * As poses trocam como quadros de desenho animado: um corte rápido com um pequeno
+ * "pulo" de escala, não um esmaecimento lento.
+ */
+import { Image } from 'astro:assets';
+import { impPoses, type ImpPoseName } from '@/data/imp';
+
+interface Props {
+  pose: ImpPoseName;
+  hover?: ImpPoseName;
+  extra?: ImpPoseName[];
+  alt?: string;
+  class?: string;
+  sizes?: string;
+  float?: boolean;
+  host?: boolean;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  pose,
+  hover,
+  extra = [],
+  alt = '',
+  class: className = '',
+  sizes = '(min-width: 900px) 22vw, 45vw',
+  float = false,
+  host = false,
+  loading = 'lazy',
+} = Astro.props;
+
+const base = impPoses[pose];
+const others: { name: ImpPoseName; role: 'hover' | 'extra' }[] = [
+  ...(hover ? [{ name: hover, role: 'hover' as const }] : []),
+  ...extra.filter((n) => n !== hover).map((name) => ({ name, role: 'extra' as const })),
+];
+const widths = (w: number) => [Math.min(260, w), Math.min(420, w), w].filter((v, i, a) => a.indexOf(v) === i);
+---
+
+<span class:list={['imp', { 'imp--float': float, 'imp--swap': !!hover, 'imp-host': host }, className]} data-imp={pose}>
+  <span class="imp-body">
+    <Image
+      src={base}
+      alt={alt}
+      widths={widths(base.width)}
+      sizes={sizes}
+      format="webp"
+      quality={84}
+      loading={loading}
+      draggable="false"
+      data-role="base"
+      data-pose={pose}
+    />
+    {
+      others.map((o) => (
+        <Image
+          src={impPoses[o.name]}
+          alt=""
+          aria-hidden="true"
+          widths={widths(impPoses[o.name].width)}
+          sizes={sizes}
+          format="webp"
+          quality={84}
+          loading="lazy"
+          draggable="false"
+          data-role={o.role}
+          data-pose={o.name}
+        />
+      ))
+    }
+  </span>
+</span>
+
+<style>
+  .imp {
+    position: relative;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .imp-body {
+    position: relative;
+    display: block;
+    transform-origin: 50% 100%;
+  }
+  .imp-body :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+  }
+  /* poses alternativas: dentro da caixa da pose padrão, com os pés no mesmo chão */
+  .imp-body :global(img:not([data-role='base'])) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* troca no hover / foco */
+  :global(.imp-host:hover) .imp--swap:not([data-state]) :global(img[data-role='hover']),
+  :global(.imp-host:focus-visible) .imp--swap:not([data-state]) :global(img[data-role='hover']),
+  :global(.imp-host:focus-within) .imp--swap:not([data-state]) :global(img[data-role='hover']),
+  .imp--swap.imp-host:hover :global(img[data-role='hover']) {
+    opacity: 1;
+    visibility: visible;
+    animation: imp-pop 0.28s var(--ease-out);
+  }
+  :global(.imp-host:hover) .imp--swap:not([data-state]) :global(img[data-role='base']),
+  :global(.imp-host:focus-visible) .imp--swap:not([data-state]) :global(img[data-role='base']),
+  :global(.imp-host:focus-within) .imp--swap:not([data-state]) :global(img[data-role='base']),
+  .imp--swap.imp-host:hover :global(img[data-role='base']) {
+    opacity: 0;
+  }
+
+  /* troca por estado definido pela página: <… data-state="point"> */
+  .imp[data-state] :global(img[data-role='base']) {
+    opacity: 0;
+  }
+  /* :where() deixa esta regra mais fraca que a da pose escolhida, logo abaixo */
+  .imp[data-state] :global(img:where([data-role]:not([data-role='base']))) {
+    opacity: 0;
+    visibility: hidden;
+    animation: none;
+  }
+  .imp[data-state='hero'] :global(img[data-pose='hero']),
+  .imp[data-state='lost'] :global(img[data-pose='lost']),
+  .imp[data-state='peek'] :global(img[data-pose='peek']),
+  .imp[data-state='wave'] :global(img[data-pose='wave']),
+  .imp[data-state='popcorn'] :global(img[data-pose='popcorn']),
+  .imp[data-state='camera'] :global(img[data-pose='camera']),
+  .imp[data-state='laptop'] :global(img[data-pose='laptop']),
+  .imp[data-state='point'] :global(img[data-pose='point']),
+  .imp[data-state='shrug'] :global(img[data-pose='shrug']),
+  .imp[data-state='startled'] :global(img[data-pose='startled']),
+  .imp[data-state='lean'] :global(img[data-pose='lean']) {
+    opacity: 1;
+    visibility: visible;
+    animation: imp-pop 0.28s var(--ease-out);
+  }
+
+  @keyframes imp-pop {
+    0% {
+      transform: scale(0.94, 1.05);
+    }
+    60% {
+      transform: scale(1.03, 0.98);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .imp--float .imp-body {
+      animation: imp-float 4.8s ease-in-out infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .imp-body :global(img) {
+      animation: none !important;
+    }
+  }
+  @keyframes imp-float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-2.5%) rotate(-1.2deg);
+    }
+  }
+</style>

@@ -283,6 +283,27 @@ html.js.motion [data-reveal='image'] {
   }
 }
 
+/* --- The Imp: easter egg (digitar "imp") — ver src/scripts/imp.ts ------- */
+.imp-summon {
+  position: fixed;
+  left: clamp(0.75rem, 4vw, 3rem);
+  bottom: 0;
+  z-index: 90;
+  width: clamp(8rem, 14vw, 13rem);
+  transform: translateY(105%);
+  pointer-events: none;
+  filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 0.65));
+  transition: transform 0.7s var(--ease-out);
+}
+.imp-summon.is-in {
+  transform: translateY(8%);
+}
+.imp-summon.is-out {
+  transform: translateY(105%);
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
 /* --- Movimento reduzido -------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   @view-transition {

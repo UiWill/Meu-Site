@@ -13,6 +13,7 @@ import { Image } from 'astro:assets';
 import { heroVideo, mood } from '@/data/photos';
 import T from '@/components/T.astro';
 import Gloss from '@/components/Gloss.astro';
+import ImpPose from '@/components/art/ImpPose.astro';
 import { essays, platesOf, roll, type Plate } from '@/data/editorial';
 import type { ImageMetadata } from 'astro';
 
@@ -62,6 +63,10 @@ const prepared = essays.map((essay) => {
           ))
         }
       </ol>
+      <div class="roll-imp imp-host" aria-hidden="true">
+        <ImpPose pose="camera" float sizes="(min-width: 900px) 11rem, 30vw" />
+        <span class="roll-flash"></span>
+      </div>
     </div>
   </section>
 
@@ -250,6 +255,42 @@ const prepared = essays.map((essay) => {
   }
   .roll-index .meta {
     margin-right: 0.6rem;
+  }
+  /* o Imp fotografando; no hover, o flash dispara */
+  .roll-imp {
+    position: relative;
+    justify-self: end;
+    width: clamp(7rem, 11vw, 10.5rem);
+    margin-top: -0.5rem;
+  }
+  .roll-flash {
+    position: absolute;
+    left: 18%;
+    top: 31%;
+    width: 30%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgb(255 250 235 / 0.7) 35%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .roll-imp:hover .roll-flash {
+    animation: roll-flash 0.5s ease-out;
+  }
+  @keyframes roll-flash {
+    0% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    12% {
+      opacity: 1;
+      scale: 2.4;
+    }
+    100% {
+      opacity: 0;
+      scale: 3;
+    }
   }
   .essay {
     --wide-ratio: 16 / 9;

@@ -6,6 +6,7 @@ import { initLightbox } from './lightbox';
 import { playIntro } from './intro';
 import { initAutoVideos } from './video';
 import { initLang } from './lang';
+import { initImp } from './imp';
 
 declare global {
   interface Window {
@@ -27,6 +28,7 @@ initCursor();
 initLightbox();
 initAutoVideos();
 initMarquees();
+initImp();
 playIntro(() => {
   initMotion().finally(() => (window.__noirReady = true));
 });

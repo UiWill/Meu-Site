@@ -57,6 +57,30 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (está no
 - [ ] Textos novos para revisar: chamadas dos capítulos da Home, About reescrito, "Leather, Ink & Code."
 - [ ] "Fashion" virou **"Style"** em todo o site (tagline: "Technology. Style. Art. Identity.").
 
+## 1c. Fase 02 — The Imp e refinos (30/11)
+
+- [ ] **The Imp virou um gato preto** (chifrinhos, gravata vinho, luvas, cauda em pá, tridente), a partir da
+      folha que você mandou. As 6 poses que faltavam (câmera, notebook, apontando, dando de ombros, susto,
+      encostado) foram geradas no Higgsfield com a sua folha como referência. Recebeu um **contorno vinho**
+      para não sumir no fundo preto. Biblioteca de poses: `src/data/imp.ts`.
+- [ ] **Onde ele aparece**: 404 (perdido com o mapa; dá de ombros no hover e aponta para o botão), Home
+      (acenando dentro da coroa; aponta para o texto no hover), Archive (de tridente; acena no hover),
+      curtas de terror (pipoca; leva susto no hover), rodapé (espiando por cima da linha), Editorial
+      (fotografando; flash no hover), Projects (notebook; aponta para o e-mail), About (encostado, ao lado
+      de "Never defined by a single thing."), Contact (acenando).
+- [ ] **Easter egg**: digitar "imp" em qualquer página faz ele subir no canto e acenar (dica no console).
+- [ ] **404**: a frase do brief era "Even the devil gets lost sometimes." — como ele agora é um gato,
+      troquei por **"Curiosity got the cat lost."** (tradução: "A curiosidade fez o gato se perder.").
+- [ ] **Nome**: mantive "The Imp" (em inglês, *imp* também é o pestinha travesso). Se quiser outro nome, é só trocar.
+- [ ] **About — Leather, Ink & Code**: usei a leitura do brief (Leather = estilo e atitude; Ink = identidade,
+      tatuagem e expressão artística; Code = tecnologia, desenvolvimento e criação) + o fechamento
+      "Never defined by a single thing." — é proposta editorial, revise.
+- [ ] **Projects**: CTA novo "Have a project in mind? / Let's build something." com e-mail e currículo.
+- [ ] **Contact**: 6 categorias (Software Development, Career Opportunities, Creative Projects,
+      Style & Photography, Collaborations, Business Partnerships) — cada uma abre o e-mail com assunto próprio.
+- [ ] **Higgsfield**: sobrou 1 crédito no plano gratuito. A sua folha do gato tem resolução menor que a do
+      Higgsfield (ampliei 1,55× localmente); com mais créditos dá para fazer um upscale 4K dela (custa 2).
+
 ## 2. Dados profissionais (`src/data/profile.ts`)
 
 - [ ] "Aberto a oportunidades e projetos" (selo no topo do /dev) — confirmar se é verdade hoje.

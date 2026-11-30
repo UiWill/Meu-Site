@@ -9,6 +9,8 @@ import * as simpleIcons from 'simple-icons';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import T from '@/components/T.astro';
+import Gloss from '@/components/Gloss.astro';
+import ImpPose from '@/components/art/ImpPose.astro';
 import { profile, tools, practices } from '@/data/profile';
 import { projects } from '@/data/projects';
 import { contact, social } from '@/config/site';
@@ -119,11 +121,18 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
     </ul>
   </section>
 
-  <section class="container pj-section pj-cta" aria-labelledby="h-contact">
-    <T t={{ pt: 'Vamos trabalhar juntos?', en: "Let's work together?" }} as="h2" id="h-contact" class="display pj-cta-title" data-reveal="up" />
-    <div class="pj-actions" data-reveal="up" data-delay="0.1">
-      <a class="btn btn--wine" href={mailto(contact.email, 'Contato profissional')}>{contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="btn" href={url(contact.cv)} download><T t={{ pt: 'Currículo (PDF)', en: 'Résumé (PDF)' }} /> <span class="arrow" aria-hidden="true">↓</span></a>
+  <section class="container pj-section pj-cta" aria-labelledby="h-contact" data-imp-scope>
+    <div class="pj-cta-imp" aria-hidden="true">
+      <ImpPose pose="laptop" extra={['point']} float sizes="(min-width: 900px) 18vw, 40vw" />
+    </div>
+    <div class="pj-cta-text">
+      <p class="eyebrow muted" data-reveal="fade">Have a project in mind?</p>
+      <h2 class="display pj-cta-title" id="h-contact" data-reveal="lines">Let’s build <span class="italic">something.</span></h2>
+      <Gloss pt="Tem um projeto em mente? Vamos construir algo." class="pj-cta-gloss" />
+      <div class="pj-actions" data-reveal="up" data-delay="0.1">
+        <a class="btn btn--wine" href={mailto(contact.email, 'Contato profissional')} data-imp-cue="point">{contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href={url(contact.cv)} download data-imp-cue="point"><T t={{ pt: 'Currículo (PDF)', en: 'Résumé (PDF)' }} /> <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -299,11 +308,34 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
 
   .pj-cta {
     display: grid;
-    gap: 1.75rem;
+    grid-template-columns: minmax(9rem, 2fr) 5fr;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: center;
     padding-bottom: var(--section);
+  }
+  .pj-cta-imp {
+    justify-self: center;
+    width: min(100%, 17rem);
+  }
+  .pj-cta-text {
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
   }
   .pj-cta-title {
     font-size: var(--t-h2);
+  }
+  .pj-cta-text :global(.pj-cta-gloss) {
+    margin-top: -0.8rem;
+  }
+  @media (max-width: 700px) {
+    .pj-cta {
+      grid-template-columns: 1fr;
+    }
+    .pj-cta-imp {
+      justify-self: start;
+      width: 9.5rem;
+    }
   }
   @media (max-width: 900px) {
     .pj-intro,

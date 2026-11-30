@@ -1,13 +1,14 @@
 ---
 /**
  * Curtas de terror (em desenvolvimento): contagem regressiva de película antiga
- * (o "film leader" 3-2-1) girando, e o diabinho ao lado, esperando o filme começar.
+ * (o "film leader" 3-2-1) girando, e o Imp com o balde de pipoca, esperando o filme começar
+ * (no hover ele leva um susto).
  * A animação só roda com movimento permitido.
  */
-import Imp from './Imp.astro';
+import ImpPose from './ImpPose.astro';
 ---
 
-<div class="countdown" role="img" aria-label="Contagem regressiva de filme antigo com o diabinho da WM NOIR esperando">
+<div class="countdown" role="img" aria-label="Contagem regressiva de filme antigo e o Imp, o gato da WM NOIR, com um balde de pipoca esperando o filme">
   <div class="leader" aria-hidden="true">
     <span class="sweep"></span>
     <span class="ring ring--outer"></span>
@@ -19,7 +20,7 @@ import Imp from './Imp.astro';
     <span class="num n1">1</span>
   </div>
   <div class="countdown-imp" aria-hidden="true">
-    <Imp tone="noir" title="" />
+    <ImpPose pose="popcorn" hover="startled" sizes="(min-width: 900px) 16vw, 32vw" />
   </div>
   <p class="countdown-label" aria-hidden="true">Horror shorts — in development</p>
 </div>
@@ -102,10 +103,10 @@ import Imp from './Imp.astro';
   }
   .countdown-imp {
     position: absolute;
-    right: 6%;
-    bottom: 8%;
-    width: 34%;
-    rotate: -6deg;
+    right: 5%;
+    bottom: 5%;
+    width: 36%;
+    filter: drop-shadow(0 0.6rem 1.2rem rgb(0 0 0 / 0.6));
   }
   .countdown-label {
     position: absolute;

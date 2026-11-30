@@ -8,6 +8,7 @@ import ImageReveal from '@/components/ImageReveal.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import T from '@/components/T.astro';
 import Gloss from '@/components/Gloss.astro';
+import ImpPose from '@/components/art/ImpPose.astro';
 import { photos } from '@/data/photos';
 import { url } from '@/lib/url';
 import type { L } from '@/i18n/t';
@@ -18,6 +19,13 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
   { n: '01', title: 'Projects', text: { pt: 'Sistemas, APIs e integrações.', en: 'Systems, APIs and integrations.' }, href: '/projects' },
   { n: '02', title: 'Editorial', text: { pt: 'Estilo, estrada e fotografia.', en: 'Style, road and photography.' }, href: '/editorial' },
   { n: '03', title: 'Archive', text: { pt: 'Projetos independentes e arte.', en: 'Independent work and art.' }, href: '/archive' },
+];
+
+/* Leather, Ink & Code — leitura proposta no brief da Fase 02 (revisar em docs/REVISAR.md). */
+const codex: { word: string; text: L }[] = [
+  { word: 'Leather', text: { pt: 'Estilo e atitude.', en: 'Style and attitude.' } },
+  { word: 'Ink', text: { pt: 'Identidade, tatuagem e expressão artística.', en: 'Identity, tattoos and artistic expression.' } },
+  { word: 'Code', text: { pt: 'Tecnologia, desenvolvimento e criação.', en: 'Technology, development and creation.' } },
 ];
 ---
 
@@ -85,6 +93,29 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
         ))
       }
     </ul>
+  </section>
+
+  <section class="container about-codex" aria-labelledby="codex-title">
+    <SectionHeading index="—" label={'Leather, Ink & Code'} id="codex-title" />
+    <ul class="codex-list" role="list" data-stagger>
+      {
+        codex.map((c) => (
+          <li>
+            <p class="display codex-word" lang="en">{c.word}</p>
+            <T t={c.text} as="p" class="codex-text" />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="codex-close">
+      <div>
+        <p class="display codex-line" data-reveal="lines">Never defined by <span class="italic">a single thing.</span></p>
+        <Gloss pt="Nunca definido por uma coisa só." />
+      </div>
+      <div class="codex-imp imp-host" aria-hidden="true">
+        <ImpPose pose="lean" hover="wave" sizes="(min-width: 900px) 11rem, 28vw" />
+      </div>
+    </div>
   </section>
 
   <section class="container about-philo" aria-labelledby="philo-title">
@@ -172,6 +203,49 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
     top: 1.25rem;
     right: 0;
   }
+  .about-codex {
+    padding-bottom: var(--section);
+  }
+  .codex-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    margin-top: 1.5rem;
+  }
+  .codex-list li {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line-strong);
+  }
+  .codex-word {
+    font-size: clamp(2.6rem, 1.4rem + 4vw, 5.5rem);
+    line-height: 0.95;
+  }
+  .codex-list li:nth-child(2) .codex-word {
+    font-style: italic;
+  }
+  .codex-text {
+    font-size: var(--t-small);
+    color: var(--c-ivory-dim);
+  }
+  .codex-close {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: clamp(1rem, 4vw, 4rem);
+    align-items: end;
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+  .codex-line {
+    font-size: var(--t-h2);
+    line-height: 1.02;
+    max-width: 18ch;
+  }
+  .codex-imp {
+    width: clamp(6.5rem, 11vw, 10.5rem);
+  }
   .about-philo :global(.philo-gloss) {
     margin-top: -1.4rem;
   }
@@ -192,6 +266,7 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
   }
   @media (max-width: 800px) {
     .about-main,
+    .codex-list,
     .side-list {
       grid-template-columns: 1fr;
     }

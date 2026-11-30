@@ -1,21 +1,40 @@
 ---
+/**
+ * 404 — o Imp perdido, de mapa na mão. No hover ele dá de ombros; quando o ponteiro
+ * (ou o foco) chega no botão, ele aponta para a saída (src/scripts/imp.ts).
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Imp from '@/components/art/Imp.astro';
-import { url } from '@/lib/url';
+import ImpPose from '@/components/art/ImpPose.astro';
+import Gloss from '@/components/Gloss.astro';
 import T from '@/components/T.astro';
+import { url } from '@/lib/url';
 ---
 
 <BaseLayout title="Página não encontrada" description="Esta página não existe — ou existe em outro mundo." noindex>
-  <section class="nf container">
-    <div class="nf-art imp-host" tabindex="0" aria-label="O diabinho da WM NOIR, rindo da situação">
-      <Imp tone="noir" title="O diabinho da WM NOIR" />
+  <section class="nf container" data-imp-scope aria-labelledby="nf-title">
+    <div class="nf-art imp-host">
+      <ImpPose
+        pose="lost"
+        hover="shrug"
+        extra={['point']}
+        float
+        loading="eager"
+        alt="The Imp, o gato da WM NOIR, perdido e olhando um mapa"
+        sizes="(min-width: 760px) 30vw, 60vw"
+        class="nf-imp"
+      />
     </div>
     <div class="nf-text">
-      <p class="meta">Error 404</p>
-      <h1 class="display nf-title" data-reveal="chars" data-immediate>Lost.</h1>
-      <p class="display italic nf-sub" data-reveal="lines" data-immediate data-delay="0.2">The art of getting lost.</p>
-      <T t={{ pt: 'Essa página não existe.', en: "This page doesn't exist." }} as="p" class="muted" />
-      <a class="btn btn--wine" href={url('/')}><T t={{ pt: 'Voltar ao início', en: 'Back to index' }} /> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta" data-reveal="fade" data-immediate>Error</p>
+      <h1 class="display nf-title" id="nf-title" data-reveal="chars" data-immediate data-delay="0.05">404.</h1>
+      <p class="display nf-sub" data-reveal="lines" data-immediate data-delay="0.25">
+        Well, that’s <span class="italic">unfortunate.</span>
+      </p>
+      <p class="nf-line" data-reveal="up" data-immediate data-delay="0.4">Curiosity got the cat lost.</p>
+      <Gloss pt="Que azar. A curiosidade fez o gato se perder." class="nf-gloss" />
+      <a class="btn btn--wine nf-btn" href={url('/')} data-imp-cue="point" data-reveal="up" data-immediate data-delay="0.5">
+        <T t={{ pt: 'Voltar para o mundo.', en: 'Back to the world.' }} /> <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </BaseLayout>
@@ -23,35 +42,61 @@ import T from '@/components/T.astro';
 <style>
   .nf {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.15fr;
     gap: clamp(2rem, 6vw, 6rem);
     align-items: center;
-    min-height: 70svh;
-    padding-block: var(--section);
+    min-height: 78svh;
+    padding-block: clamp(2rem, 6vw, 5rem) var(--section);
   }
   .nf-art {
-    max-width: 22rem;
+    position: relative;
     justify-self: center;
-    width: 100%;
+    width: min(100%, 26rem);
+  }
+  /* sombra de contato no chão */
+  .nf-art::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    width: 60%;
+    height: 5%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(113 29 43 / 0.45), transparent);
+    z-index: -1;
   }
   .nf-text {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.1rem;
     justify-items: start;
   }
   .nf-title {
-    font-size: var(--t-h1);
+    font-size: clamp(5.5rem, 3rem + 13vw, 15rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
   }
   .nf-sub {
     font-size: var(--t-h3);
+    line-height: 1.1;
+  }
+  .nf-line {
+    font-size: var(--t-lead);
     color: var(--c-ivory-dim);
+  }
+  .nf-text :global(.nf-gloss) {
+    margin-top: -0.6rem;
+  }
+  .nf-btn {
+    margin-top: 0.9rem;
   }
   @media (max-width: 760px) {
     .nf {
       grid-template-columns: 1fr;
+      min-height: auto;
     }
     .nf-art {
-      max-width: 14rem;
+      width: min(70%, 16rem);
     }
   }
 </style>

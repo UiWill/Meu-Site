@@ -95,8 +95,10 @@ export const contactChannels: {
   subtitle: L;
   subject: string;
 }[] = [
-  { id: 'dev', number: '01', title: 'Development', subtitle: { pt: 'Vagas, freelas e sistemas', en: 'Jobs, freelance and systems' }, subject: 'WM NOIR — Desenvolvimento' },
-  { id: 'creative', number: '02', title: 'Creative Projects', subtitle: { pt: 'Projetos criativos', en: 'Creative projects' }, subject: 'WM NOIR — Projeto criativo' },
-  { id: 'style', number: '03', title: 'Style & Photography', subtitle: { pt: 'Fotos, vídeos e trabalhos como modelo', en: 'Photos, video and modeling work' }, subject: 'WM NOIR — Estilo e fotografia' },
-  { id: 'collab', number: '04', title: 'Collaborations', subtitle: { pt: 'Marcas, artistas e parcerias', en: 'Brands, artists and partnerships' }, subject: 'WM NOIR — Colaboração' },
+  { id: 'dev', number: '01', title: 'Software Development', subtitle: { pt: 'Sistemas, APIs e integrações', en: 'Systems, APIs and integrations' }, subject: 'WM NOIR — Desenvolvimento de software' },
+  { id: 'career', number: '02', title: 'Career Opportunities', subtitle: { pt: 'Vagas e propostas de trabalho', en: 'Jobs and work offers' }, subject: 'WM NOIR — Oportunidade profissional' },
+  { id: 'creative', number: '03', title: 'Creative Projects', subtitle: { pt: 'Projetos criativos e direção de arte', en: 'Creative projects and art direction' }, subject: 'WM NOIR — Projeto criativo' },
+  { id: 'style', number: '04', title: 'Style & Photography', subtitle: { pt: 'Fotos, vídeos e trabalhos como modelo', en: 'Photos, video and modeling work' }, subject: 'WM NOIR — Estilo e fotografia' },
+  { id: 'collab', number: '05', title: 'Collaborations', subtitle: { pt: 'Artistas, criadores e projetos em conjunto', en: 'Artists, creators and joint projects' }, subject: 'WM NOIR — Colaboração' },
+  { id: 'business', number: '06', title: 'Business Partnerships', subtitle: { pt: 'Marcas e parcerias comerciais', en: 'Brands and business partnerships' }, subject: 'WM NOIR — Parceria comercial' },
 ];

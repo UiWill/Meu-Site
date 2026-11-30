@@ -115,6 +115,16 @@ tudo (inclusive a abertura e as transições), conteúdo visível sem JavaScript
 escondido só existe com a classe `html.js.motion`, e um temporizador de segurança remove
 essa classe se o script falhar). O marquee só anima quando visível. O grão é estático.
 
+## The Imp (mascote)
+
+- Poses em `src/assets/imp/` (PNG transparente com contorno vinho), registradas em `src/data/imp.ts`.
+- `<ImpPose pose="hero" hover="wave" extra={['point']} float />` (`src/components/art/ImpPose.astro`):
+  `hover` troca a pose quando o ponteiro/foco entra no ancestral `.imp-host`; `extra` carrega poses para a
+  página trocar com `data-state`; `float` faz o balanço parado (só com movimento permitido).
+- Deixas: um elemento com `data-imp-cue="point"` dentro de `[data-imp-scope]` faz o Imp dali apontar
+  enquanto o ponteiro/foco estiver nele (`src/scripts/imp.ts`). O mesmo arquivo tem o easter egg ("imp").
+- Folhas originais e scripts de tratamento (tirar fundo, recortar, contorno) em `assets-src/imp/`.
+
 ## Idiomas (botão PT/EN)
 
 O HTML sai em português. O botão **PT / EN** do cabeçalho troca, no navegador, só os textos

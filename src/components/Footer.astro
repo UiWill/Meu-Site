@@ -1,7 +1,7 @@
 ---
 import { footerSocial, site } from '@/config/site';
 import SocialLinks from './SocialLinks.astro';
-import Imp from './art/Imp.astro';
+import ImpPose from './art/ImpPose.astro';
 import T from './T.astro';
 
 const year = new Date().getFullYear();
@@ -9,7 +9,12 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container">
-    <hr class="rule" />
+    <div class="footer-rule">
+      <hr class="rule" />
+      <span class="footer-imp imp-host" aria-hidden="true" title="Psst.">
+        <span class="footer-imp-in" data-reveal="up"><ImpPose pose="peek" sizes="(min-width: 900px) 9vw, 22vw" /></span>
+      </span>
+    </div>
     <div class="footer-body">
       <SocialLinks ids={footerSocial} />
       <p class="footer-copy">© WM NOIR — {site.slogan.toUpperCase()}</p>
@@ -18,9 +23,6 @@ const year = new Date().getFullYear();
   </div>
   <div class="footer-mark" aria-hidden="true">
     <span class="footer-noir" data-text="NOIR"></span>
-    <span class="footer-imp imp-host" title="Psst.">
-      <Imp tone="noir" title="" />
-    </span>
   </div>
   <p class="sr-only">WM NOIR, {year}. {site.tagline}</p>
 </footer>
@@ -28,7 +30,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     position: relative;
-    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-top: clamp(4.5rem, 9vw, 7rem);
     overflow: hidden;
   }
   .footer-body {
@@ -66,17 +68,24 @@ const year = new Date().getFullYear();
     color: var(--c-soft);
     user-select: none;
   }
+  /* o Imp espia por cima da linha do rodapé: a borda desenhada (88% da altura da imagem) fica sobre a linha */
+  .footer-rule {
+    position: relative;
+  }
   .footer-imp {
     position: absolute;
+    right: clamp(0.5rem, 8vw, 9rem);
     bottom: 0;
-    right: clamp(1rem, 10vw, 12rem);
-    width: clamp(3.4rem, 7vw, 6.5rem);
-    transform: translateY(18%);
-    pointer-events: auto;
+    width: clamp(5.5rem, 9vw, 8.5rem);
+    transform: translateY(12%);
     cursor: default;
-    transition: transform 0.7s var(--ease-out);
   }
-  .footer-imp:hover {
-    transform: translateY(4%) rotate(-4deg);
+  .footer-imp-in {
+    display: block;
+    transform-origin: 50% 88%;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .footer-imp:hover .footer-imp-in {
+    transform: rotate(-7deg) translateY(-3%);
   }
 </style>
