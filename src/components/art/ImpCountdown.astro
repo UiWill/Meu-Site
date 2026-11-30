@@ -1,0 +1,142 @@
+---
+/**
+ * Curtas de terror (em desenvolvimento): contagem regressiva de película antiga
+ * (o "film leader" 3-2-1) girando, e o diabinho ao lado, esperando o filme começar.
+ * A animação só roda com movimento permitido.
+ */
+import Imp from './Imp.astro';
+---
+
+<div class="countdown" role="img" aria-label="Contagem regressiva de filme antigo com o diabinho da WM NOIR esperando">
+  <div class="leader" aria-hidden="true">
+    <span class="sweep"></span>
+    <span class="ring ring--outer"></span>
+    <span class="ring ring--inner"></span>
+    <span class="cross cross--h"></span>
+    <span class="cross cross--v"></span>
+    <span class="num n3">3</span>
+    <span class="num n2">2</span>
+    <span class="num n1">1</span>
+  </div>
+  <div class="countdown-imp" aria-hidden="true">
+    <Imp tone="noir" title="" />
+  </div>
+  <p class="countdown-label" aria-hidden="true">Horror shorts — in development</p>
+</div>
+
+<style>
+  .countdown {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(65% 55% at 45% 40%, #1d0b10, transparent 70%),
+      #050304;
+  }
+  .leader {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    width: 72%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #0d0a09;
+    color: var(--c-ivory);
+  }
+  .sweep {
+    position: absolute;
+    inset: -10%;
+    background: conic-gradient(from 0deg, rgb(222 213 197 / 0.22) 0deg, rgb(222 213 197 / 0.04) 90deg, transparent 90deg);
+    animation: sweep 1s linear infinite;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgb(222 213 197 / 0.55);
+  }
+  .ring--outer {
+    inset: 6%;
+  }
+  .ring--inner {
+    inset: 18%;
+    border-width: 1px;
+    border-color: rgb(222 213 197 / 0.3);
+  }
+  .cross {
+    position: absolute;
+    background: rgb(222 213 197 / 0.35);
+  }
+  .cross--h {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+  }
+  .cross--v {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+  }
+  .num {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--f-display);
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 1;
+    opacity: 0;
+    animation: count 3s steps(1, end) infinite;
+  }
+  .n3 {
+    animation-delay: 0s;
+  }
+  .n2 {
+    animation-delay: -2s;
+  }
+  .n1 {
+    animation-delay: -1s;
+  }
+  .countdown-imp {
+    position: absolute;
+    right: 6%;
+    bottom: 8%;
+    width: 34%;
+    rotate: -6deg;
+  }
+  .countdown-label {
+    position: absolute;
+    left: 7%;
+    bottom: 7%;
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-ash);
+  }
+  @keyframes sweep {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes count {
+    0% {
+      opacity: 1;
+    }
+    33.333% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sweep,
+    .num {
+      animation: none;
+    }
+    .n3 {
+      opacity: 1;
+    }
+  }
+</style>

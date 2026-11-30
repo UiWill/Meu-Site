@@ -7,7 +7,7 @@ confirmado está listado aqui. Marque cada item quando resolver.
 
 Fotos recebidas em 29/11/2026 já aplicadas (biblioteca em `src/data/photos.ts`; originais
 intactos em `src/assets/photos/originais/` — só no seu computador, fora do Git, porque o original
-da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua em `legacy/`).
+da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (está no histórico do Git, commit 7522315).
 
 | Onde | Foto |
 | --- | --- |

@@ -1,26 +1,27 @@
 ---
 /**
- * PROJECTS — portfólio de desenvolvimento, direto ao ponto:
- * quem é → capa → projetos → habilidades → contato.
- * Carreira completa (experiência, formação) fica no currículo em PDF.
+ * PROJECTS — portfólio de desenvolvimento: quem é → projetos → skills → contato.
+ * A capa com os três sistemas fica só na Home; aqui entra a lista de projetos.
  * Conteúdo em src/data/projects.ts e src/data/profile.ts.
  */
 import { Image } from 'astro:assets';
+import * as simpleIcons from 'simple-icons';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import T from '@/components/T.astro';
-import { profile, skills } from '@/data/profile';
+import { profile, tools, practices } from '@/data/profile';
 import { projects } from '@/data/projects';
 import { contact, social } from '@/config/site';
 import { url, mailto } from '@/lib/url';
-import cover from '@/assets/work/projects-cover.webp';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+type SimpleIcon = { path: string; title: string };
+const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<string, SimpleIcon>)[slug] ?? null) : null);
 ---
 
 <BaseLayout
   title="Projects — William Martins, desenvolvedor de software"
-  description="Projetos de software de William Martins: Fecha Fiscal, Dnotas, Controle Agro, Envio-Docs, UaiViu e ValidaBR. Node.js, Ruby on Rails, APIs e integrações fiscais."
+  description="Projetos de software de William Martins: fechamento fiscal automático (Fecha Fiscal), NF-e para marketplaces (Dnotas) e gestão de fazenda (Controle Agro)."
 >
   <header class="pj-hero container">
     <div class="pj-meta" data-reveal="fade" data-immediate>
@@ -42,60 +43,80 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </header>
 
-  <div class="container">
-    <figure class="pj-cover" data-reveal="image" data-immediate data-delay="0.55">
-      <Image src={cover} alt="Telas dos sistemas Fecha Fiscal, Dnotas e Controle Agro em notebooks e celulares" widths={[640, 1000, 1254]} sizes="(min-width: 1100px) 70vw, 94vw" loading="eager" quality={86} />
-    </figure>
-  </div>
-
-  <section class="container pj-section" aria-labelledby="h-projects">
-    <SectionHeading index={`01 — ${pad(projects.length)}`} label="Projects" id="h-projects" />
-    <ul class="pj-grid" role="list">
+  <section class="container" aria-label="Projetos">
+    <ol class="pj-list" role="list">
       {
         projects.map((p, i) => (
-          <li class="pj-card">
-            <a href={url(`/projects/${p.slug}`)} class="pj-link" data-cursor="Ver">
-              <div class:list={['pj-media', `pj-media--${p.image ? (p.imageStyle ?? 'dark') : 'none'}`]} data-reveal="image">
-                {p.image ? (
-                  <Image src={p.image} alt={p.imageAlt ?? p.name} widths={[480, 800]} sizes="(min-width: 800px) 46vw, 94vw" quality={84} />
-                ) : (
-                  <div class="pj-type" aria-hidden="true">
-                    <span class="pj-type-name">{p.name}</span>
-                    <span class="pj-type-stack">{p.stack.slice(0, 3).join(' · ')}</span>
-                  </div>
-                )}
-              </div>
-              <p class="pj-tag meta">
+          <li class:list={['pj', { 'pj--flip': i % 2 === 1 }]} id={p.slug}>
+            <figure class="pj-media" data-reveal="image">
+              <Image src={p.image} alt={p.imageAlt} widths={[520, 820, p.image.width]} sizes="(min-width: 900px) 48vw, 94vw" quality={86} />
+            </figure>
+            <div class="pj-text">
+              <p class="pj-tag meta" data-reveal="fade">
                 <span>{pad(i + 1)}</span>
                 <span>{p.name}</span>
               </p>
-              <div class="pj-row">
-                <T t={p.title} as="h2" class="pj-name display" />
-                <span class="pj-arrow" aria-hidden="true">↗</span>
-              </div>
-              <T t={p.concept} as="p" class="pj-concept" />
-              {p.stack.length > 0 && (
-                <p class="pj-stack meta">{p.stack.join(' · ')}</p>
+              <T t={p.title} as="h2" class="pj-name display" data-reveal="lines" />
+              <T t={p.concept} as="p" class="pj-concept" data-reveal="up" />
+              <T t={p.description} as="p" class="pj-desc" data-reveal="up" />
+              <ul class="pj-features" role="list" data-stagger="0.05">
+                {p.features.map((f) => (
+                  <li>
+                    <T t={f} />
+                  </li>
+                ))}
+              </ul>
+              {(p.role || p.stack.length > 0) && (
+                <p class="pj-stack meta">
+                  {p.role && <T t={p.role} />}
+                  {p.role && p.stack.length > 0 && ' · '}
+                  {p.stack.join(' · ')}
+                </p>
               )}
-            </a>
+              {p.link && (
+                <a class="btn" href={p.link.href} target="_blank" rel="noopener noreferrer" data-reveal="up">
+                  {p.link.label} <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </section>
 
   <section class="container pj-section" aria-labelledby="h-skills">
     <SectionHeading index="—" label="Skills" id="h-skills" />
-    <dl class="sk-list">
+    <ul class="sk-tools" role="list" data-stagger="0.03">
       {
-        skills.map((g) => (
-          <div class="sk-row" data-reveal="up">
-            <dt class="meta"><T t={g.group} /></dt>
-            <dd class="sk-items display">{g.items.join(' · ')}</dd>
-          </div>
+        tools.map((tool) => {
+          const icon = iconOf(tool.icon);
+          return (
+            <li class="sk-tool">
+              {icon ? (
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d={icon.path} fill="currentColor" />
+                </svg>
+              ) : (
+                <span class="sk-mono" aria-hidden="true">
+                  {tool.name.slice(0, 2)}
+                </span>
+              )}
+              <span>{tool.name}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <ul class="sk-practices" role="list" aria-label="Práticas">
+      {
+        practices.map((pr) => (
+          <li>
+            <T t={pr} />
+          </li>
         ))
       }
-    </dl>
+    </ul>
   </section>
 
   <section class="container pj-section pj-cta" aria-labelledby="h-contact">
@@ -142,38 +163,30 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .pj-cover {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--r-photo);
-    background: #050505;
-  }
-  .pj-cover :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 48%;
-  }
-  .pj-section {
-    padding-block: clamp(4rem, 9vw, 8rem) 0;
-  }
-  .pj-grid {
+
+  /* ---------- Lista de projetos ---------- */
+  .pj-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(3rem, 6vw, 5.5rem) var(--gap);
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(4rem, 10vw, 9rem);
+    padding-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--c-line);
   }
-  .pj-grid > :nth-child(even) {
-    translate: 0 clamp(2rem, 6vw, 6rem);
-  }
-  .pj-link {
+  .pj {
     display: grid;
-    gap: 0.9rem;
+    grid-template-columns: 6fr 5fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .pj--flip {
+    grid-template-columns: 5fr 6fr;
+  }
+  .pj--flip .pj-media {
+    order: 2;
   }
   .pj-media {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     overflow: hidden;
     border-radius: var(--r-photo);
     background: #050505;
@@ -184,86 +197,106 @@ const pad = (n: number) => String(n).padStart(2, '0');
     object-fit: cover;
     transition: transform 1.4s var(--ease-out);
   }
-  .pj-media--paper {
+  .pj-media:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .pj-text {
     display: grid;
-    place-items: center;
-    padding: 5%;
-    background: var(--c-paper);
-  }
-  .pj-media--paper :global(img) {
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-  .pj-media--none {
-    border: 1px solid var(--c-line);
-  }
-  .pj-type {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 1rem;
-    background: radial-gradient(70% 70% at 50% 45%, #1a0a0e, var(--c-black));
-  }
-  .pj-type-name {
-    font-family: var(--f-display);
-    font-size: clamp(2rem, 4vw, 3.6rem);
-    font-style: italic;
-  }
-  .pj-type-stack {
-    font-family: var(--f-mono);
-    font-size: var(--t-micro);
-    letter-spacing: 0.1em;
-    color: var(--c-ash);
-  }
-  .pj-link:hover .pj-media :global(img) {
-    transform: scale(1.04);
+    gap: 1.1rem;
+    justify-items: start;
+    max-width: 34rem;
   }
   .pj-tag {
     display: flex;
     gap: 0.9rem;
-    margin-top: 0.3rem;
-  }
-  .pj-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.9rem;
-    align-items: baseline;
   }
   .pj-name {
-    font-size: var(--t-h3);
+    font-size: var(--t-h2);
     line-height: 1;
-    transition: transform 0.7s var(--ease-out);
-  }
-  .pj-link:hover .pj-name {
-    font-style: italic;
-    transform: translateX(0.2rem);
-  }
-  .pj-arrow {
-    transition: transform 0.7s var(--ease-out);
-  }
-  .pj-link:hover .pj-arrow {
-    transform: rotate(45deg);
   }
   .pj-concept {
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    color: var(--c-ivory);
+  }
+  .pj-desc {
     color: var(--c-ivory-dim);
   }
-  .sk-list {
-    margin-top: 1rem;
+  .pj-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
-  .sk-row {
+  .pj-features li {
+    padding: 0.4em 0.8em;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--t-small);
+    color: var(--c-ivory-dim);
+  }
+  .pj-stack {
+    color: var(--c-ash);
+  }
+
+  /* ---------- Skills ---------- */
+  .pj-section {
+    padding-block: clamp(4rem, 9vw, 8rem) 0;
+  }
+  .sk-tools {
     display: grid;
-    grid-template-columns: 12rem 1fr;
-    gap: 1.5rem;
-    align-items: baseline;
-    padding-block: 1.1rem;
-    border-bottom: 1px solid var(--c-line);
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.5rem;
   }
-  .sk-items {
-    font-size: var(--t-h4);
-    line-height: 1.35;
+  .sk-tool {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-photo);
+    font-size: var(--t-small);
+    color: var(--c-ivory);
+    transition:
+      border-color var(--d-fast) ease,
+      color var(--d-fast) ease;
   }
+  .sk-tool svg {
+    flex-shrink: 0;
+    color: var(--c-ivory-dim);
+    transition: color var(--d-fast) ease;
+  }
+  .sk-tool:hover {
+    border-color: var(--c-wine);
+  }
+  .sk-tool:hover svg {
+    color: var(--c-ivory);
+  }
+  .sk-mono {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 4px;
+    font-family: var(--f-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--c-ivory-dim);
+  }
+  .sk-practices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-top: 1.5rem;
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-ash);
+  }
+
   .pj-cta {
     display: grid;
     gap: 1.75rem;
@@ -273,25 +306,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: var(--t-h2);
   }
   @media (max-width: 900px) {
-    .pj-intro {
+    .pj-intro,
+    .pj,
+    .pj--flip {
       grid-template-columns: 1fr;
     }
-  }
-  @media (max-width: 800px) {
-    .pj-grid {
-      grid-template-columns: 1fr;
-    }
-    .pj-grid > :nth-child(even) {
-      translate: none;
-    }
-    .pj-cover {
-      aspect-ratio: 1;
-    }
-  }
-  @media (max-width: 600px) {
-    .sk-row {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
+    .pj--flip .pj-media {
+      order: 0;
     }
   }
 </style>

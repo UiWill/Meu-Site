@@ -9,26 +9,38 @@ import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
 import Wordmark from '@/components/art/Wordmark.astro';
 import Palette from '@/components/art/Palette.astro';
+import ImpCountdown from '@/components/art/ImpCountdown.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import { Image } from 'astro:assets';
 import { archive } from '@/data/archive';
 import T from '@/components/T.astro';
+
+const groups = [
+  { id: 'dev', label: 'In development', entries: archive.filter((e) => e.group === 'dev') },
+  { id: 'archive', label: 'Archive', entries: archive.filter((e) => e.group === 'archive') },
+];
 ---
 
-<BaseLayout title="Archive" description="Archive — arte, ideias e experimentos da WM NOIR: ilustrações, identidade, direção de arte e estudos.">
+<BaseLayout title="Archive" description="Archive — projetos independentes da WM NOIR: o jogo Hollow Crown, curtas de terror em desenvolvimento, a marca, ilustrações e experimentos.">
   <PageHeader
     index="03 / 03"
     section="Archive"
     title="Archive"
     italic="Independent work & experiments."
-        aside={`${archive.length} entries`}
+    aside={`${archive.length} entries`}
   />
 
-  <div class="container archive-list">
+  {
+    groups.map((group) => (
+  <section class="container archive-group" aria-labelledby={`group-${group.id}`}>
+    <SectionHeading index={String(group.entries.length).padStart(2, '0')} label={group.label} id={`group-${group.id}`} />
+  <div class="archive-list">
     {
-      archive.map((entry, i) => (
+      group.entries.map((entry, i) => (
         <article class:list={['entry', { 'entry--flip': i % 2 === 1 }]} id={entry.id} aria-labelledby={`${entry.id}-title`}>
-          <div class:list={['entry-visual', `entry-visual--${entry.visual}`, { 'imp-host': entry.visual === 'imp' }]} data-reveal="image" tabindex={entry.visual === 'imp' ? 0 : undefined}>
+          <div class:list={['entry-visual', `entry-visual--${entry.visual}`, { 'imp-host': entry.visual === 'imp' || entry.visual === 'countdown' }]} data-reveal="image" tabindex={entry.visual === 'imp' ? 0 : undefined}>
             {entry.visual === 'crown' && <Crown label={false} />}
+            {entry.visual === 'countdown' && <ImpCountdown />}
             {entry.visual === 'imp' && <Imp />}
             {entry.visual === 'wordmark' && <Wordmark />}
             {entry.visual === 'palette' && <Palette />}
@@ -56,16 +68,20 @@ import T from '@/components/T.astro';
         </article>
       ))
     }
-
-    
   </div>
+  </section>
+    ))
+  }
 </BaseLayout>
 
 <style>
+  .archive-group {
+    padding-bottom: var(--section);
+  }
   .archive-list {
     display: grid;
     gap: clamp(5rem, 12vw, 11rem);
-    padding-bottom: var(--section);
+    margin-top: clamp(2.5rem, 6vw, 5rem);
   }
   .entry {
     display: grid;

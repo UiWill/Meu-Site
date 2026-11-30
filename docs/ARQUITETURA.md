@@ -52,7 +52,6 @@ public/
   cv/                   currículo em PDF
   favicon.svg, favicon-32.png, apple-touch-icon.png, og.png
 scripts/build-brand.mjs gerador da identidade tipográfica (texto → contornos vetoriais)
-legacy/                 site antigo preservado (HTML/CSS/JS, imagens, documentos)
 ```
 
 ## Comandos

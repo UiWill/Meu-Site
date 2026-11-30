@@ -75,15 +75,45 @@ export const experience: Experience[] = [
   },
 ];
 
-export const skills: { group: L; items: string[] }[] = [
-  { group: 'Back-end', items: ['Node.js', 'TypeScript', 'Ruby on Rails', 'Java'] },
-  { group: 'Front-end', items: ['JavaScript', 'React', 'Vue.js', 'HTML & CSS'] },
-  { group: 'Mobile', items: ['Flutter'] },
-  { group: { pt: 'Dados', en: 'Data' }, items: ['PostgreSQL', 'Oracle Database', 'Redis', 'Supabase'] },
-  { group: 'Infra & DevOps', items: ['Docker', 'AWS (EC2, S3, RDS)', 'CI/CD', 'Git & GitHub'] },
-  { group: { pt: 'Testes', en: 'Testing' }, items: ['RSpec', 'Jest'] },
-  { group: { pt: 'Arquitetura', en: 'Architecture' }, items: ['REST', 'MVC', 'Webhooks', 'JWT', 'Sidekiq', 'Rate limiting'] },
-  { group: { pt: 'Práticas', en: 'Practices' }, items: ['Scrum & Kanban', 'TDD & BDD', 'Git Flow', 'Code review'] },
+/**
+ * Ferramentas (com ícone, quando existe no Simple Icons — slug em `icon`) e práticas.
+ * Página /projects, seção Skills.
+ */
+export const tools: { name: string; icon?: string }[] = [
+  { name: 'Node.js', icon: 'siNodedotjs' },
+  { name: 'TypeScript', icon: 'siTypescript' },
+  { name: 'JavaScript', icon: 'siJavascript' },
+  { name: 'Ruby on Rails', icon: 'siRubyonrails' },
+  { name: 'Java', icon: 'siOpenjdk' },
+  { name: 'React', icon: 'siReact' },
+  { name: 'Vue.js', icon: 'siVuedotjs' },
+  { name: 'Flutter', icon: 'siFlutter' },
+  { name: 'HTML5', icon: 'siHtml5' },
+  { name: 'CSS', icon: 'siCss' },
+  { name: 'PostgreSQL', icon: 'siPostgresql' },
+  { name: 'Oracle' },
+  { name: 'Redis', icon: 'siRedis' },
+  { name: 'Supabase', icon: 'siSupabase' },
+  { name: 'Docker', icon: 'siDocker' },
+  { name: 'AWS' },
+  { name: 'Git', icon: 'siGit' },
+  { name: 'GitHub', icon: 'siGithub' },
+  { name: 'CI/CD', icon: 'siGithubactions' },
+  { name: 'Jest', icon: 'siJest' },
+  { name: 'RSpec' },
+  { name: 'JWT', icon: 'siJsonwebtokens' },
+  { name: 'Sidekiq', icon: 'siSidekiq' },
+];
+
+export const practices: L[] = [
+  'REST',
+  'MVC',
+  'Webhooks',
+  'Rate limiting',
+  'Scrum & Kanban',
+  'TDD & BDD',
+  'Git Flow',
+  'Code review',
 ];
 
 /** Serviços oferecidos (do site anterior, reescritos de forma objetiva). */

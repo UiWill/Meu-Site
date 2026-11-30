@@ -58,8 +58,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       title="Editorial"
       label={{ pt: 'Estilo & fotografia', en: 'Style & photography' }}
       text={{
-        pt: 'Ensaios fotográficos e filmes curtos com estilo próprio e direção de arte da WM NOIR.',
-        en: 'Photo essays and short films with a personal style and WM NOIR art direction.',
+        pt: 'Fotos e vídeos de estilo próprio, com direção de arte da WM NOIR.',
+        en: 'Photos and video in my own style, under WM NOIR art direction.',
       }}
       cta={{ pt: 'Ver o Editorial', en: 'Enter the Editorial' }}
       href="/editorial"
@@ -101,8 +101,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       title="Archive"
       label={{ pt: 'Projetos independentes', en: 'Independent work' }}
       text={{
-        pt: 'Projetos sem cliente e sem briefing: um jogo em desenvolvimento, a identidade desta marca e experimentos de arte.',
-        en: 'Work with no client and no brief: a game in development, this brand’s identity and art experiments.',
+        pt: 'Projetos sem cliente e sem briefing: um jogo e curtas de terror em desenvolvimento, a identidade desta marca e experimentos de arte.',
+        en: 'Work with no client and no brief: a game and horror shorts in development, this brand’s identity and art experiments.',
       }}
       cta={{ pt: 'Abrir o Archive', en: 'Open the Archive' }}
       href="/archive"
@@ -143,7 +143,6 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - var(--header-h));
     padding-top: 0;
   }
   .hero-meta {
@@ -152,11 +151,10 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     padding-block: 1.1rem;
   }
   .hero-center {
-    flex: 1;
     display: grid;
     align-content: center;
     justify-items: center;
-    padding-block: clamp(2rem, 6vh, 5rem);
+    padding-block: clamp(2.5rem, 7vh, 5.5rem) clamp(1rem, 3vh, 2rem);
   }
   .hero-rule {
     width: clamp(3rem, 7vw, 6.5rem);
@@ -204,7 +202,7 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
 
   /* ---------- Capítulos ---------- */
   .chapters {
-    padding-top: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(1rem, 2.5vw, 2rem);
   }
   .impcrown {
     position: relative;

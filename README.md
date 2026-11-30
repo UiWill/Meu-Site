@@ -13,7 +13,7 @@ npm run build    # checa tipos e gera dist/
 
 - Arquitetura e como atualizar conteúdo: [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md)
 - Pendências de revisão (dados, fotos, textos): [`docs/REVISAR.md`](docs/REVISAR.md)
-- Site anterior preservado em [`legacy/`](legacy/)
+- Site anterior: removido em 29/11/2026, disponível no histórico do Git (commit `7522315`)
 - Logotipos oficiais em [`public/brand/`](public/brand/)
 
 © WM NOIR — The Art of Irreverence.

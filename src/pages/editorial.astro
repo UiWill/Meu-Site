@@ -1,7 +1,7 @@
 ---
 /**
  * EDITORIAL — revista fotográfica digital.
- * Os ensaios vêm de src/data/editorial.ts; cada bloco vira uma "página" diagramada.
+ * As séries vêm de src/data/editorial.ts; cada bloco vira uma "página" diagramada.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
@@ -23,7 +23,7 @@ const prepared = essays.map((essay) => {
 });
 ---
 
-<BaseLayout title="Editorial" description="Editorial — moda, fotografia e expressão visual por William Martins. Ensaios diagramados como uma revista independente.">
+<BaseLayout title="Editorial" description="Editorial — fotos e vídeos de estilo próprio de William Martins, com direção de arte da WM NOIR.">
   <PageHeader
     index="01 / 04"
     section="Editorial"
@@ -33,9 +33,9 @@ const prepared = essays.map((essay) => {
   />
 
   <section class="container film" aria-labelledby="film-title">
-    <VideoPlate class="film-video" poster={heroVideo.poster} webm={heroVideo.webm} mp4={heroVideo.mp4} label={heroVideo.label} caption="Film 001" />
+    <VideoPlate class="film-video" poster={heroVideo.poster} webm={heroVideo.webm} mp4={heroVideo.mp4} label={heroVideo.label} caption="Reel 001" />
     <div class="film-text">
-      <p class="meta" data-reveal="fade">Film 001</p>
+      <p class="meta" data-reveal="fade">Reel 001</p>
       <h2 class="display film-title" id="film-title" data-reveal="lines">The <span class="italic">Ride.</span></h2>
     </div>
   </section>
@@ -52,7 +52,7 @@ const prepared = essays.map((essay) => {
           essays.map((e) => (
             <li>
               <a class="link-u" href={`#${e.slug}`}>
-                <span class="meta">Essay {e.number}</span> {e.title}
+                <span class="meta">Series {e.number}</span> {e.title}
               </a>
             </li>
           ))
@@ -67,7 +67,7 @@ const prepared = essays.map((essay) => {
         <div class="container">
           <div class="essay-head">
             <p class="meta" data-reveal="fade">
-              Essay {essay.number} {essay.season && <>— {essay.season}</>}
+              Series {essay.number} {essay.season && <>— {essay.season}</>}
             </p>
             <p class="eyebrow essay-status" data-reveal="fade">
               {essay.status === 'published' ? 'Published' : 'In production'}

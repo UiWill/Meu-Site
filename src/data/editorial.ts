@@ -1,7 +1,7 @@
 /**
- * Editorial — ensaios fotográficos.
+ * Editorial — séries de fotos e vídeos de estilo (não são ensaios contratados).
  *
- * Cada ensaio é uma sequência de "blocos" de diagramação (como páginas de revista).
+ * Cada série é uma sequência de "blocos" de diagramação (como páginas de revista).
  * As fotos vêm de src/data/photos.ts. Placas sem `src` aparecem como
  * "Aguardando fotografia".
  *
@@ -119,7 +119,7 @@ export const roll = {
   cross: 2,
 };
 
-/** Todas as placas de um ensaio, na ordem — usado pelo visualizador ampliado. */
+/** Todas as placas de uma série, na ordem — usado pelo visualizador ampliado. */
 export function platesOf(essay: Essay): Plate[] {
   return essay.blocks.flatMap((b) => {
     switch (b.type) {

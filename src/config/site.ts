@@ -97,6 +97,6 @@ export const contactChannels: {
 }[] = [
   { id: 'dev', number: '01', title: 'Development', subtitle: { pt: 'Vagas, freelas e sistemas', en: 'Jobs, freelance and systems' }, subject: 'WM NOIR — Desenvolvimento' },
   { id: 'creative', number: '02', title: 'Creative Projects', subtitle: { pt: 'Projetos criativos', en: 'Creative projects' }, subject: 'WM NOIR — Projeto criativo' },
-  { id: 'style', number: '03', title: 'Style & Photography', subtitle: { pt: 'Ensaios, editoriais e trabalhos como modelo', en: 'Shoots, editorials and modeling' }, subject: 'WM NOIR — Estilo e fotografia' },
+  { id: 'style', number: '03', title: 'Style & Photography', subtitle: { pt: 'Fotos, vídeos e trabalhos como modelo', en: 'Photos, video and modeling work' }, subject: 'WM NOIR — Estilo e fotografia' },
   { id: 'collab', number: '04', title: 'Collaborations', subtitle: { pt: 'Marcas, artistas e parcerias', en: 'Brands, artists and partnerships' }, subject: 'WM NOIR — Colaboração' },
 ];
