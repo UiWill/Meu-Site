@@ -54,7 +54,7 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
             <div class="pj-text">
               <p class="pj-tag meta" data-reveal="fade">
                 <span>{pad(i + 1)}</span>
-                <span>{p.name}</span>
+                {p.kicker ? <T t={p.kicker} /> : <span>{p.name}</span>}
               </p>
               <T t={p.title} as="h2" class="pj-name display" data-reveal="lines" />
               <T t={p.concept} as="p" class="pj-concept" data-reveal="up" />

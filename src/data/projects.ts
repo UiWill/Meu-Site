@@ -15,8 +15,10 @@ export type Project = {
   slug: string;
   /** Nome do produto (aparece pequeno). */
   name: string;
-  /** O que o sistema é — título do bloco. */
+  /** Título do bloco (em geral, o que o sistema faz). */
   title: L;
+  /** Etiqueta pequena acima do título; se ausente, mostra o nome do produto. */
+  kicker?: L;
   /** Uma linha de impacto. */
   concept: L;
   /** Parágrafo curto: como funciona. */
@@ -85,14 +87,15 @@ export const projects: Project[] = [
   {
     slug: 'controle-agro',
     name: 'Controle Agro',
-    title: { pt: 'Gestão completa de fazenda', en: 'Complete farm management' },
+    title: 'Controle Agro',
+    kicker: { pt: 'Gestão completa de fazenda', en: 'Complete farm management' },
     concept: {
       pt: 'Rebanho, pesagem, vacinação, reprodução e financeiro num app só.',
       en: 'Herd, weighing, vaccination, breeding and finances in a single app.',
     },
     description: {
-      pt: 'Aplicativo e painel web para o dia a dia da fazenda: cadastro de animais, lotes, pesagens, vacinas e manejos, taxa de prenhez, financeiro e alertas. Funciona no computador e no celular.',
-      en: 'App and web dashboard for everyday farm work: animal records, lots, weighing, vaccines and handling, pregnancy rate, finances and alerts. Works on desktop and mobile.',
+      pt: 'O Controle Agro é um aplicativo e painel web para o dia a dia da fazenda: cadastro de animais, lotes, pesagens, vacinas e manejos, taxa de prenhez, financeiro e alertas. Funciona no computador e no celular.',
+      en: 'Controle Agro is an app and web dashboard for everyday farm work: animal records, lots, weighing, vaccines and handling, pregnancy rate, finances and alerts. Works on desktop and mobile.',
     },
     features: [
       { pt: 'Pesagem e vacinação', en: 'Weighing & vaccination' },
