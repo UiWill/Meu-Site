@@ -9,6 +9,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import { contact, contactChannels, site } from '@/config/site';
 import { mailto } from '@/lib/url';
+import T from '@/components/T.astro';
 ---
 
 <BaseLayout title="Contact" description="Contato com William Martins — desenvolvimento, projetos criativos, moda e fotografia, colaborações e parcerias.">
@@ -20,14 +21,14 @@ import { mailto } from '@/lib/url';
     </a>
     <div class="mail-actions" data-reveal="up">
       <button type="button" class="btn" data-copy={contact.email}>
-        <span data-copy-label>Copiar e-mail</span>
+        <T t={{ pt: 'Copiar e-mail', en: 'Copy e-mail' }} data-copy-label />
       </button>
       <p class="meta" data-copy-status role="status" aria-live="polite"></p>
     </div>
   </section>
 
   <section class="container contact-channels" aria-labelledby="channels-title">
-    <SectionHeading index="01 — 04" label="Sobre o que vamos falar?" id="channels-title" />
+    <SectionHeading index="01 — 04" label="Topics" id="channels-title" />
     <ul class="channel-list" role="list">
       {
         contactChannels.map((c) => (
@@ -35,8 +36,7 @@ import { mailto } from '@/lib/url';
             <a href={mailto(contact.email, c.subject)} data-cursor="Escrever">
               <span class="meta">{c.number}</span>
               <span class="channel-title display">{c.title}</span>
-              <span class="channel-sub">{c.subtitle}</span>
-              <span class="channel-text muted">{c.text}</span>
+              <T t={c.subtitle} class="channel-sub" />
               <span class="channel-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -57,9 +57,9 @@ import { mailto } from '@/lib/url';
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy ?? '');
-        if (status) status.textContent = 'E-mail copiado.';
+        if (status) status.textContent = document.documentElement.lang === 'en' ? 'E-mail copied.' : 'E-mail copiado.';
       } catch {
-        if (status) status.textContent = 'Não foi possível copiar — selecione o endereço acima.';
+        if (status) status.textContent = document.documentElement.lang === 'en' ? 'Could not copy — select the address above.' : 'Não foi possível copiar — selecione o endereço acima.';
       }
       setTimeout(() => status && (status.textContent = ''), 3500);
     });
@@ -101,7 +101,7 @@ import { mailto } from '@/lib/url';
   }
   .channel-list a {
     display: grid;
-    grid-template-columns: 2.5rem minmax(12rem, 1.2fr) 1fr 1.2fr 1.5rem;
+    grid-template-columns: 2.5rem minmax(12rem, 1.2fr) 1.4fr 1.5rem;
     gap: 1.25rem;
     align-items: baseline;
     padding-block: 1.6rem;
@@ -131,8 +131,7 @@ import { mailto } from '@/lib/url';
     .channel-list a {
       grid-template-columns: 2rem 1fr 1.5rem;
     }
-    .channel-sub,
-    .channel-text {
+    .channel-sub {
       grid-column: 2;
     }
     .channel-arrow {

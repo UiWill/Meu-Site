@@ -116,7 +116,17 @@ tudo (inclusive a abertura e as transições), conteúdo visível sem JavaScript
 escondido só existe com a classe `html.js.motion`, e um temporizador de segurança remove
 essa classe se o script falhar). O marquee só anima quando visível. O grão é estático.
 
-## Idiomas
+## Idiomas (botão PT/EN)
+
+O HTML sai em português. O botão **PT / EN** do cabeçalho troca, no navegador, só os textos
+marcados como traduzíveis e salva a escolha (`localStorage`). Marca (WM NOIR), nomes de seção
+(Editorial, Projects, Archive…) e títulos editoriais nunca mudam.
+
+- Nos dados: `{ pt: '…', en: '…' }` (tipo `L` em `src/i18n/t.ts`); string simples = não traduz.
+- Nas páginas: `<T t={{ pt: '…', en: '…' }} as="p" class="…" />` (só elementos sem marcação dentro).
+- `src/scripts/lang.ts` faz a troca; `motion.ts` refaz a divisão de linhas dos títulos animados.
+
+### Rotas por idioma (futuro)
 
 Português é o idioma principal; nomes editoriais ficam em inglês. `src/i18n/ui.ts` já tem
 os textos de interface em PT e EN. Para lançar o inglês depois da revisão:

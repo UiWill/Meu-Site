@@ -44,6 +44,19 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (continua
       "Leather, salt water and red dirt. Same person, different weather.", o texto ao lado da
       foto em luz vermelha e a descrição do "Memento".
 
+## 1b. Estrutura nova (29/11, noite)
+
+- Home: capa tipográfica + redes grandes → capítulos roláveis Editorial / Projects / Archive.
+- **Projects** (`/projects`, antigo Digital; `/dev` redireciona) — só projetos + habilidades.
+  Experiência, formação e serviços continuam em `src/data/profile.ts` e no currículo em PDF.
+- **Archive** reúne os projetos independentes (Hollow Crown, WM NOIR) e a arte.
+- **Botão PT/EN** no topo: traduz só textos de leitura; marca, nomes de seção e títulos editoriais
+  ficam fixos. Textos traduzíveis usam `{ pt, en }` nos dados ou o componente `<T>`.
+- [ ] **Fecha Fiscal** e **Controle Agro** entraram a partir da sua imagem de capa — falta informar
+      status, tecnologias, seu papel e links. **Dnotas**: confirmar se o painel da imagem é seu.
+- [ ] Textos novos para revisar: chamadas dos capítulos da Home, About reescrito, "Leather, Ink & Code."
+- [ ] "Fashion" virou **"Style"** em todo o site (tagline: "Technology. Style. Art. Identity.").
+
 ## 2. Dados profissionais (`src/data/profile.ts`)
 
 - [ ] "Aberto a oportunidades e projetos" (selo no topo do /dev) — confirmar se é verdade hoje.

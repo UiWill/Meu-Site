@@ -3,8 +3,10 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Placeholder from '@/components/Placeholder.astro';
+import T from '@/components/T.astro';
 import { projects, type Project } from '@/data/projects';
 import { url } from '@/lib/url';
+import { pt } from '@/i18n/t';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -22,53 +24,54 @@ const { project, index, next } = Astro.props;
 const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
 ---
 
-<BaseLayout title={project.name} description={`${project.name} — ${project.concept}`}>
+<BaseLayout title={project.name} description={`${project.name} — ${pt(project.concept)}`}>
   <article class="project">
     <header class="container project-head">
       <div class="project-meta" data-reveal="fade" data-immediate>
         <a class="meta link-u" href={url('/projects')}>← Projects</a>
         <span class="meta">{code}</span>
-        <span class="eyebrow project-status">{project.statusLabel}</span>
+        {project.statusLabel && <T t={project.statusLabel} class="eyebrow project-status" />}
       </div>
       <h1 class="display project-title" data-reveal="chars" data-immediate data-delay="0.05">{project.name}</h1>
-      <p class="project-kicker" data-reveal="up" data-immediate data-delay="0.3">{project.concept}</p>
+      <T t={project.concept} as="p" class="project-kicker" data-reveal="up" data-immediate data-delay="0.3" />
     </header>
 
     <div class="container">
-      <div class="project-visual" data-reveal="image" data-immediate data-delay="0.35">
+      <div class:list={['project-visual', `project-visual--${project.imageStyle ?? 'dark'}`]} data-reveal="image" data-immediate data-delay="0.35">
         {
           project.image ? (
-            <div class="visual-paper">
-              <Image src={project.image} alt={project.imageAlt ?? project.name} widths={[640, 1000]} sizes="(min-width: 1100px) 70vw, 94vw" loading="eager" />
-            </div>
+            <Image src={project.image} alt={project.imageAlt ?? project.name} widths={[640, 1000, project.image.width]} sizes="(min-width: 1100px) 70vw, 94vw" loading="eager" quality={86} />
           ) : (
-            <Placeholder label="Imagem em breve" caption={project.name} />
+            <Placeholder label={project.name} />
           )
         }
       </div>
 
       <div class="project-body">
         <div class="project-text">
-          <p class="display project-concept" data-reveal="lines">{project.concept}</p>
-          <p data-reveal="up">{project.description}</p>
+          <T t={project.description} as="p" data-reveal="up" />
           {
             project.problem && (
               <div data-reveal="up">
-                <h2 class="eyebrow muted">Problema</h2>
-                <p>{project.problem}</p>
+                <T t={{ pt: 'Problema', en: 'Problem' }} as="h2" class="eyebrow muted" />
+                <T t={project.problem} as="p" />
               </div>
             )
           }
         </div>
         <dl class="project-facts" data-stagger="0.06">
-          <div>
-            <dt class="meta">Status</dt>
-            <dd>{project.statusLabel}</dd>
-          </div>
+          {
+            project.statusLabel && (
+              <div>
+                <dt class="meta">Status</dt>
+                <dd><T t={project.statusLabel} /></dd>
+              </div>
+            )
+          }
           {
             project.year && (
               <div>
-                <dt class="meta">Ano</dt>
+                <dt class="meta"><T t={{ pt: 'Ano', en: 'Year' }} /></dt>
                 <dd>{project.year}</dd>
               </div>
             )
@@ -76,28 +79,27 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
           {
             project.role && (
               <div>
-                <dt class="meta">Participação</dt>
-                <dd>{project.role}</dd>
+                <dt class="meta"><T t={{ pt: 'Papel', en: 'Role' }} /></dt>
+                <dd><T t={project.role} /></dd>
               </div>
             )
           }
-          <div>
-            <dt class="meta">Tecnologia</dt>
-            <dd>{project.stack.join(' · ')}</dd>
-          </div>
+          {
+            project.stack.length > 0 && (
+              <div>
+                <dt class="meta">Stack</dt>
+                <dd>{project.stack.join(' · ')}</dd>
+              </div>
+            )
+          }
           {
             project.links.length > 0 && (
               <div>
                 <dt class="meta">Links</dt>
                 <dd class="project-links">
                   {project.links.map((l) => (
-                    <a
-                      class="link-u"
-                      href={url(l.href)}
-                      target={l.href.startsWith('http') ? '_blank' : undefined}
-                      rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    >
-                      {l.label} ↗
+                    <a class="link-u" href={url(l.href)} target="_blank" rel="noopener noreferrer">
+                      <T t={l.label} /> ↗
                     </a>
                   ))}
                 </dd>
@@ -109,7 +111,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     </div>
 
     <nav class="container project-next" aria-label="Próximo projeto">
-      <a href={url(`/projects/${next.slug}`)} data-cursor="Próximo">
+      <a href={url(`/projects/${next.slug}`)} data-cursor="Next">
         <span class="meta">Next project</span>
         <span class="display project-next-title">{next.name} <span aria-hidden="true">→</span></span>
       </a>
@@ -146,7 +148,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: var(--r-photo);
-    background: var(--c-soft);
+    background: #050505;
   }
   .project-visual > :global(*) {
     position: absolute;
@@ -154,22 +156,15 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     width: 100%;
     height: 100%;
   }
-  .visual-noir {
-    display: grid;
-    place-items: center;
-    background: radial-gradient(70% 70% at 50% 45%, #1a0a0e, var(--c-black));
-    --wm-size: clamp(3.5rem, 12vw, 12rem);
+  .project-visual :global(img) {
+    object-fit: cover;
   }
-  .visual-paper {
-    display: grid;
-    place-items: center;
-    padding: 4%;
+  .project-visual--paper {
     background: var(--c-paper);
   }
-  .visual-paper :global(img) {
-    height: 100%;
-    width: auto;
+  .project-visual--paper :global(img) {
     object-fit: contain;
+    padding: 4%;
     mix-blend-mode: multiply;
   }
   .project-body {
@@ -184,11 +179,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     align-content: start;
     color: var(--c-ivory-dim);
     max-width: 44rem;
-  }
-  .project-concept {
-    font-size: var(--t-h3);
-    line-height: 1.1;
-    color: var(--c-ivory);
+    font-size: var(--t-lead);
   }
   .project-facts {
     display: grid;
@@ -197,7 +188,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
   }
   .project-facts > div {
     display: grid;
-    grid-template-columns: 8rem 1fr;
+    grid-template-columns: 7rem 1fr;
     gap: 1rem;
     padding-block: 1rem;
     border-bottom: 1px solid var(--c-line);
@@ -229,7 +220,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
       grid-template-columns: 1fr;
     }
     .project-visual {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
     }
   }
 </style>

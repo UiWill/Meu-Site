@@ -23,7 +23,6 @@ import farmDog from '@/assets/photos/farm-dog.webp';
 import boat from '@/assets/photos/boat.webp';
 import motoStanding from '@/assets/photos/moto-standing.webp';
 import motoRidePoster from '@/assets/photos/moto-ride-poster.webp';
-import setup from '@/assets/photos/setup.webp';
 import moodCrucifix from '@/assets/photos/mood-crucifix.webp';
 import moodNewton from '@/assets/photos/mood-newton-wall.webp';
 import moodVinyl from '@/assets/photos/mood-vinyl.webp';
@@ -44,7 +43,6 @@ export const photos = {
   farmDog: { src: farmDog, alt: 'William sentado no pasto ao lado de um cachorro, cabras ao fundo', focus: '55% 60%' },
   boat: { src: boat, alt: 'William recostado em um barco no mar, óculos escuros e camisa branca', focus: '45% 40%' },
   motoStanding: { src: motoStanding, alt: 'William de jaqueta de couro e óculos escuros, segurando o capacete entre as motos', focus: '40% 40%' },
-  setup: { src: setup, alt: 'Mesa de trabalho no escuro em preto e branco: dois monitores com código, notebook e teclado iluminado', focus: '50% 62%' },
 } satisfies Record<string, Photo>;
 
 /**
@@ -52,9 +50,9 @@ export const photos = {
  * Ficam identificadas como referência no Editorial. Confirmar origem/direitos em docs/REVISAR.md.
  */
 export const mood = [
-  { src: moodCrucifix, alt: 'Close em tom vermelho de uma boca com um crucifixo pendurado na língua', focus: '50% 55%', caption: 'Red devotion' },
-  { src: moodNewton, alt: 'Parede de galeria coberta de pôsteres de exposições de Helmut Newton', focus: '40% 50%', caption: 'Helmut Newton — exhibition wall' },
-  { src: moodVinyl, alt: 'Disco de vinil vermelho do Måneskin girando na vitrola', focus: '45% 50%', caption: 'Måneskin — on rotation' },
+  { src: moodCrucifix, alt: 'Close em tom vermelho de uma boca com um crucifixo pendurado na língua', focus: '50% 55%', caption: 'Ref. 01' },
+  { src: moodNewton, alt: 'Parede de galeria coberta de pôsteres de exposições de Helmut Newton', focus: '40% 50%', caption: 'Ref. 02 — Helmut Newton' },
+  { src: moodVinyl, alt: 'Disco de vinil vermelho do Måneskin girando na vitrola', focus: '45% 50%', caption: 'Ref. 03 — Måneskin' },
 ] satisfies (Photo & { caption: string })[];
 
 /** Vídeo da Home (15 s, sem áudio). Arquivos em public/video/. */

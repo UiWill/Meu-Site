@@ -2,20 +2,22 @@
 /**
  * HOME — capa da revista WM NOIR.
  * Composição aprovada: header minimalista → "The independent world of" →
- * WILLIAM / MARTINS. → tagline (capa só tipográfica) → índice de 4 entradas →
- * filosofia NOIR → footer.
+ * WILLIAM / MARTINS. → tagline + redes (capa só tipográfica) → três capítulos roláveis
+ * (Editorial, Projects, Archive) com capa grande e texto → filosofia NOIR → footer.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Image, getImage } from 'astro:assets';
 import SectionHeading from '@/components/SectionHeading.astro';
-import EditorialCard from '@/components/EditorialCard.astro';
+import Chapter from '@/components/Chapter.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import T from '@/components/T.astro';
 import Marquee from '@/components/Marquee.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
-import ProjectsBoard from '@/components/art/ProjectsBoard.astro';
-import { photos, heroVideo } from '@/data/photos';
+import projectsCover from '@/assets/work/projects-cover.webp';
+import { heroVideo } from '@/data/photos';
 
-import { site } from '@/config/site';
+import { site, footerSocial } from '@/config/site';
 import { url } from '@/lib/url';
 
 const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width: heroVideo.poster.width, quality: 85 });
@@ -37,6 +39,9 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       </h1>
       <span class="hero-rule" aria-hidden="true" data-reveal="fade" data-immediate data-delay="0.7"></span>
       <p class="hero-tagline" data-reveal="lines" data-immediate data-delay="0.75">{site.tagline}</p>
+      <div class="hero-social" data-reveal="up" data-immediate data-delay="0.95">
+        <SocialLinks ids={footerSocial} size="lg" />
+      </div>
     </div>
 
     <div class="hero-caption" data-reveal="fade" data-immediate data-delay="0.9">
@@ -48,36 +53,79 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     </div>
   </section>
 
-  <!-- ====================== INDEX ====================== -->
-  <section class="index container" id="index" aria-labelledby="index-title">
-    <SectionHeading index="01 — 03" label="The Index" aside="Explore the world" href="/projects" id="index-title" />
-
-    <div class="index-grid">
-      <div class="ecard-wrap" data-video-root>
-        <EditorialCard number="01" title="Editorial" description="Fashion & Visual Expression." href="/editorial" cursor="Ver ensaios">
-          <video id="editorial-film" class="card-video" muted loop playsinline preload="metadata" poster={filmPoster.src} width={heroVideo.poster.width} height={heroVideo.poster.height} aria-hidden="true" tabindex="-1" data-autoplay>
-            <source src={url(heroVideo.webm)} type="video/webm" />
-            <source src={url(heroVideo.mp4)} type="video/mp4" />
-          </video>
-        </EditorialCard>
-        <button type="button" class="card-video-toggle" data-video-toggle aria-controls="editorial-film" aria-pressed="false">
-          <span class="card-video-icon" aria-hidden="true"></span><span class="sr-only">Pausar ou tocar o vídeo do Editorial</span>
-        </button>
-      </div>
-      <EditorialCard number="02" title="Projects" description="Software development." href="/projects" host="board-host" cursor="Ver projetos" delay={0.1}>
-        <ProjectsBoard />
-      </EditorialCard>
-      <EditorialCard number="03" title="Archive" description="Independent work & experiments." href="/archive" host="imp-host crown-host" delay={0.2}>
-        <div class="impcrown">
-          <Crown layer="back" label={false} />
-          <div class="impcrown-imp"><Imp tone="noir" title="O diabinho da WM NOIR dentro da coroa de espinhos" /></div>
-          <Crown layer="front" label={false} />
-        </div>
-      </EditorialCard>
+  <!-- ====================== CAPÍTULOS ====================== -->
+  <div class="chapters" id="index">
+    <div class="container">
+      <SectionHeading index="01 — 03" label="The Index" aside="Explore the world" />
     </div>
-  </section>
 
-  <Marquee items={['The Art of Irreverence', 'Technology', 'Fashion', 'Art', 'Identity']} />
+    <Chapter
+      number="01"
+      total="03"
+      title="Editorial"
+      label={{ pt: 'Estilo & fotografia', en: 'Style & photography' }}
+      text={{
+        pt: 'Estrada, couro, tatuagem e noite. Os lugares por onde eu ando e o estilo que eu monto, em foto e vídeo.',
+        en: 'Road, leather, ink and late nights. The places I ride through and the style I put together, on photo and film.',
+      }}
+      cta={{ pt: 'Ver o Editorial', en: 'Enter the Editorial' }}
+      href="/editorial"
+      coverSide="left"
+      cursor="Editorial"
+      videoRoot
+    >
+      <video id="editorial-film" class="card-video" muted loop playsinline preload="metadata" poster={filmPoster.src} width={heroVideo.poster.width} height={heroVideo.poster.height} aria-hidden="true" tabindex="-1" data-autoplay>
+        <source src={url(heroVideo.webm)} type="video/webm" />
+        <source src={url(heroVideo.mp4)} type="video/mp4" />
+      </video>
+      <button slot="overlay" type="button" class="card-video-toggle" data-video-toggle aria-controls="editorial-film" aria-pressed="false">
+        <span class="card-video-icon" aria-hidden="true"></span><span class="sr-only">Pausar ou tocar o vídeo do Editorial</span>
+      </button>
+    </Chapter>
+
+    <Chapter
+      number="02"
+      total="03"
+      title="Projects"
+      label={{ pt: 'Desenvolvimento de software', en: 'Software development' }}
+      text={{
+        pt: 'Sistemas que eu construí: emissão e fechamento fiscal, gestão de documentos, atendimento no WhatsApp e gestão de fazenda.',
+        en: "Systems I've built: tax invoicing and closing, document management, WhatsApp customer service and farm management.",
+      }}
+      cta={{ pt: 'Ver os projetos', en: 'See the projects' }}
+      href="/projects"
+      coverSide="right"
+      mobileOrder="text-first"
+      ratio="1 / 1"
+      cursor="Projects"
+    >
+      <Image src={projectsCover} alt="Telas dos sistemas Fecha Fiscal, Dnotas e Controle Agro em notebooks e celulares" widths={[480, 800, 1254]} sizes="(min-width: 900px) 55vw, 92vw" quality={86} />
+    </Chapter>
+
+    <Chapter
+      number="03"
+      total="03"
+      title="Archive"
+      label={{ pt: 'Projetos independentes', en: 'Independent work' }}
+      text={{
+        pt: 'O que é só meu: o Hollow Crown, a marca WM NOIR, desenhos e experimentos.',
+        en: "What's mine alone: Hollow Crown, the WM NOIR brand, drawings and experiments.",
+      }}
+      cta={{ pt: 'Abrir o Archive', en: 'Open the Archive' }}
+      href="/archive"
+      coverSide="left"
+      host="imp-host crown-host"
+      cursor="Archive"
+    >
+      <div class="impcrown">
+        <Crown layer="back" label={false} />
+        <div class="impcrown-imp"><Imp tone="noir" title="O diabinho da WM NOIR dentro da coroa de espinhos" /></div>
+        <Crown layer="front" label={false} />
+      </div>
+    </Chapter>
+  </div>
+
+  <Marquee items={['The Art of Irreverence', 'Technology', 'Style', 'Art', 'Identity']} />
 
   <!-- ====================== PHILOSOPHY ====================== -->
   <section class="philosophy" aria-labelledby="philosophy-title">
@@ -88,9 +136,9 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
           <span data-reveal="lines">Leather, Ink</span>{' '}
           <span class="italic" data-reveal="lines" data-delay="0.12">&amp; Code.</span>
         </h2>
-        <p class="philosophy-text" data-reveal="up">Engines, tattoos and systems — one independent world.</p>
+        <T t={{ pt: 'Motores, tatuagens e sistemas — um mundo independente.', en: 'Engines, tattoos and systems — one independent world.' }} as="p" class="philosophy-text" data-reveal="up" />
         <a href={url('/about')} class="btn philosophy-btn" data-reveal="up" data-delay="0.1">
-          About William <span class="arrow" aria-hidden="true">↗</span>
+          <T t={{ pt: 'Sobre o William', en: 'About William' }} /> <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -191,20 +239,14 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     color: var(--c-ivory);
   }
 
-  /* ---------- Index ---------- */
-  .index {
-    padding-bottom: var(--section);
+  /* ---------- Redes na capa ---------- */
+  .hero-social {
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
   }
-  .index-grid {
-    --offset: clamp(3rem, 9vw, 9rem);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(2.5rem, 5vw, 5rem) var(--gap);
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
-    padding-bottom: var(--offset);
-  }
-  .index-grid > :global(:nth-child(2)) {
-    translate: 0 var(--offset);
+
+  /* ---------- Capítulos ---------- */
+  .chapters {
+    padding-top: clamp(2rem, 5vw, 4rem);
   }
   .impcrown {
     position: relative;
@@ -217,19 +259,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     inset: 11.5% auto auto 26%;
     width: 48%;
   }
-  .paper-art {
-    display: grid;
-    place-items: center;
-    padding: 12% 14% 8%;
-    background:
-      radial-gradient(80% 60% at 50% 40%, #ece5d8, transparent 70%),
-      var(--c-paper);
-  }
 
   /* ---------- Vídeo no card Editorial ---------- */
-  .ecard-wrap {
-    position: relative;
-  }
   .card-video {
     object-fit: cover;
     object-position: 50% 55%;
@@ -295,14 +326,4 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     border-color: rgb(222 213 197 / 0.4);
   }
 
-  /* ---------- Responsivo ---------- */
-  @media (max-width: 640px) {
-    .index-grid {
-      grid-template-columns: 1fr;
-      padding-bottom: 0;
-    }
-    .index-grid > :global(:nth-child(2)) {
-      translate: none;
-    }
-  }
 </style>

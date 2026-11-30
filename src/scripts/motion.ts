@@ -19,6 +19,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { motion, prefersReducedMotion } from './tokens';
+import { onLangChange } from './lang';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -49,37 +50,57 @@ function schedule(el: HTMLElement, player: Player) {
 
 const delayOf = (el: Element) => Number((el as HTMLElement).dataset.delay ?? 0);
 
+const splits: { revert: () => void; resplit: () => void }[] = [];
+onLangChange(
+  () => splits.forEach((s) => s.revert()),
+  () => splits.forEach((s) => s.resplit()),
+);
+
 function revealLines(el: HTMLElement) {
   const byChar = el.dataset.reveal === 'chars';
   let played = false;
   let current: gsap.core.Tween | undefined;
 
   // Leitores de tela leem uma cópia íntegra do texto; a versão fatiada fica oculta para eles.
+  const clean = () => el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
   const sr = document.createElement('span');
   sr.className = 'sr-only';
-  sr.textContent = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  sr.textContent = clean();
   el.before(sr);
 
-  SplitText.create(el, {
-    type: byChar ? 'chars,lines' : 'lines',
-    mask: 'lines',
-    linesClass: 'split-line',
-    aria: 'hidden',
-    autoSplit: true,
-    onSplit(self) {
-      gsap.set(el, { visibility: 'visible' });
-      current = gsap.from(byChar ? self.chars : self.lines, {
-        yPercent: 112,
-        rotate: byChar ? 4 : 0,
-        duration: motion.reveal,
-        ease: motion.ease,
-        stagger: byChar ? 0.035 : 0.1,
-        delay: delayOf(el),
-        paused: !played,
-      });
-      // Ao redividir (resize), linhas já reveladas continuam visíveis.
-      if (played) current.progress(1);
-      return current;
+  let split: SplitText | undefined;
+  const make = () => {
+    split = SplitText.create(el, {
+      type: byChar ? 'chars,lines' : 'lines',
+      mask: 'lines',
+      linesClass: 'split-line',
+      aria: 'hidden',
+      autoSplit: true,
+      onSplit(self) {
+        gsap.set(el, { visibility: 'visible' });
+        current = gsap.from(byChar ? self.chars : self.lines, {
+          yPercent: 112,
+          rotate: byChar ? 4 : 0,
+          duration: motion.reveal,
+          ease: motion.ease,
+          stagger: byChar ? 0.035 : 0.1,
+          delay: delayOf(el),
+          paused: !played,
+        });
+        // Ao redividir (resize ou troca de idioma), linhas já reveladas continuam visíveis.
+        if (played) current.progress(1);
+        return current;
+      },
+    });
+  };
+  make();
+
+  // Troca de idioma: desfaz a divisão, o texto é trocado e a divisão é refeita.
+  splits.push({
+    revert: () => split?.revert(),
+    resplit: () => {
+      sr.textContent = clean();
+      make();
     },
   });
 

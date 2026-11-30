@@ -13,8 +13,9 @@
  *   statement  frase em destaque
  *   wide       foto horizontal em tela ampla
  *
- * Títulos e frases são rascunhos de direção de arte — revisar (docs/REVISAR.md).
+ * Legendas são só a numeração das placas; nada de descrever a foto.
  */
+import type { L } from '@/i18n/t';
 import type { ImageMetadata } from 'astro';
 import { photos, type Photo } from './photos';
 
@@ -32,17 +33,17 @@ export type Block =
   | { type: 'center'; plate: Plate }
   | { type: 'pair'; plates: [Plate, Plate] }
   | { type: 'trio'; plates: [Plate, Plate, Plate] }
-  | { type: 'tall-text'; plate: Plate; title?: string; text: string; side?: 'left' | 'right' }
+  | { type: 'tall-text'; plate: Plate; title?: string; text?: L; side?: 'left' | 'right' }
   | { type: 'statement'; text: string };
 
 export type Essay = {
   slug: string;
   number: string;
   title: string;
-  subtitle: string;
+  subtitle?: L;
   status: 'published' | 'in-production';
   season?: string;
-  credits?: { role: string; name: string }[];
+  credits?: { role: L; name: string }[];
   blocks: Block[];
 };
 
@@ -51,27 +52,24 @@ export const essays: Essay[] = [
     slug: 'after-hours',
     number: '001',
     title: 'After Hours.',
-    subtitle: 'Noite, motores, luz baixa.',
     status: 'published',
     season: 'Vol. 01',
-    credits: [{ role: 'Modelo & direção', name: 'William Martins' }],
+    credits: [{ role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' }],
     blocks: [
-      { type: 'center', plate: plate(photos.motoNight, 'Plate I — Night ride') },
-      { type: 'statement', text: 'After dark, everything is a little more honest.' },
+      { type: 'center', plate: plate(photos.motoNight, 'Plate I') },
       {
         type: 'pair',
-        plates: [plate(photos.poolNight, 'Plate II — Last game'), plate(photos.redSpotlight, 'Plate III — Spotlight')],
+        plates: [plate(photos.poolNight, 'Plate II'), plate(photos.redSpotlight, 'Plate III')],
       },
       {
         type: 'tall-text',
         side: 'right',
-        plate: plate(photos.redMask, 'Plate IV — Red room'),
+        plate: plate(photos.redMask, 'Plate IV'),
         title: 'An Exercise in Irreverence.',
-        text: 'Luz vermelha, rosto escondido. Nem tudo precisa ser mostrado para ser reconhecido — às vezes o que fica de fora diz mais do que o retrato inteiro.',
       },
       {
         type: 'trio',
-        plates: [plate(photos.moon, 'Plate V — Moon'), plate(photos.skull, 'Plate VI — Memento'), plate(photos.boxing, 'Plate VII — After the round')],
+        plates: [plate(photos.moon, 'Plate V'), plate(photos.skull, 'Plate VI'), plate(photos.boxing, 'Plate VII')],
       },
     ],
   },
@@ -79,20 +77,18 @@ export const essays: Essay[] = [
     slug: 'undefined',
     number: '002',
     title: 'The Art of Being Undefined.',
-    subtitle: 'Da estrada ao mar, sem categoria fixa.',
     status: 'published',
     season: 'Vol. 01',
-    credits: [{ role: 'Modelo & direção', name: 'William Martins' }],
+    credits: [{ role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' }],
     blocks: [
       {
         type: 'pair',
-        plates: [plate(photos.motoStorm, 'Plate I — Storm'), plate(photos.stoneWall, 'Plate II — Walls')],
+        plates: [plate(photos.motoStorm, 'Plate I'), plate(photos.stoneWall, 'Plate II')],
       },
-      { type: 'statement', text: 'Leather, salt water and red dirt. Same person, different weather.' },
-      { type: 'center', plate: plate(photos.aquarium, 'Plate III — Deep blue') },
+      { type: 'center', plate: plate(photos.aquarium, 'Plate III') },
       {
         type: 'trio',
-        plates: [plate(photos.motoStanding, 'Plate IV — Helmet'), plate(photos.farmDog, 'Plate V — Roots'), plate(photos.boat, 'Plate VI — Low tide')],
+        plates: [plate(photos.motoStanding, 'Plate IV'), plate(photos.farmDog, 'Plate V'), plate(photos.boat, 'Plate VI')],
       },
     ],
   },

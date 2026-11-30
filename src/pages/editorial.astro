@@ -11,6 +11,7 @@ import ContactSheet from '@/components/art/ContactSheet.astro';
 import VideoPlate from '@/components/VideoPlate.astro';
 import { Image } from 'astro:assets';
 import { heroVideo, mood } from '@/data/photos';
+import T from '@/components/T.astro';
 import { essays, platesOf, roll, type Plate } from '@/data/editorial';
 import type { ImageMetadata } from 'astro';
 
@@ -27,17 +28,15 @@ const prepared = essays.map((essay) => {
     index="01 / 04"
     section="Editorial"
     title="Editorial"
-    italic="Fashion & visual expression."
-    intro="Uma revista fotográfica independente. Moda como linguagem, fotografia como narrativa — cada ensaio diagramado como uma página impressa."
+    italic="Style & visual expression."
     aside="Vol. 01"
   />
 
   <section class="container film" aria-labelledby="film-title">
-    <VideoPlate class="film-video" poster={heroVideo.poster} webm={heroVideo.webm} mp4={heroVideo.mp4} label={heroVideo.label} caption="Film 001 — 0:15" />
+    <VideoPlate class="film-video" poster={heroVideo.poster} webm={heroVideo.webm} mp4={heroVideo.mp4} label={heroVideo.label} caption="Film 001" />
     <div class="film-text">
       <p class="meta" data-reveal="fade">Film 001</p>
       <h2 class="display film-title" id="film-title" data-reveal="lines">The <span class="italic">Ride.</span></h2>
-      <p class="muted" data-reveal="up">Céu carregado, motor frio, capacete na mão. Quinze segundos sem som — o barulho fica por sua conta.</p>
     </div>
   </section>
 
@@ -48,9 +47,6 @@ const prepared = essays.map((essay) => {
     <div class="roll-text">
       <p class="meta" data-reveal="fade">Roll 001 — Contact sheet</p>
       <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one keeper.</span></h2>
-      <p class="muted" data-reveal="up">
-        Antes da revista, o rolo. Um quadro fica, um vai pro lixo — e o resto vira página nos ensaios abaixo. Toque em qualquer foto para ampliar.
-      </p>
       <ol class="roll-index" role="list" data-stagger>
         {
           essays.map((e) => (
@@ -80,9 +76,7 @@ const prepared = essays.map((essay) => {
           <h2 class="essay-title display" id={`${essay.slug}-title`} data-reveal="lines">
             {essay.title}
           </h2>
-          <p class="essay-sub muted" data-reveal="up">
-            {essay.subtitle}
-          </p>
+          {essay.subtitle && <T t={essay.subtitle} as="p" class="essay-sub muted" data-reveal="up" />}
 
           <div class="essay-body">
             {essay.blocks.map((block) => {
@@ -121,9 +115,7 @@ const prepared = essays.map((essay) => {
                             {block.title}
                           </h3>
                         )}
-                        <p class="dropcap" data-reveal="up">
-                          {block.text}
-                        </p>
+                        {block.text && <T t={block.text} as="p" class="dropcap" data-reveal="up" />}
                       </div>
                     </div>
                   );
@@ -141,7 +133,7 @@ const prepared = essays.map((essay) => {
             <dl class="essay-credits" data-stagger>
               {essay.credits.map((c) => (
                 <div>
-                  <dt class="meta">{c.role}</dt>
+                  <dt class="meta"><T t={c.role} /></dt>
                   <dd>{c.name}</dd>
                 </div>
               ))}
@@ -159,7 +151,6 @@ const prepared = essays.map((essay) => {
       <p class="eyebrow muted" data-reveal="fade">References</p>
     </div>
     <h2 class="display essay-title" id="mood-title" data-reveal="lines">Influences.</h2>
-    <p class="essay-sub muted" data-reveal="up">O que está na parede, na vitrola e na cabeça enquanto as fotos acontecem.</p>
     <div class="mood-grid">
       {
         mood.map((m) => (

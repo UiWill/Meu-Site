@@ -5,6 +5,7 @@ import { initCursor } from './cursor';
 import { initLightbox } from './lightbox';
 import { playIntro } from './intro';
 import { initAutoVideos } from './video';
+import { initLang } from './lang';
 
 declare global {
   interface Window {
@@ -20,6 +21,7 @@ function initMarquees() {
   document.querySelectorAll('.marquee').forEach((m) => io.observe(m));
 }
 
+initLang();
 initMenu();
 initCursor();
 initLightbox();

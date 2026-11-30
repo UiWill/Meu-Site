@@ -3,6 +3,7 @@ import { nav, site, footerSocial } from '@/config/site';
 import { url, isCurrent } from '@/lib/url';
 import { useTranslations } from '@/i18n/ui';
 import SocialLinks from './SocialLinks.astro';
+import T from './T.astro';
 
 const t = useTranslations('pt');
 const path = Astro.url.pathname;
@@ -39,7 +40,7 @@ const path = Astro.url.pathname;
                     {item.label}
                   </span>
                 </span>
-                <span class="menu-desc">{item.description}</span>
+                <T t={item.description} class="menu-desc" />
               </a>
             </li>
           ))

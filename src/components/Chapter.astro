@@ -1,0 +1,150 @@
+---
+/**
+ * Capítulo da Home: uma capa grande + texto ao lado, como uma página dupla de revista.
+ * `coverSide` alterna os lados; no celular a ordem segue `mobileOrder`.
+ * A capa entra pelo slot padrão; controles sobre a capa (ex.: pausa do vídeo) pelo slot "overlay",
+ * que fica fora do link para não aninhar botão dentro de link.
+ */
+import T from './T.astro';
+import { url } from '@/lib/url';
+import type { L } from '@/i18n/t';
+
+interface Props {
+  number: string;
+  total: string;
+  title: string;
+  label: L;
+  text: L;
+  cta: L;
+  href: string;
+  coverSide?: 'left' | 'right';
+  mobileOrder?: 'cover-first' | 'text-first';
+  ratio?: string;
+  host?: string;
+  cursor?: string;
+  videoRoot?: boolean;
+}
+const {
+  number,
+  total,
+  title,
+  label,
+  text,
+  cta,
+  href,
+  coverSide = 'left',
+  mobileOrder = 'cover-first',
+  ratio = '4 / 5',
+  host = '',
+  cursor = 'Explore',
+  videoRoot = false,
+} = Astro.props;
+---
+
+<section class:list={['chapter container', `chapter--cover-${coverSide}`, `chapter--${mobileOrder}`]} aria-labelledby={`chapter-${number}`}>
+  <div class="chapter-cover-wrap" data-video-root={videoRoot ? '' : undefined}>
+    <a class:list={['chapter-cover', host]} href={url(href)} data-cursor={cursor} tabindex="-1" aria-hidden="true">
+      <div class="chapter-media" style={`aspect-ratio:${ratio}`} data-reveal="image">
+        <div class="chapter-inner"><slot /></div>
+      </div>
+    </a>
+    <slot name="overlay" />
+  </div>
+
+  <div class="chapter-text">
+    <p class="chapter-meta" data-reveal="fade">
+      <span class="meta">{number} / {total}</span>
+      <T t={label} class="eyebrow muted" />
+    </p>
+    <h2 class="chapter-title display" id={`chapter-${number}`} data-reveal="chars">{title}</h2>
+    <T t={text} as="p" class="chapter-desc" data-reveal="up" />
+    <a class="btn chapter-cta" href={url(href)} data-reveal="up" data-delay="0.1">
+      <T t={cta} />
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    align-items: center;
+    padding-block: clamp(4rem, 10vw, 9rem);
+  }
+  .chapter--cover-right {
+    grid-template-columns: 5fr 6fr;
+  }
+  .chapter--cover-right .chapter-cover-wrap {
+    order: 2;
+  }
+  .chapter-cover-wrap {
+    position: relative;
+  }
+  .chapter-cover {
+    display: block;
+  }
+  .chapter-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: var(--c-soft);
+  }
+  .chapter-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    pointer-events: none;
+  }
+  .chapter-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.4s var(--ease-out);
+  }
+  .chapter-inner > :global(*) {
+    width: 100%;
+    height: 100%;
+  }
+  .chapter-inner :global(img),
+  .chapter-inner :global(video) {
+    object-fit: cover;
+  }
+  .chapter-cover:hover .chapter-inner {
+    transform: scale(1.035);
+  }
+  .chapter-text {
+    display: grid;
+    gap: clamp(1.1rem, 2vw, 1.6rem);
+    justify-items: start;
+    max-width: 30rem;
+  }
+  .chapter-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .chapter-title {
+    font-size: clamp(3rem, 1.5rem + 6vw, 8.5rem);
+    line-height: 0.9;
+  }
+  .chapter-desc {
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    color: var(--c-ivory-dim);
+  }
+  @media (max-width: 900px) {
+    .chapter,
+    .chapter--cover-right {
+      grid-template-columns: 1fr;
+    }
+    .chapter--cover-right .chapter-cover-wrap {
+      order: 0;
+    }
+    .chapter--text-first .chapter-cover-wrap {
+      order: 2;
+    }
+  }
+</style>

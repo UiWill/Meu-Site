@@ -4,6 +4,7 @@
  * Nada aqui foi inventado; itens que precisam de confirmação estão em docs/REVISAR.md.
  * Para atualizar a carreira, edite somente este arquivo.
  */
+import type { L } from '@/i18n/t';
 
 export const profile = {
   name: 'William Martins',
@@ -14,6 +15,11 @@ export const profile = {
   summary:
     'Desenvolvedor Full Stack com experiência em Node.js, Ruby on Rails e arquitetura de APIs REST. Trabalho com integrações fiscais, sistemas de emissão de notas e soluções sob medida — do levantamento de requisitos ao deploy em produção.',
   values: 'Código limpo, testes automatizados e metodologias ágeis.',
+  /** Linha única do topo da página Projects. */
+  oneLiner: {
+    pt: 'Desenvolvedor full stack. Node.js, Ruby on Rails, APIs e integrações fiscais.',
+    en: 'Full stack developer. Node.js, Ruby on Rails, APIs and tax integrations.',
+  } as L,
 };
 
 export const specializations = [
@@ -69,15 +75,15 @@ export const experience: Experience[] = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
+export const skills: { group: L; items: string[] }[] = [
   { group: 'Back-end', items: ['Node.js', 'TypeScript', 'Ruby on Rails', 'Java'] },
   { group: 'Front-end', items: ['JavaScript', 'React', 'Vue.js', 'HTML & CSS'] },
   { group: 'Mobile', items: ['Flutter'] },
-  { group: 'Dados', items: ['PostgreSQL', 'Oracle Database', 'Redis', 'Supabase'] },
+  { group: { pt: 'Dados', en: 'Data' }, items: ['PostgreSQL', 'Oracle Database', 'Redis', 'Supabase'] },
   { group: 'Infra & DevOps', items: ['Docker', 'AWS (EC2, S3, RDS)', 'CI/CD', 'Git & GitHub'] },
-  { group: 'Testes', items: ['RSpec', 'Jest'] },
-  { group: 'Arquitetura', items: ['REST', 'MVC', 'Webhooks', 'JWT', 'Sidekiq', 'Rate limiting'] },
-  { group: 'Práticas', items: ['Scrum & Kanban', 'TDD & BDD', 'Git Flow', 'Code review'] },
+  { group: { pt: 'Testes', en: 'Testing' }, items: ['RSpec', 'Jest'] },
+  { group: { pt: 'Arquitetura', en: 'Architecture' }, items: ['REST', 'MVC', 'Webhooks', 'JWT', 'Sidekiq', 'Rate limiting'] },
+  { group: { pt: 'Práticas', en: 'Practices' }, items: ['Scrum & Kanban', 'TDD & BDD', 'Git Flow', 'Code review'] },
 ];
 
 /** Serviços oferecidos (do site anterior, reescritos de forma objetiva). */

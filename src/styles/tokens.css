@@ -25,7 +25,7 @@
   --f-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --t-micro: 0.6875rem; /* 11px — metadados */
+  --t-micro: 0.75rem; /* 12px — metadados */
   --t-small: 0.8125rem; /* 13px — navegação, legendas */
   --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
   --t-lead: clamp(1.125rem, 1rem + 0.55vw, 1.4rem);

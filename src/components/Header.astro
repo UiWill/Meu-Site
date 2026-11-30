@@ -12,6 +12,11 @@ const path = Astro.url.pathname;
     <nav class="header-nav" aria-label="Atalhos">
       <a href={url('/')} class="link-u nav-link hide-sm" aria-current={isCurrent(path, '/') ? 'page' : undefined}>Index</a>
       <a href={url('/about')} class="link-u nav-link hide-sm" aria-current={isCurrent(path, '/about') ? 'page' : undefined}>About</a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR">PT<span class="sr-only"> Português</span></button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN<span class="sr-only"> English</span></button>
+      </div>
       <button
         type="button"
         class="menu-toggle"
@@ -100,6 +105,31 @@ const path = Astro.url.pathname;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--c-ash);
+  }
+  .lang-switch button {
+    min-width: 2rem;
+    min-height: 2.75rem;
+    color: var(--c-ash);
+    transition: color var(--d-fast) ease;
+  }
+  .lang-switch button:hover,
+  .lang-switch button[aria-pressed='true'] {
+    color: var(--c-ivory);
+  }
+  .lang-switch button[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-color: var(--c-wine);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
   }
   .menu-toggle {
     display: inline-flex;

@@ -1,0 +1,17 @@
+---
+/**
+ * Texto traduzível. Renderiza o português e guarda o inglês em data-en.
+ * Uso: <T t={{ pt: 'Olá', en: 'Hello' }} as="p" class="lead" data-reveal="up" />
+ * Só para elementos que contêm apenas texto (sem marcação dentro).
+ */
+import { pt, tr, type L } from '@/i18n/t';
+
+interface Props {
+  t: L;
+  as?: string;
+  [key: string]: unknown;
+}
+const { t, as: Tag = 'span', ...rest } = Astro.props;
+---
+
+<Tag {...rest} {...tr(t)} set:text={pt(t)} />

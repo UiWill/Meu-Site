@@ -1,25 +1,26 @@
 ---
 /**
- * ABOUT — apresentação pessoal (não é currículo).
- * TEXTO EM RASCUNHO para revisão do William antes da publicação (docs/REVISAR.md).
+ * ABOUT — apresentação pessoal curta (não é currículo). Textos em PT/EN.
+ * Revisar o texto em docs/REVISAR.md.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ImageReveal from '@/components/ImageReveal.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import T from '@/components/T.astro';
 import { photos } from '@/data/photos';
+import { url } from '@/lib/url';
+import type { L } from '@/i18n/t';
 
 const portrait = photos.aquarium;
-import { url } from '@/lib/url';
 
-const disciplines = [
-  { n: '01', title: 'Software', text: 'Minha profissão. Sistemas, APIs e integrações que precisam funcionar todos os dias.', href: '/projects', link: 'Projects' },
-  { n: '02', title: 'Fashion', text: 'Moda alternativa, fotografia editorial e modelagem fotográfica. Roupa como linguagem.', href: '/editorial', link: 'Editorial' },
-  { n: '03', title: 'Art', text: 'Ilustração, direção de arte e experimentos visuais — com humor quando possível.', href: '/archive', link: 'Archive' },
-  { n: '04', title: 'Independent', text: 'Jogos, marca e ideias próprias, como o Hollow Crown.', href: '/archive', link: 'Archive' },
+const sides: { n: string; title: string; text: L; href: string }[] = [
+  { n: '01', title: 'Projects', text: { pt: 'Sistemas, APIs e integrações.', en: 'Systems, APIs and integrations.' }, href: '/projects' },
+  { n: '02', title: 'Editorial', text: { pt: 'Estilo, estrada e fotografia.', en: 'Style, road and photography.' }, href: '/editorial' },
+  { n: '03', title: 'Archive', text: { pt: 'Projetos independentes e arte.', en: 'Independent work and art.' }, href: '/archive' },
 ];
 ---
 
-<BaseLayout title="About" description="Sobre William Martins — desenvolvedor de software, moda, arte e projetos independentes. A filosofia por trás da WM NOIR.">
+<BaseLayout title="About" description="Sobre William Martins — desenvolvedor de software, estilo, fotografia e projetos independentes.">
   <header class="about-head container">
     <h1 class="sr-only">Sobre William Martins</h1>
     <div class="about-meta" data-reveal="fade" data-immediate>
@@ -38,42 +39,45 @@ const disciplines = [
       class="about-photo"
       src={portrait.src}
       alt={portrait.alt}
-      caption="Fig. 02 — Deep blue"
       ratio="4 / 5"
       focus={portrait.focus}
       sizes="(min-width: 900px) 40vw, 94vw"
       parallax={0.08}
     />
     <div class="about-text">
-      <p class="lead" data-reveal="up">
-        Sou William Martins. Desenvolvo software profissionalmente — sistemas, APIs e integrações que precisam funcionar todos os dias.
-        Mas código é só uma das linguagens que eu uso.
-      </p>
-      <p data-reveal="up">
-        Moda, fotografia e direção de arte são as outras. Gosto de imagens que contam histórias, de roupas que dizem alguma coisa e de
-        criar coisas que não cabem em uma categoria só — como o Hollow Crown, o jogo independente que estou desenvolvendo.
-      </p>
-      <p data-reveal="up">
-        A WM NOIR nasceu dessa mistura: um lugar para reunir tudo o que eu crio, exploro e me recuso a separar. Técnica e expressão.
-        Seriedade e um pouco de irreverência.
-      </p>
+      <T
+        as="p"
+        class="lead"
+        data-reveal="up"
+        t={{
+          pt: 'Sou William Martins, de Bom Despacho, Minas Gerais. Programo por profissão.',
+          en: "I'm William Martins, from Bom Despacho, Minas Gerais, Brazil. I write code for a living.",
+        }}
+      />
+      <T
+        as="p"
+        data-reveal="up"
+        t={{
+          pt: 'Fora do código: moto, tatuagem, fotografia e um jogo que estou fazendo do zero.',
+          en: "Outside of code: motorcycles, tattoos, photography and a game I'm building from scratch.",
+        }}
+      />
+      <T as="p" data-reveal="up" t={{ pt: 'A WM NOIR junta tudo isso num lugar só.', en: 'WM NOIR puts all of it in one place.' }} />
       <p class="about-sign display" data-reveal="fade">— W.M.</p>
     </div>
   </section>
 
-  <section class="container about-disc" aria-labelledby="disc-title">
-    <SectionHeading index="01 — 04" label="Four languages" id="disc-title" />
-    <ul class="disc-list" role="list">
+  <section class="container about-sides" aria-labelledby="sides-title">
+    <SectionHeading index="01 — 03" label="The Index" id="sides-title" />
+    <ul class="side-list" role="list">
       {
-        disciplines.map((d) => (
+        sides.map((d) => (
           <li data-reveal="up">
-            <a href={url(d.href)} data-cursor={d.link}>
+            <a href={url(d.href)} data-cursor={d.title}>
               <span class="meta">{d.n}</span>
-              <h3 class="display disc-title">{d.title}</h3>
-              <p class="muted">{d.text}</p>
-              <span class="eyebrow disc-link">
-                {d.link} <span aria-hidden="true">↗</span>
-              </span>
+              <h2 class="display side-title">{d.title}</h2>
+              <T t={d.text} as="p" class="muted" />
+              <span class="side-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))
@@ -88,7 +92,7 @@ const disciplines = [
     </h2>
     <div class="philo-actions" data-reveal="up">
       <a class="btn btn--wine" href={url('/contact')}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="btn" href={url('/projects')}>Portfólio profissional <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={url('/projects')}>Projects <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
@@ -117,11 +121,12 @@ const disciplines = [
   }
   .about-text {
     display: grid;
-    gap: 1.5rem;
-    max-width: 40rem;
+    gap: 1.4rem;
+    max-width: 36rem;
+    font-size: var(--t-lead);
     color: var(--c-ivory-dim);
   }
-  .about-text .lead {
+  .about-text :global(.lead) {
     color: var(--c-ivory);
   }
   .about-sign {
@@ -129,16 +134,17 @@ const disciplines = [
     font-style: italic;
     color: var(--c-ivory);
   }
-  .about-disc {
+  .about-sides {
     padding-bottom: var(--section);
   }
-  .disc-list {
+  .side-list {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--gap);
     margin-top: 1.5rem;
   }
-  .disc-list a {
+  .side-list a {
+    position: relative;
     display: grid;
     gap: 0.9rem;
     align-content: start;
@@ -147,19 +153,21 @@ const disciplines = [
     border-top: 1px solid var(--c-line-strong);
     transition: border-color var(--d-fast) ease;
   }
-  .disc-list a:hover {
+  .side-list a:hover {
     border-color: var(--c-wine);
   }
-  .disc-title {
+  .side-title {
     font-size: var(--t-h3);
     transition: transform 0.7s var(--ease-out);
   }
-  .disc-list a:hover .disc-title {
+  .side-list a:hover .side-title {
     font-style: italic;
     transform: translateX(0.2rem);
   }
-  .disc-link {
-    margin-top: auto;
+  .side-arrow {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
   }
   .about-philo {
     display: grid;
@@ -176,18 +184,9 @@ const disciplines = [
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  @media (max-width: 1000px) {
-    .disc-list {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
   @media (max-width: 800px) {
-    .about-main {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 520px) {
-    .disc-list {
+    .about-main,
+    .side-list {
       grid-template-columns: 1fr;
     }
   }

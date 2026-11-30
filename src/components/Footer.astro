@@ -2,6 +2,7 @@
 import { footerSocial, site } from '@/config/site';
 import SocialLinks from './SocialLinks.astro';
 import Imp from './art/Imp.astro';
+import T from './T.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
     <div class="footer-body">
       <SocialLinks ids={footerSocial} />
       <p class="footer-copy">© WM NOIR — {site.slogan.toUpperCase()}</p>
-      <a href="#top" class="footer-top meta link-u">Back to top ↑</a>
+      <a href="#top" class="footer-top meta link-u"><T t={{ pt: 'Voltar ao topo ↑', en: 'Back to top ↑' }} /></a>
     </div>
   </div>
   <div class="footer-mark" aria-hidden="true">

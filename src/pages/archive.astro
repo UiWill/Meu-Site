@@ -11,6 +11,7 @@ import Wordmark from '@/components/art/Wordmark.astro';
 import Palette from '@/components/art/Palette.astro';
 import { Image } from 'astro:assets';
 import { archive } from '@/data/archive';
+import T from '@/components/T.astro';
 ---
 
 <BaseLayout title="Archive" description="Archive — arte, ideias e experimentos da WM NOIR: ilustrações, identidade, direção de arte e estudos.">
@@ -43,14 +44,14 @@ import { archive } from '@/data/archive';
             <dl class="entry-facts" data-reveal="fade">
               <div>
                 <dt class="meta">Category</dt>
-                <dd>{entry.category}</dd>
+                <dd><T t={entry.category} /></dd>
               </div>
               <div>
                 <dt class="meta">Date</dt>
-                <dd>{entry.date}</dd>
+                <dd><T t={entry.date} /></dd>
               </div>
             </dl>
-            {entry.note && <p class="entry-desc" data-reveal="up">{entry.note}</p>}
+            {entry.note && <T t={entry.note} as="p" class="entry-desc" data-reveal="up" />}
           </div>
         </article>
       ))
