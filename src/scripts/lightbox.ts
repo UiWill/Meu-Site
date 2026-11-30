@@ -1,6 +1,7 @@
 /**
  * Visualização ampliada de imagens com <dialog> nativo:
- * foco gerenciado pelo navegador, Esc fecha, setas navegam, clique fora fecha.
+ * foco gerenciado pelo navegador, Esc fecha, setas navegam, clique fora fecha e,
+ * no celular, arrastar para os lados troca de foto (swipe).
  * Uso: botões com data-lightbox="grupo" data-index="0" e um <dialog data-lightbox-dialog="grupo">
  * contendo <template data-slide> com as imagens em alta.
  */
@@ -46,5 +47,29 @@ export function initLightbox() {
       if (e.key === 'ArrowRight') render(index + 1, 1);
       if (e.key === 'ArrowLeft') render(index - 1, -1);
     });
+
+    // swipe: gesto horizontal claro (mais de 50 px e mais lateral que vertical), um dedo só
+    let sx = 0, sy = 0, tracking = false;
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        tracking = e.touches.length === 1;
+        if (!tracking) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    stage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) render(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
   });
 }

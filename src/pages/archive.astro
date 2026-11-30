@@ -12,8 +12,13 @@ import Palette from '@/components/art/Palette.astro';
 import ImpCountdown from '@/components/art/ImpCountdown.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { Image } from 'astro:assets';
-import { archive } from '@/data/archive';
+import { archive, archiveKinds, type ArchiveKind } from '@/data/archive';
 import T from '@/components/T.astro';
+
+// índice por categoria (só categorias com entradas)
+const contents = (Object.keys(archiveKinds) as ArchiveKind[])
+  .map((k) => ({ kind: k, label: archiveKinds[k], entries: archive.filter((e) => e.kind === k) }))
+  .filter((c) => c.entries.length > 0);
 
 const groups = [
   { id: 'dev', label: 'In development', entries: archive.filter((e) => e.group === 'dev') },
@@ -21,7 +26,7 @@ const groups = [
 ];
 ---
 
-<BaseLayout title="Archive" description="Archive — projetos independentes da WM NOIR: o jogo Hollow Crown, curtas de terror em desenvolvimento, a marca, ilustrações e experimentos.">
+<BaseLayout image="/og/archive.png" title="Archive" description="Archive — projetos independentes da WM NOIR: o jogo Hollow Crown, curtas de terror em desenvolvimento, a marca, ilustrações e experimentos.">
   <PageHeader
     index="03 / 03"
     section="Archive"
@@ -29,6 +34,26 @@ const groups = [
     italic="Independent work & experiments."
     aside={`${archive.length} entries`}
   />
+
+  <nav class="container archive-index" aria-labelledby="archive-contents">
+    <SectionHeading index={String(contents.length).padStart(2, '0')} label="Contents" id="archive-contents" />
+    <ol class="ai-list" role="list">
+      {
+        contents.map((c) => (
+          <li class="ai-row" data-reveal="up">
+            <span class="display ai-kind">{c.label}</span>
+            <span class="ai-entries">
+              {c.entries.map((e) => (
+                <a class="ai-link" href={`#${e.id}`}>
+                  <span class="meta">{e.number}</span> <span class="link-u">{e.title}</span>
+                </a>
+              ))}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
 
   {
     groups.map((group) => (
@@ -56,7 +81,7 @@ const groups = [
             <dl class="entry-facts" data-reveal="fade">
               <div>
                 <dt class="meta">Category</dt>
-                <dd><T t={entry.category} /></dd>
+                <dd>{archiveKinds[entry.kind]}</dd>
               </div>
               <div>
                 <dt class="meta">Date</dt>
@@ -64,6 +89,31 @@ const groups = [
               </div>
             </dl>
             {entry.note && <T t={entry.note} as="p" class="entry-desc" data-reveal="up" />}
+            {entry.films && entry.films.length > 0 && (
+              <ul class="entry-films" role="list">
+                {entry.films.map((film) => (
+                  <li>
+                    <p class="display entry-film-title">{film.title}</p>
+                    <p class="meta"><T t={film.status} /></p>
+                    {film.synopsis && <T t={film.synopsis} as="p" class="muted" />}
+                    {film.trailer && (
+                      <a class="link-u" href={film.trailer} target="_blank" rel="noopener noreferrer">
+                        Trailer ↗
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {entry.devlog && entry.devlog.length > 0 && (
+              <ol class="entry-devlog" role="list">
+                {entry.devlog.map((d) => (
+                  <li>
+                    <span class="meta">{d.date}</span> <T t={d.title} as="strong" /> — <T t={d.text} />
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
         </article>
       ))
@@ -75,6 +125,52 @@ const groups = [
 </BaseLayout>
 
 <style>
+  .archive-index {
+    padding-bottom: var(--section);
+  }
+  .ai-list {
+    margin-top: 1.5rem;
+  }
+  .ai-row {
+    display: grid;
+    grid-template-columns: minmax(12rem, 5fr) 7fr;
+    gap: 0.5rem var(--gap);
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .ai-kind {
+    font-size: var(--t-h3);
+    line-height: 1.05;
+  }
+  .ai-entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+  }
+  .ai-link {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .ai-link .meta {
+    color: var(--c-ash);
+  }
+  .entry-films,
+  .entry-devlog {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .entry-film-title {
+    font-size: var(--t-h4);
+  }
+  @media (max-width: 700px) {
+    .ai-row {
+      grid-template-columns: 1fr;
+    }
+  }
   .archive-group {
     padding-bottom: var(--section);
   }

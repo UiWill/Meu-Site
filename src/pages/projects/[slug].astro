@@ -1,0 +1,321 @@
+---
+/**
+ * ESTUDO DE CASO — um por projeto de src/data/projects.ts.
+ * Estrutura: 01 Overview · 02 The Problem · 03 The Solution · 04 Development ·
+ * 05 Technology Stack · 06 The Result. Seção sem informação não aparece (a
+ * numeração se ajusta); os campos a preencher estão em docs/REVISAR.md.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import T from '@/components/T.astro';
+import { projects, type Project } from '@/data/projects';
+import { contact } from '@/config/site';
+import { url, mailto } from '@/lib/url';
+import type { L } from '@/i18n/t';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, index: i } }));
+}
+
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project: p, index } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const next = projects[(index + 1) % projects.length];
+const plain = (l: L) => (typeof l === 'string' ? l : l.pt);
+
+type Group = { label: string; items: L[] };
+type Section = { id: string; label: string; body?: L; list?: L[]; groups?: Group[]; tags?: string[] };
+const sections: Section[] = [
+  { id: 'overview', label: 'Overview', body: p.concept },
+  { id: 'problem', label: 'The Problem', body: p.problem },
+  { id: 'solution', label: 'The Solution', body: p.solution ?? p.description, list: p.features },
+  {
+    id: 'development',
+    label: 'Development',
+    body: p.development,
+    groups: [
+      { label: 'Integrations', items: p.integrations ?? [] },
+      { label: 'Technical challenges', items: p.challenges ?? [] },
+    ].filter((g) => g.items.length > 0),
+  },
+  { id: 'stack', label: 'Technology Stack', tags: p.stack },
+  { id: 'result', label: 'The Result', body: p.result },
+].filter((s) => s.body || s.list?.length || s.groups?.length || s.tags?.length);
+
+const facts: { label: string; value: L }[] = [
+  ...(p.company ? [{ label: 'Company', value: p.company }] : []),
+  ...(p.category ? [{ label: 'Category', value: p.category }] : []),
+  ...(p.role ? [{ label: 'Role', value: p.role }] : []),
+  ...(p.status ? [{ label: 'Status', value: p.status }] : []),
+];
+---
+
+<BaseLayout
+  progress
+  image="/og/projects.png"
+  title={`${p.name} — estudo de caso`}
+  description={`${p.name}: ${plain(p.concept)}`}
+>
+  <header class="cs-head container">
+    <div class="cs-meta" data-reveal="fade" data-immediate>
+      <a class="meta link-u" href={url('/projects')}>← Projects</a>
+      <span class="eyebrow muted">Case {pad(index + 1)} / {pad(projects.length)}</span>
+    </div>
+    <p class="eyebrow cs-kicker" data-reveal="fade" data-immediate data-delay="0.05">
+      {p.kicker ? <T t={p.kicker} /> : <T t={p.title} />}
+    </p>
+    <h1 class="display cs-title" data-reveal="chars" data-immediate data-delay="0.1">{p.name}</h1>
+    {
+      facts.length > 0 && (
+        <dl class="cs-facts" data-reveal="up" data-immediate data-delay="0.3">
+          {facts.map((f) => (
+            <div>
+              <dt class="meta">{f.label}</dt>
+              <dd>
+                <T t={f.value} />
+              </dd>
+            </div>
+          ))}
+          {p.link && (
+            <div>
+              <dt class="meta">Link</dt>
+              <dd>
+                <a class="link-u" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.link.label} ↗
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+  </header>
+
+  <figure class="container cs-media">
+    <div class="cs-frame" data-reveal="image">
+      <Image src={p.image} alt={p.imageAlt} widths={[640, 1000, p.image.width]} sizes="(min-width: 1100px) 70vw, 94vw" quality={86} loading="eager" fetchpriority="high" />
+    </div>
+    {p.demoData && <T t={{ pt: 'Telas com dados ilustrativos.', en: 'Screens show sample data.' }} as="figcaption" class="meta cs-caption" />}
+  </figure>
+
+  <div class="container cs-body">
+    {
+      sections.map((s, i) => (
+        <section class="cs-section" aria-labelledby={`cs-${s.id}`}>
+          <h2 class="cs-label" id={`cs-${s.id}`} data-reveal="fade">
+            <span class="meta">{pad(i + 1)}</span>
+            <span class="eyebrow">{s.label}</span>
+          </h2>
+          <div class="cs-content">
+            {s.body && <T t={s.body} as="p" class={s.id === 'overview' ? 'cs-lead display' : 'cs-text'} data-reveal="up" />}
+            {s.list && s.list.length > 0 && (
+              <ul class="cs-list" role="list" data-stagger="0.05">
+                {s.list.map((item) => (
+                  <li>
+                    <T t={item} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.groups?.map((g) => (
+              <div class="cs-group">
+                <p class="meta cs-group-label">{g.label}</p>
+                <ul class="cs-list" role="list" data-stagger="0.05">
+                  {g.items.map((item) => (
+                    <li>
+                      <T t={item} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {s.tags && s.tags.length > 0 && (
+              <ul class="cs-tags" role="list" data-stagger="0.04">
+                {s.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <nav class="container cs-next" aria-label="Próximo projeto">
+    <a href={url(`/projects/${next.slug}`)} class="cs-next-link" data-cursor="Next">
+      <span class="meta">Next case</span>
+      <span class="display cs-next-name">{next.name}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="cs-actions">
+      <a class="btn" href={url('/projects')}><T t={{ pt: 'Todos os projetos', en: 'All projects' }} /> <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn--wine" href={mailto(contact.email, `Contato — ${p.name}`)}>Let’s build something. <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</BaseLayout>
+
+<style>
+  .cs-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.1rem;
+  }
+  .cs-kicker {
+    margin-top: clamp(2.5rem, 7vw, 6rem);
+    color: var(--c-ivory-dim);
+  }
+  .cs-title {
+    margin-top: 0.6rem;
+    font-size: clamp(3.4rem, 1.6rem + 9vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+  }
+  .cs-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem var(--gap);
+    margin-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .cs-facts dd {
+    margin-top: 0.4rem;
+    font-size: var(--t-small);
+  }
+  .cs-media {
+    padding-bottom: var(--section);
+  }
+  .cs-frame {
+    overflow: hidden;
+    border-radius: var(--r-photo);
+  }
+  /* mockups quadrados: inteiros (sem cortar o aparelho), centrados no preto */
+  .cs-media :global(img) {
+    width: 100%;
+    height: min(84svh, 56rem);
+    object-fit: contain;
+    background: var(--c-black);
+    border-radius: var(--r-photo);
+  }
+  .cs-caption {
+    margin-top: 0.8rem;
+    color: var(--c-ash);
+  }
+  .cs-body {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 7rem);
+    padding-bottom: var(--section);
+  }
+  .cs-section {
+    display: grid;
+    grid-template-columns: minmax(10rem, 3fr) 8fr;
+    gap: clamp(1.25rem, 4vw, 5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .cs-label {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+  }
+  .cs-content {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 46rem;
+  }
+  .cs-content :global(.cs-lead) {
+    font-size: var(--t-h3);
+    line-height: 1.15;
+  }
+  .cs-content :global(.cs-text) {
+    font-size: var(--t-lead);
+    color: var(--c-ivory-dim);
+  }
+  .cs-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .cs-list li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--c-ivory);
+  }
+  .cs-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--c-ash);
+  }
+  .cs-group {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .cs-group-label {
+    color: var(--c-ash);
+  }
+  .cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cs-tags li {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 999px;
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cs-next {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: var(--section);
+  }
+  .cs-next-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.4rem 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line-strong);
+    transition: border-color var(--d-fast) ease;
+  }
+  .cs-next-link .meta {
+    grid-column: 1 / -1;
+  }
+  .cs-next-name {
+    font-size: var(--t-h2);
+    line-height: 1;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .cs-next-link .arrow {
+    font-size: var(--t-h3);
+    transition: transform 0.7s var(--ease-out);
+  }
+  .cs-next-link:hover {
+    border-color: var(--c-wine);
+  }
+  .cs-next-link:hover .cs-next-name {
+    font-style: italic;
+    transform: translateX(0.3rem);
+  }
+  .cs-next-link:hover .arrow {
+    transform: translateX(0.4rem);
+  }
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  @media (max-width: 760px) {
+    .cs-section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

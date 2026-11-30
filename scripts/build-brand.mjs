@@ -156,4 +156,75 @@ await png(monogram({ fg: C.ivory, bg: C.black, font: bodoniIcon }), 'public/appl
 await png(files['favicon.svg'], 'public/favicon-32.png', 32);
 await png(ogImage(), 'public/og.png', 1200);
 
-console.log(`Identidade gerada: ${Object.keys(files).length} SVGs + PNGs (og, apple-touch-icon, favicon-32).`);
+/* ---------------------------------------------------------------------------
+ * Imagens de compartilhamento por página (1200x630): imagem à esquerda, com
+ * fusão para o preto, e o nome da seção em Bodoni à direita. Home usa og.png.
+ * ------------------------------------------------------------------------- */
+const OG_W = 1200;
+const OG_H = 630;
+const PANEL = 560;
+
+/** Recorta a imagem cobrindo o painel, respeitando o ponto de foco (0–1). */
+async function coverPanel(file, fx = 0.5, fy = 0.5) {
+  const meta = await sharp(file).metadata();
+  const scale = Math.max(PANEL / meta.width, OG_H / meta.height);
+  const sw = Math.ceil(meta.width * scale);
+  const sh = Math.ceil(meta.height * scale);
+  const left = Math.round(Math.min(sw - PANEL, Math.max(0, (sw - PANEL) * fx)));
+  const top = Math.round(Math.min(sh - OG_H, Math.max(0, (sh - OG_H) * fy)));
+  return sharp(file).resize(sw, sh).extract({ left, top, width: PANEL, height: OG_H }).png().toBuffer();
+}
+
+/** Ilustração transparente (o Imp) centrada num fundo vinho escuro. */
+async function figurePanel(file) {
+  const fig = await sharp(file).resize({ height: Math.round(OG_H * 0.78) }).png().toBuffer();
+  const fm = await sharp(fig).metadata();
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${PANEL}" height="${OG_H}"><defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#2a0d14"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+  );
+  return sharp(bg)
+    .composite([{ input: fig, left: Math.round((PANEL - fm.width) / 2), top: Math.round(OG_H * 0.13) }])
+    .png()
+    .toBuffer();
+}
+
+async function pageOg({ out, panel, kicker, title, italic }) {
+  const x0 = PANEL + 64;
+  const maxW = OG_W - x0 - 64;
+  let size = 128;
+  let t = text(bodoni, title, { size, x: x0, y: 0, fill: C.ivory });
+  if (t.width > maxW) {
+    size = Math.floor((size * maxW) / t.width);
+  }
+  t = text(bodoni, title, { size, x: x0, y: 350, fill: C.ivory });
+  let itSize = 44;
+  const itW = text(bodoniItalic, italic, { size: itSize, fill: C.ivory }).width;
+  if (itW > maxW) itSize = Math.floor((itSize * maxW) / itW);
+  const it = text(bodoniItalic, italic, { size: itSize, x: x0, y: 420, fill: C.ivory });
+  const k = text(inter, kicker, { size: 19, x: x0, y: 200, letterSpacing: 0.3, fill: C.ash });
+  const foot = text(inter, 'WM NOIR  —  THE ART OF IRREVERENCE', { size: 15, x: x0, y: 560, letterSpacing: 0.28, fill: C.ivory });
+  const overlay =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}">` +
+    `<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0.62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient></defs>` +
+    `<rect x="0" y="0" width="${PANEL}" height="${OG_H}" fill="url(#fade)"/>` +
+    `<rect x="24" y="24" width="${OG_W - 48}" height="${OG_H - 48}" fill="none" stroke="${C.ivory}" stroke-opacity=".18"/>` +
+    k.svg + t.svg + it.svg +
+    `<rect x="${x0}" y="462" width="80" height="3" fill="${C.wine}"/>` +
+    foot.svg +
+    `</svg>`;
+  await sharp({ create: { width: OG_W, height: OG_H, channels: 3, background: C.black } })
+    .composite([{ input: panel, left: 0, top: 0 }, { input: Buffer.from(overlay), left: 0, top: 0 }])
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+}
+
+mkdirSync('public/og', { recursive: true });
+const pages = [
+  { out: 'public/og/editorial.png', panel: await coverPanel('src/assets/photos/red-spotlight.webp', 0.4, 0.55), kicker: '01 — EDITORIAL', title: 'Editorial', italic: 'Style & visual expression.' },
+  { out: 'public/og/projects.png', panel: await coverPanel('src/assets/work/projects-cover.webp', 0.5, 0.5), kicker: '02 — PROJECTS', title: 'Projects', italic: 'Software development.' },
+  { out: 'public/og/archive.png', panel: await figurePanel('src/assets/imp/hero.png'), kicker: '03 — ARCHIVE', title: 'Archive', italic: 'Independent work & art.' },
+  { out: 'public/og/about.png', panel: await coverPanel('src/assets/photos/aquarium.webp', 0.55, 0.35), kicker: '— ABOUT', title: 'About', italic: 'Between technology and art.' },
+];
+for (const p of pages) await pageOg(p);
+
+console.log(`Identidade gerada: ${Object.keys(files).length} SVGs + PNGs (og, apple-touch-icon, favicon-32) + ${pages.length} imagens de compartilhamento.`);

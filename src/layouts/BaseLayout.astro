@@ -34,9 +34,11 @@ interface Props {
   noindex?: boolean;
   /** dados estruturados extras (JSON-LD) */
   schema?: Record<string, unknown>;
+  /** linha vinho de progresso de leitura no topo (páginas longas: Editorial, estudos de caso, Journal) */
+  progress?: boolean;
 }
 
-const { title, description = site.defaultDescription, image = '/og.png', intro = false, noindex = false, schema } = Astro.props;
+const { title, description = site.defaultDescription, image = '/og.png', intro = false, noindex = false, schema, progress = false } = Astro.props;
 const t = useTranslations('pt');
 const fullTitle = title ? `${title} — WM NOIR` : 'WM NOIR — The Independent World of William Martins';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -111,8 +113,9 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(schema ?? person)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">{t('skip')}</a>
+    <a class="skip-link" href="#main" data-pt={t('skip')} data-en="Skip to content">{t('skip')}</a>
     {intro && <Intro />}
+    {progress && <div class="read-progress" aria-hidden="true" data-read-progress><span></span></div>}
     <Header />
     <main id="main" tabindex="-1">
       <slot />

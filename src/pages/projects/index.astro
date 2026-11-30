@@ -35,8 +35,8 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
       <span class="italic pj-role" data-reveal="lines" data-immediate data-delay="0.25">{profile.role}</span>
     </h1>
     <div class="pj-intro">
-      <T t={profile.oneLiner} as="p" class="lead" data-reveal="up" data-immediate data-delay="0.4" />
-      <div class="pj-actions" data-reveal="up" data-immediate data-delay="0.5">
+      <T t={profile.oneLiner} as="p" class="lead" data-reveal="up" data-immediate data-delay="0.15" />
+      <div class="pj-actions" data-reveal="up" data-immediate data-delay="0.25">
         <a class="btn btn--wine" href={url(contact.cv)} download><T t={{ pt: 'Currículo (PDF)', en: 'Résumé (PDF)' }} /> <span class="arrow" aria-hidden="true">↓</span></a>
         <a class="btn" href={social.github.href} target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href={social.linkedin.href} target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
@@ -75,11 +75,16 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
                   {p.stack.join(' · ')}
                 </p>
               )}
-              {p.link && (
-                <a class="btn" href={p.link.href} target="_blank" rel="noopener noreferrer" data-reveal="up">
-                  {p.link.label} <span class="arrow" aria-hidden="true">↗</span>
+              <div class="pj-links" data-reveal="up">
+                <a class="btn btn--wine" href={url(`/projects/${p.slug}`)} data-cursor="Open">
+                  <T t={{ pt: 'Estudo de caso', en: 'Case study' }} /> <span class="arrow" aria-hidden="true">→</span>
                 </a>
-              )}
+                {p.link && (
+                  <a class="btn" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                    {p.link.label} <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             </div>
           </li>
         ))
@@ -130,7 +135,7 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
       <h2 class="display pj-cta-title" id="h-contact" data-reveal="lines">Let’s build <span class="italic">something.</span></h2>
       <Gloss pt="Tem um projeto em mente? Vamos construir algo." class="pj-cta-gloss" />
       <div class="pj-actions" data-reveal="up" data-delay="0.1">
-        <a class="btn btn--wine" href={mailto(contact.email, 'Contato profissional')} data-imp-cue="point">{contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--wine btn--mail" href={mailto(contact.email, 'Contato profissional')} data-imp-cue="point">{contact.email} <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn" href={url(contact.cv)} download data-imp-cue="point"><T t={{ pt: 'Currículo (PDF)', en: 'Résumé (PDF)' }} /> <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -242,6 +247,11 @@ const iconOf = (slug?: string) => (slug ? ((simpleIcons as unknown as Record<str
     border-radius: var(--r-pill);
     font-size: var(--t-small);
     color: var(--c-ivory-dim);
+  }
+  .pj-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
   .pj-stack {
     color: var(--c-ash);

@@ -9,7 +9,7 @@ import type { ImageMetadata } from 'astro';
 import type { L } from '@/i18n/t';
 import fechaFiscal from '@/assets/work/fecha-fiscal.webp';
 import dnotas from '@/assets/work/dnotas.webp';
-import controleAgro from '@/assets/work/controle-agro.webp';
+import controleAgroMobile from '@/assets/work/controle-agro-mobile.webp';
 
 export type Project = {
   slug: string;
@@ -32,6 +32,30 @@ export type Project = {
   link?: { label: string; href: string };
   /** Pendências de revisão — não aparecem no site. */
   review?: string;
+
+  /* --- Estudo de caso (/projects/[slug]) -----------------------------------
+   * Só aparece o que estiver preenchido: seção vazia some da página.
+   * Nada de métricas, clientes ou faturamento sem confirmação do William. */
+  /** Empresa ou marca dona do produto. */
+  company?: string;
+  /** Tipo de produto (web, mobile, API…). */
+  category?: L;
+  /** Situação atual (no ar, em desenvolvimento…). */
+  status?: L;
+  /** 02 — The Problem */
+  problem?: L;
+  /** 03 — The Solution (se ausente, usa a descrição) */
+  solution?: L;
+  /** 04 — Development: como foi construído */
+  development?: L;
+  /** Integrações com outros sistemas/serviços */
+  integrations?: L[];
+  /** Desafios técnicos */
+  challenges?: L[];
+  /** 06 — The Result: só com dados reais */
+  result?: L;
+  /** Aviso quando as telas usam dados de demonstração */
+  demoData?: boolean;
 };
 
 export const projects: Project[] = [
@@ -58,6 +82,16 @@ export const projects: Project[] = [
     imageAlt: 'Site do Fecha Fiscal em notebook e celular',
     link: { label: 'fechafiscal.com.br', href: 'https://fechafiscal.com.br/' },
     review: 'Informar tecnologias e o seu papel (o site diz que o produto é operado por outra empresa).',
+    category: { pt: 'Aplicação web — automação fiscal', en: 'Web application — tax automation' },
+    problem: {
+      pt: 'No escritório de contabilidade, buscar as notas de entrada de cada CNPJ na SEFAZ e classificá-las para importar no Domínio é trabalho manual — repetido todo mês, cliente por cliente.',
+      en: 'At an accounting firm, pulling each company’s incoming invoices from SEFAZ and classifying them for Domínio is manual work — repeated every month, client by client.',
+    },
+    integrations: [
+      { pt: 'SEFAZ (manifestação do destinatário)', en: 'SEFAZ (recipient acknowledgement)' },
+      { pt: 'Certificado digital de cada CNPJ', en: 'Each company’s digital certificate' },
+      { pt: 'Domínio Sistemas (TXT no leiaute de importação)', en: 'Domínio Sistemas (import-layout TXT)' },
+    ],
   },
   {
     slug: 'dnotas',
@@ -83,6 +117,22 @@ export const projects: Project[] = [
     image: dnotas,
     imageAlt: 'Plataforma Dnotas em notebook e celular',
     link: { label: 'market.dnotas.com.br', href: 'https://market.dnotas.com.br/' },
+    company: 'Dnotas',
+    category: { pt: 'Plataforma web — NF-e e integrações', en: 'Web platform — invoicing & integrations' },
+    problem: {
+      pt: 'Quem vende em vários marketplaces precisa emitir uma NF-e por pedido, baixar o estoque e gerar a etiqueta de envio — à mão, pedido a pedido, em cada canal.',
+      en: 'Selling on several marketplaces means issuing one invoice per order, updating stock and creating the shipping label — by hand, order by order, on every channel.',
+    },
+    integrations: [
+      { pt: 'APIs oficiais de 7+ marketplaces (Shopee, Mercado Livre, TikTok Shop…)', en: 'Official APIs of 7+ marketplaces (Shopee, Mercado Livre, TikTok Shop…)' },
+      { pt: 'SEFAZ — emissão, cancelamento e carta de correção', en: 'SEFAZ — issuing, cancellation and correction letters' },
+      { pt: 'Assinatura com certificado A1', en: 'A1 certificate signing' },
+      { pt: 'Etiquetas de envio dos marketplaces', en: 'Marketplace shipping labels' },
+    ],
+    challenges: [
+      { pt: 'Base de dados isolada por cliente', en: 'Isolated database per client' },
+      { pt: 'Fluxo automático do pedido aprovado até a nota autorizada', en: 'Automatic flow from approved order to authorized invoice' },
+    ],
   },
   {
     slug: 'controle-agro',
@@ -94,19 +144,38 @@ export const projects: Project[] = [
       en: 'Herd, weighing, vaccination, breeding and finances in a single app.',
     },
     description: {
-      pt: 'O Controle Agro é um aplicativo e painel web para o dia a dia da fazenda: cadastro de animais, lotes, pesagens, vacinas e manejos, taxa de prenhez, financeiro e alertas. Funciona no computador e no celular.',
-      en: 'Controle Agro is an app and web dashboard for everyday farm work: animal records, lots, weighing, vaccines and handling, pregnancy rate, finances and alerts. Works on desktop and mobile.',
+      pt: 'O Controle Agro é um aplicativo para Android e iOS feito para o dia a dia da fazenda: animais, lotes e pastos, pesagens, vacinas e tratamentos, reprodução, financeiro, estoque de insumos e alertas. Funciona sem internet e sincroniza na nuvem com toda a equipe.',
+      en: 'Controle Agro is an Android and iOS app for everyday farm work: animals, lots and pastures, weighing, vaccines and treatments, breeding, finances, supply stock and alerts. Works offline and syncs to the cloud with the whole team.',
     },
     features: [
       { pt: 'Pesagem e vacinação', en: 'Weighing & vaccination' },
       { pt: 'Reprodução', en: 'Breeding' },
       { pt: 'Financeiro', en: 'Finances' },
-      { pt: 'Web + celular', en: 'Web + mobile' },
+      { pt: 'Funciona offline', en: 'Works offline' },
+      { pt: 'Android e iOS', en: 'Android & iOS' },
     ],
-    stack: [],
-    image: controleAgro,
-    imageAlt: 'Painel e aplicativo do Controle Agro em notebook e celular',
-    review: 'Ainda sem site. Informar tecnologias quando quiser.',
+    stack: ['Flutter', 'Firebase', 'Hive'],
+    image: controleAgroMobile,
+    imageAlt: 'Tela inicial do aplicativo Controle Agro num celular, com dados de demonstração',
+    review: 'Ainda sem site. Confirmar status (publicado nas lojas?) e seu papel no projeto.',
+    category: { pt: 'Aplicativo mobile — Android e iOS', en: 'Mobile app — Android & iOS' },
+    problem: {
+      pt: 'Na fazenda, o controle do rebanho costuma ficar no caderno ou na planilha — difícil de manter em dia no campo e de dividir com a equipe.',
+      en: 'On the farm, herd records usually live in a notebook or a spreadsheet — hard to keep up to date in the field and to share with the team.',
+    },
+    development: {
+      pt: 'App em Flutter com Firebase. Funciona offline primeiro (dados locais com Hive) e sincroniza quando há sinal. Acesso da equipe com permissões por papel: dono, gerente, funcionário e visualizador.',
+      en: 'Flutter app on Firebase. Offline-first (local data with Hive), syncing when there is signal. Team access with role permissions: owner, manager, staff and viewer.',
+    },
+    integrations: [
+      { pt: 'Firebase (login, nuvem e arquivos)', en: 'Firebase (auth, cloud data and files)' },
+      { pt: 'Exportação em CSV e PDF', en: 'CSV and PDF export' },
+    ],
+    challenges: [
+      { pt: 'Uso no campo, sem internet', en: 'Field use with no connection' },
+      { pt: 'Vários usuários na mesma fazenda', en: 'Several users on the same farm' },
+    ],
+    demoData: true,
   },
 ];
 

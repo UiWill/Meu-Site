@@ -125,6 +125,20 @@ essa classe se o script falhar). O marquee só anima quando visível. O grão é
   enquanto o ponteiro/foco estiver nele (`src/scripts/imp.ts`). O mesmo arquivo tem o easter egg ("imp").
 - Folhas originais e scripts de tratamento (tirar fundo, recortar, contorno) em `assets-src/imp/`.
 
+## Estudos de caso, Archive e compartilhamento
+
+- **Estudo de caso**: `src/pages/projects/[slug].astro` gera uma página por projeto de `src/data/projects.ts`.
+  Campos opcionais: `company`, `category`, `status`, `problem`, `solution`, `development`, `integrations`,
+  `challenges`, `result`, `demoData` (mostra "Telas com dados ilustrativos"). Seção vazia não aparece.
+- **Archive**: cada entrada tem `kind` (categorias em `archiveKinds`); o índice "Contents" no topo é montado
+  sozinho. `films` (curtas: título, status, pôster, sinopse, trailer, créditos) e `devlog` (diário) só aparecem
+  quando preenchidos.
+- **Imagens de compartilhamento**: `npm run brand` gera `public/og.png` (Home) e `public/og/*.png`; cada página
+  escolhe a sua com `<BaseLayout image="/og/editorial.png">`.
+- **Progresso de leitura**: `<BaseLayout progress>` liga a linha vinho no topo (Editorial e estudos de caso).
+- **Marquee**: botão de pausa, pausa com o mouse em cima e para com "reduzir movimento".
+- **Visualizador de fotos**: setas, teclado, ESC, contador e swipe no celular.
+
 ## Idiomas (botão PT/EN)
 
 O HTML sai em português. O botão **PT / EN** do cabeçalho troca, no navegador, só os textos
@@ -200,3 +214,16 @@ variável `SITE_URL=https://wmnoir.com.br`.
 No mobile da Home, o LCP (~3 s simulado) inclui a abertura editorial da primeira visita.
 Sem estouro horizontal em 375 px; com `prefers-reduced-motion` o conteúdo aparece na hora e o
 vídeo não toca sozinho (fica o pôster, com botão Play).
+
+
+### Medição de 30/11/2026 (Lighthouse, celular simulado, build de produção)
+
+| Página | Desempenho | Acessib. | Boas práticas | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| / | 100 | 100 | 100 | 100 | 0,91 s | 0 |
+| /editorial | 100 | 100 | 100 | 100 | 1,27 s | 0 |
+| /projects | 95 | 100 | 100 | 100 | 2,95 s | 0 |
+| /projects/controle-agro | 97 | 100 | 100 | 100 | 2,57 s | 0 |
+| /archive | 97 | 100 | 100 | 100 | 2,64 s | 0 |
+
+O LCP acima de 2,5 s em Projects/Archive vem da animação de entrada do título/texto, que espera o JavaScript na simulação de celular lento (4G lento + CPU 4x). CLS 0 em todas.

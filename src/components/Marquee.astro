@@ -1,5 +1,9 @@
 ---
-/** Faixa contínua de texto. Só anima quando visível (IntersectionObserver em scripts/main.ts). */
+/**
+ * Faixa contínua de texto. Só anima quando visível (IntersectionObserver em scripts/main.ts).
+ * Tem botão de pausa (WCAG 2.2.2), pausa com o mouse em cima e para de vez com
+ * "reduzir movimento". A repetição é contínua: duas metades idênticas, deslocadas em -50%.
+ */
 interface Props {
   items: string[];
   tone?: 'wine' | 'ivory' | 'outline';
@@ -9,8 +13,8 @@ const { items, tone = 'wine', speed = 38 } = Astro.props;
 const row = [...items, ...items];
 ---
 
-<div class:list={['marquee', `marquee--${tone}`]} style={`--speed:${speed}s`} aria-hidden="true">
-  <div class="marquee-track">
+<div class:list={['marquee', `marquee--${tone}`]} style={`--speed:${speed}s`} data-marquee>
+  <div class="marquee-track" aria-hidden="true">
     {
       [0, 1].map(() => (
         <div class="marquee-group">
@@ -24,10 +28,15 @@ const row = [...items, ...items];
       ))
     }
   </div>
+  <p class="sr-only">{items.join('. ')}.</p>
+  <button type="button" class="marquee-toggle" aria-pressed="false" data-marquee-toggle>
+    <span class="marquee-icon" aria-hidden="true"></span><span class="sr-only">Pausar ou retomar a faixa animada</span>
+  </button>
 </div>
 
 <style>
   .marquee {
+    position: relative;
     overflow: hidden;
     padding-block: clamp(0.8rem, 1.6vw, 1.4rem);
     border-block: 1px solid var(--c-line);
@@ -42,9 +51,19 @@ const row = [...items, ...items];
     width: max-content;
     animation: marquee var(--speed) linear infinite;
     animation-play-state: paused;
+    will-change: transform;
   }
   .marquee.is-running .marquee-track {
     animation-play-state: running;
+  }
+  /* pausa: botão ou mouse em cima (só onde existe hover de verdade) */
+  .marquee.is-paused .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
   }
   .marquee-group {
     display: flex;
@@ -76,6 +95,37 @@ const row = [...items, ...items];
     color: var(--c-wine);
     -webkit-text-stroke: 0;
   }
+  .marquee-toggle {
+    position: absolute;
+    top: 50%;
+    right: clamp(0.5rem, 2vw, 1.25rem);
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: var(--c-ivory);
+    backdrop-filter: blur(6px);
+    transition: background-color var(--d-fast) ease;
+  }
+  .marquee-toggle:hover {
+    background: var(--c-black);
+  }
+  .marquee-icon {
+    width: 8px;
+    height: 10px;
+    border-inline: 2px solid currentColor;
+  }
+  .marquee-toggle[aria-pressed='true'] .marquee-icon {
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border: 0;
+    border-left: 9px solid currentColor;
+    border-block: 6px solid transparent;
+  }
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -84,6 +134,9 @@ const row = [...items, ...items];
   @media (prefers-reduced-motion: reduce) {
     .marquee-track {
       animation: none;
+    }
+    .marquee-toggle {
+      display: none;
     }
   }
 </style>

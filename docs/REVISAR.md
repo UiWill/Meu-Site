@@ -81,6 +81,30 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (está no
 - [ ] **Higgsfield**: sobrou 1 crédito no plano gratuito. A sua folha do gato tem resolução menor que a do
       Higgsfield (ampliei 1,55× localmente); com mais créditos dá para fazer um upscale 4K dela (custa 2).
 
+## 1d. Fase 02 — segunda leva (30/11)
+
+- [ ] **Controle Agro corrigido**: o site dizia "aplicativo e painel web… funciona no computador". Pelo
+      MAPA_COMPLETO_DO_APP.md ele é **app mobile (Android e iOS, Flutter + Firebase, offline com Hive)**. Texto,
+      etiquetas e tecnologias corrigidos, e a imagem agora mostra **só o celular** (recortei da sua imagem; o
+      notebook com painel foi tirado porque essa versão não existe). Se tiver um mockup oficial só de celular, troco.
+- [ ] **Capa dos Projects (Home e imagem de compartilhamento)**: ainda mostra um notebook com o Controle Agro.
+      É a capa que você escolheu — me diga se quer manter ou se faço uma versão com o Agro só no celular.
+- [ ] **Estudos de caso** (`/projects/fecha-fiscal`, `/projects/dnotas`, `/projects/controle-agro`): seções
+      01 Overview · 02 The Problem · 03 The Solution · 04 Development · 05 Technology Stack · 06 The Result.
+      Só aparece o que está preenchido em `src/data/projects.ts`. **Campos para você preencher**:
+  - Fecha Fiscal: `role` (seu papel), `stack`, `company` (o site diz que é operado por outra empresa), `status`, `result`.
+  - Dnotas: `status`, `development` (como foi construído), `result`.
+  - Controle Agro: `role`, `status` (está nas lojas?), `result`.
+  - "The Problem" de cada um foi escrito a partir do que o produto resolve (site oficial / mapa do app) — revise.
+  - Resultados (clientes, notas emitidas, etc.) **não foram inventados**: a seção 06 só aparece quando você preencher.
+- [ ] **Archive**: agora tem um índice por categoria (Game Development, Short Films, Art Direction, Illustration,
+      Experiments, Brand Identity). "Memento" (a caveira) ficou em **Experiments** — confirme.
+- [ ] **Curtas e diário do Hollow Crown**: estrutura pronta (`films` e `devlog` em `src/data/archive.ts`); nada
+      aparece até existir conteúdo real (pôster, sinopse, trailer, créditos / entradas do diário).
+- [ ] **Imagens de compartilhamento** por página (Editorial, Projects, Archive, About) em `public/og/` — geradas com
+      `npm run brand`. Usei suas fotos sem alterar (só recorte): Editorial = luz vermelha na poltrona, About = aquário.
+- [ ] **Abertura da Home**: mantida no tempo atual, como você pediu.
+
 ## 2. Dados profissionais (`src/data/profile.ts`)
 
 - [ ] "Aberto a oportunidades e projetos" (selo no topo do /dev) — confirmar se é verdade hoje.
