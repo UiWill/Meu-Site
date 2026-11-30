@@ -65,9 +65,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </div>
                 )}
               </div>
+              <p class="pj-tag meta">
+                <span>{pad(i + 1)}</span>
+                <span>{p.name}</span>
+              </p>
               <div class="pj-row">
-                <span class="meta">{pad(i + 1)}</span>
-                <h2 class="pj-name display">{p.name}</h2>
+                <T t={p.title} as="h2" class="pj-name display" />
                 <span class="pj-arrow" aria-hidden="true">↗</span>
               </div>
               <T t={p.concept} as="p" class="pj-concept" />
@@ -217,9 +220,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pj-link:hover .pj-media :global(img) {
     transform: scale(1.04);
   }
+  .pj-tag {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.3rem;
+  }
   .pj-row {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
     gap: 0.9rem;
     align-items: baseline;
   }

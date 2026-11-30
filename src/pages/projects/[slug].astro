@@ -29,10 +29,10 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     <header class="container project-head">
       <div class="project-meta" data-reveal="fade" data-immediate>
         <a class="meta link-u" href={url('/projects')}>← Projects</a>
-        <span class="meta">{code}</span>
+        <span class="meta">{code} — {project.name}</span>
         {project.statusLabel && <T t={project.statusLabel} class="eyebrow project-status" />}
       </div>
-      <h1 class="display project-title" data-reveal="chars" data-immediate data-delay="0.05">{project.name}</h1>
+      <T t={project.title} as="h1" class="display project-title" data-reveal="lines" data-immediate data-delay="0.05" />
       <T t={project.concept} as="p" class="project-kicker" data-reveal="up" data-immediate data-delay="0.3" />
     </header>
 
@@ -113,7 +113,7 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
     <nav class="container project-next" aria-label="Próximo projeto">
       <a href={url(`/projects/${next.slug}`)} data-cursor="Next">
         <span class="meta">Next project</span>
-        <span class="display project-next-title">{next.name} <span aria-hidden="true">→</span></span>
+        <span class="display project-next-title"><T t={next.title} /> <span aria-hidden="true">→</span></span>
       </a>
     </nav>
   </article>
@@ -134,7 +134,9 @@ const code = `PROJECT_${String(index + 1).padStart(3, '0')}`;
   }
   .project-title {
     margin-top: clamp(2rem, 6vw, 5rem);
-    font-size: var(--t-h1);
+    max-width: 14ch;
+    font-size: clamp(2.8rem, 1rem + 6vw, 7.5rem);
+    line-height: 0.95;
   }
   .project-kicker {
     margin-top: 1rem;

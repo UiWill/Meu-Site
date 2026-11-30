@@ -44,13 +44,6 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       </div>
     </div>
 
-    <div class="hero-caption" data-reveal="fade" data-immediate data-delay="0.9">
-      <span class="meta">{site.slogan}</span>
-      <a href="#index" class="hero-scroll" aria-label="Role para o índice">
-        <span class="hero-scroll-line" aria-hidden="true"></span>
-        <span aria-hidden="true">↓</span>
-      </a>
-    </div>
   </section>
 
   <!-- ====================== CAPÍTULOS ====================== -->
@@ -65,8 +58,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       title="Editorial"
       label={{ pt: 'Estilo & fotografia', en: 'Style & photography' }}
       text={{
-        pt: 'Estrada, couro, tatuagem e noite. Os lugares por onde eu ando e o estilo que eu monto, em foto e vídeo.',
-        en: 'Road, leather, ink and late nights. The places I ride through and the style I put together, on photo and film.',
+        pt: 'Ensaios fotográficos e filmes curtos com estilo próprio e direção de arte da WM NOIR.',
+        en: 'Photo essays and short films with a personal style and WM NOIR art direction.',
       }}
       cta={{ pt: 'Ver o Editorial', en: 'Enter the Editorial' }}
       href="/editorial"
@@ -89,8 +82,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       title="Projects"
       label={{ pt: 'Desenvolvimento de software', en: 'Software development' }}
       text={{
-        pt: 'Sistemas que eu construí: emissão e fechamento fiscal, gestão de documentos, atendimento no WhatsApp e gestão de fazenda.',
-        en: "Systems I've built: tax invoicing and closing, document management, WhatsApp customer service and farm management.",
+        pt: 'Meu trabalho como desenvolvedor: sistemas que automatizam a rotina de empresas — do fiscal ao atendimento, do servidor ao celular.',
+        en: 'My work as a developer: systems that automate how companies run — from tax to customer service, from server to phone.',
       }}
       cta={{ pt: 'Ver os projetos', en: 'See the projects' }}
       href="/projects"
@@ -108,8 +101,8 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
       title="Archive"
       label={{ pt: 'Projetos independentes', en: 'Independent work' }}
       text={{
-        pt: 'O que é só meu: o Hollow Crown, a marca WM NOIR, desenhos e experimentos.',
-        en: "What's mine alone: Hollow Crown, the WM NOIR brand, drawings and experiments.",
+        pt: 'Projetos sem cliente e sem briefing: um jogo em desenvolvimento, a identidade desta marca e experimentos de arte.',
+        en: 'Work with no client and no brief: a game in development, this brand’s identity and art experiments.',
       }}
       cta={{ pt: 'Abrir o Archive', en: 'Open the Archive' }}
       href="/archive"
@@ -136,7 +129,7 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
           <span data-reveal="lines">Leather, Ink</span>{' '}
           <span class="italic" data-reveal="lines" data-delay="0.12">&amp; Code.</span>
         </h2>
-        <T t={{ pt: 'Motores, tatuagens e sistemas — um mundo independente.', en: 'Engines, tattoos and systems — one independent world.' }} as="p" class="philosophy-text" data-reveal="up" />
+        <T t={{ pt: 'Um portfólio que não cabe numa categoria só.', en: "A portfolio that won't fit a single category." }} as="p" class="philosophy-text" data-reveal="up" />
         <a href={url('/about')} class="btn philosophy-btn" data-reveal="up" data-delay="0.1">
           <T t={{ pt: 'Sobre o William', en: 'About William' }} /> <span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -193,41 +186,6 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
   .hero-line--italic {
     font-style: italic;
     margin-top: -0.02em;
-  }
-  .hero-caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--c-line);
-  }
-  .hero-scroll {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    font-size: 0.9rem;
-  }
-  .hero-scroll-line {
-    position: relative;
-    width: 3.5rem;
-    height: 1px;
-    background: var(--c-line-strong);
-    overflow: hidden;
-  }
-  .hero-scroll-line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--c-ivory);
-    transform: translateX(-100%);
-    animation: scroll-hint 2.6s var(--ease-in-out) 3;
-  }
-  @keyframes scroll-hint {
-    60%,
-    100% {
-      transform: translateX(100%);
-    }
   }
   .hero-tagline {
     padding-top: clamp(1.25rem, 2.5vw, 2rem);
