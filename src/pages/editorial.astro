@@ -96,7 +96,7 @@ const prepared = essays.map((essay) => {
                   );
                 case 'center':
                   return (
-                    <ImageReveal class="b-center" src={block.plate.src} alt={block.plate.alt} caption={block.plate.caption} focus={block.plate.focus} ratio="4 / 5" sizes="(min-width: 900px) 48vw, 94vw" parallax={0.08} lightbox={lb(block.plate)} />
+                    <ImageReveal class="b-center" src={block.plate.src} alt={block.plate.alt} caption={block.plate.caption} focus={block.plate.focus} ratio="4 / 5" sizes="(min-width: 900px) 48vw, 94vw" parallax={block.still ? undefined : 0.08} lightbox={lb(block.plate)} />
                   );
                 case 'pair':
                   return (

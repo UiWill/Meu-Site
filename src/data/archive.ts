@@ -86,7 +86,7 @@ export const archive: ArchiveEntry[] = [
     kind: 'illustration',
     number: '004',
     title: 'The Imp.',
-    note: { pt: 'O mascote da casa. Aparece onde menos se espera.', en: 'The house mascot. Shows up where you least expect him.' },
+    note: { pt: 'O mascote da casa. Aparece onde menos se espera — até nas fotos do Editorial.', en: 'The house mascot. Shows up where you least expect him — even in the Editorial photos.' },
     date: '2026',
     group: 'archive',
     visual: 'imp',

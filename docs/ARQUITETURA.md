@@ -124,6 +124,7 @@ essa classe se o script falhar). O marquee só anima quando visível. O grão é
 - Deixas: um elemento com `data-imp-cue="point"` dentro de `[data-imp-scope]` faz o Imp dali apontar
   enquanto o ponteiro/foco estiver nele (`src/scripts/imp.ts`). O mesmo arquivo tem o easter egg ("imp").
 - Folhas originais e scripts de tratamento (tirar fundo, recortar, contorno) em `assets-src/imp/`.
+- **Fotos com o Imp**: `assets-src/imp/scripts/compose.mjs` coloca uma pose sem contorno (`assets-src/imp/limpas/`) dentro de uma foto, com sombra, luz de contorno e tom da cena. Cada cena é uma linha (foto, pose, posição dos pés, altura). Saída em `src/assets/photos/imp/`; a série fica em `src/data/editorial.ts` (`strange-company`).
 
 ## Estudos de caso, Archive e compartilhamento
 

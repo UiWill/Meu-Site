@@ -105,6 +105,13 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (está no
       `npm run brand`. Usei suas fotos sem alterar (só recorte): Editorial = luz vermelha na poltrona, About = aquário.
 - [ ] **Abertura da Home**: mantida no tempo atual, como você pediu.
 
+## 1e. Fotos com o Imp (30/11)
+
+- [ ] Série nova no Editorial: **Series 003 — "Strange Company."** (6 fotos suas com o gato: fotografando você na moto, apontando na sinuca, com pipoca na luz vermelha, levando susto no aquário, acenando no muro e de guarda com o tridente na tempestade).
+- [ ] Você não foi alterado: o gato, a sombra dele e uma luz de contorno são colocados por cima. As fotos originais continuam iguais nas outras séries, na capa e no About.
+- [ ] Título "Strange Company.", frase "Nine lives, no rules." e subtítulo "Fotografia e desenho animado na mesma página." — revise.
+- [ ] Para mudar posição/tamanho do gato em uma foto: editar a cena em `assets-src/imp/scripts/compose.mjs` e rodar `node assets-src/imp/scripts/compose.mjs`.
+
 ## 2. Dados profissionais (`src/data/profile.ts`)
 
 - [ ] "Aberto a oportunidades e projetos" (selo no topo do /dev) — confirmar se é verdade hoje.
