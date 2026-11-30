@@ -11,6 +11,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import Chapter from '@/components/Chapter.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import T from '@/components/T.astro';
+import Gloss from '@/components/Gloss.astro';
 import Marquee from '@/components/Marquee.astro';
 import Imp from '@/components/art/Imp.astro';
 import Crown from '@/components/art/Crown.astro';
@@ -129,6 +130,7 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
           <span data-reveal="lines">Leather, Ink</span>{' '}
           <span class="italic" data-reveal="lines" data-delay="0.12">&amp; Code.</span>
         </h2>
+        <Gloss pt="Couro, tatuagem e código." class="philosophy-gloss" />
         <T t={{ pt: 'Um portfólio que não cabe numa categoria só.', en: "A portfolio that won't fit a single category." }} as="p" class="philosophy-text" data-reveal="up" />
         <a href={url('/about')} class="btn philosophy-btn" data-reveal="up" data-delay="0.1">
           <T t={{ pt: 'Sobre o William', en: 'About William' }} /> <span class="arrow" aria-hidden="true">↗</span>
@@ -273,6 +275,10 @@ const filmPoster = await getImage({ src: heroVideo.poster, format: 'webp', width
     display: grid;
     font-size: clamp(3rem, 11vw, 11rem);
     line-height: 0.95;
+  }
+  .philosophy-card :global(.philosophy-gloss) {
+    margin-top: -0.75rem;
+    color: rgb(222 213 197 / 0.75);
   }
   .philosophy-text {
     font-size: var(--t-small);

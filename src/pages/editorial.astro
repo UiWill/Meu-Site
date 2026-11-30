@@ -12,6 +12,7 @@ import VideoPlate from '@/components/VideoPlate.astro';
 import { Image } from 'astro:assets';
 import { heroVideo, mood } from '@/data/photos';
 import T from '@/components/T.astro';
+import Gloss from '@/components/Gloss.astro';
 import { essays, platesOf, roll, type Plate } from '@/data/editorial';
 import type { ImageMetadata } from 'astro';
 
@@ -46,7 +47,10 @@ const prepared = essays.map((essay) => {
     </div>
     <div class="roll-text">
       <p class="meta" data-reveal="fade">Roll 001 — Contact sheet</p>
-      <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one keeper.</span></h2>
+      <div>
+        <h2 class="display roll-title" id="roll-title" data-reveal="lines">Twelve frames, <span class="italic">one keeper.</span></h2>
+        <Gloss pt="Doze quadros, um escolhido." />
+      </div>
       <ol class="roll-index" role="list" data-stagger>
         {
           essays.map((e) => (

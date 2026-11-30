@@ -1,0 +1,31 @@
+---
+/**
+ * Tradução miúda sob uma frase de marca em inglês.
+ * A frase grande continua em inglês (identidade); com PT marcado aparece esta
+ * legenda pequena em português logo abaixo. Com EN marcado, ela some.
+ */
+interface Props {
+  pt: string;
+  class?: string;
+}
+const { pt, class: className = '' } = Astro.props;
+---
+
+<p class:list={['gloss', className]} lang="pt-BR" data-gloss set:text={pt} />
+
+<style>
+  .gloss {
+    margin-top: 0.6rem;
+    max-width: 52ch;
+    font-family: var(--f-sans);
+    font-size: var(--t-small);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--c-ash);
+  }
+  :global(html[data-lang='en']) .gloss {
+    display: none;
+  }
+</style>

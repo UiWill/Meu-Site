@@ -7,6 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ImageReveal from '@/components/ImageReveal.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import T from '@/components/T.astro';
+import Gloss from '@/components/Gloss.astro';
 import { photos } from '@/data/photos';
 import { url } from '@/lib/url';
 import type { L } from '@/i18n/t';
@@ -31,6 +32,7 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
       <p data-reveal="lines" data-immediate data-delay="0.1">
         I exist somewhere between technology and art. <span class="italic">Between structure and chaos.</span>
       </p>
+      <Gloss pt="Eu existo em algum lugar entre a tecnologia e a arte. Entre a estrutura e o caos." />
     </blockquote>
   </header>
 
@@ -90,6 +92,7 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
     <h2 class="display philo-title" id="philo-title" data-reveal="lines">
       WM NOIR is the independent expression of everything I create, explore and refuse to be limited by.
     </h2>
+    <Gloss pt="A WM NOIR é a expressão independente de tudo o que eu crio, exploro e não deixo que me limite." class="philo-gloss" />
     <div class="philo-actions" data-reveal="up">
       <a class="btn btn--wine" href={url('/contact')}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
       <a class="btn" href={url('/projects')}>Projects <span class="arrow" aria-hidden="true">→</span></a>
@@ -168,6 +171,9 @@ const sides: { n: string; title: string; text: L; href: string }[] = [
     position: absolute;
     top: 1.25rem;
     right: 0;
+  }
+  .about-philo :global(.philo-gloss) {
+    margin-top: -1.4rem;
   }
   .about-philo {
     display: grid;

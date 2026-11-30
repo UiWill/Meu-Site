@@ -66,11 +66,12 @@ export const projects: Project[] = [
       en: 'Every approved order on Shopee, Mercado Livre or TikTok Shop becomes a SEFAZ-authorized invoice — no typing.',
     },
     description: {
-      pt: 'Conecta mais de 7 marketplaces por API oficial. O pedido aprovado gera a NF-e, assina com o certificado A1, transmite à SEFAZ e baixa o estoque. O cliente acompanha tudo num portal: notas, XML e DANFE, cancelamento, carta de correção e estoque contábil — com base de dados isolada por cliente.',
-      en: 'Connects 7+ marketplaces through their official APIs. An approved order generates the invoice, signs it with the A1 certificate, sends it to SEFAZ and updates stock. Clients follow everything in a portal: invoices, XML and DANFE, cancellations, corrections and stock — with an isolated database per client.',
+      pt: 'Conecta mais de 7 marketplaces por API oficial. O pedido aprovado gera a NF-e, assina com o certificado A1, transmite à SEFAZ, baixa o estoque e gera a etiqueta de envio, que já é enviada para o pedido. O cliente acompanha tudo num portal: notas, XML e DANFE, etiquetas, cancelamento, carta de correção e estoque contábil — com base de dados isolada por cliente.',
+      en: 'Connects 7+ marketplaces through their official APIs. An approved order generates the invoice, signs it with the A1 certificate, sends it to SEFAZ, updates stock and creates the shipping label, which is sent straight to the order. Clients follow everything in a portal: invoices, XML and DANFE, labels, cancellations, corrections and stock — with an isolated database per client.',
     },
     features: [
       { pt: '7+ marketplaces', en: '7+ marketplaces' },
+      { pt: 'Etiquetas de envio', en: 'Shipping labels' },
       { pt: 'Estoque contábil integrado', en: 'Built-in stock control' },
       { pt: 'Portal do cliente', en: 'Client portal' },
       { pt: 'Multiempresa', en: 'Multi-company' },
