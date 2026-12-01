@@ -17,13 +17,15 @@ const OUT = 'src/assets/photos/imp/';
  * air: no ar (sem sombra; x,y passam a ser o centro). flip: espelha a pose.
  * tint/tintAmt: puxa as cores para a luz da cena. light: multiplica o brilho.
  * rim/rimAmt: luz de contorno. shadow: opacidade da sombra no chão.
+ * off: cena guardada, não gerada (o William pediu o gato só onde há espaço e combina).
+ *      Para gerar mesmo assim: node assets-src/imp/scripts/compose.mjs <nome>
  */
 const scenes = [
-  { name: 'moto-night-camera', photo: 'moto-night', pose: 'camera', x: 0.74, y: 0.85, h: 0.25, tint: '#9fb0c8', tintAmt: 0.12, light: 0.95, rim: '#dfe6f0', rimAmt: 0.55, shadow: 0.7 },
-  { name: 'pool-night-point', photo: 'pool-night', pose: 'point', x: 0.3, y: 0.775, h: 0.2, tint: '#ffd9a8', tintAmt: 0.14, light: 1, rim: '#ffd59a', rimAmt: 0.5, shadow: 0.55 },
-  { name: 'stone-wall-wave', photo: 'stone-wall', pose: 'wave', x: 0.885, y: 0.87, h: 0.22, tint: '#c9ced4', tintAmt: 0.1, light: 1, rim: '#ffffff', rimAmt: 0.18, shadow: 0.45 },
+  { name: 'moto-night-camera', photo: 'moto-night', pose: 'camera', x: 0.74, y: 0.84, h: 0.23, tint: '#9fb0c8', tintAmt: 0.12, light: 0.95, rim: '#dfe6f0', rimAmt: 0.55, shadow: 0.7 },
+  { off: true, name: 'pool-night-point', photo: 'pool-night', pose: 'point', x: 0.3, y: 0.775, h: 0.2, tint: '#ffd9a8', tintAmt: 0.14, light: 1, rim: '#ffd59a', rimAmt: 0.5, shadow: 0.55 },
+  { off: true, name: 'stone-wall-wave', photo: 'stone-wall', pose: 'wave', x: 0.885, y: 0.87, h: 0.22, tint: '#c9ced4', tintAmt: 0.1, light: 1, rim: '#ffffff', rimAmt: 0.18, shadow: 0.45 },
   { name: 'red-spotlight-popcorn', photo: 'red-spotlight', pose: 'popcorn', x: 0.77, y: 0.955, h: 0.24, tint: '#ff6a5a', tintAmt: 0.18, light: 0.92, rim: '#ff6b55', rimAmt: 0.55, shadow: 0.6 },
-  { name: 'aquarium-startled', photo: 'aquarium', pose: 'startled', x: 0.2, y: 0.5, h: 0.27, air: true, tint: '#3b6dff', tintAmt: 0.32, light: 1, rim: '#9cc2ff', rimAmt: 0.6, shadow: 0 },
+  { off: true, name: 'aquarium-startled', photo: 'aquarium', pose: 'startled', x: 0.2, y: 0.5, h: 0.27, air: true, tint: '#3b6dff', tintAmt: 0.32, light: 1, rim: '#9cc2ff', rimAmt: 0.6, shadow: 0 },
   { name: 'moto-storm-hero', photo: 'moto-storm', pose: 'hero', x: 0.23, y: 0.955, h: 0.27, tint: '#aeb4b8', tintAmt: 0.16, light: 0.88, rim: '#d9dde0', rimAmt: 0.35, shadow: 0.55 },
 ];
 
@@ -91,4 +93,4 @@ async function compose(sc) {
 }
 
 const only = process.argv[2];
-for (const sc of scenes) if (!only || sc.name === only) await compose(sc);
+for (const sc of scenes) if (only ? sc.name === only : !sc.off) await compose(sc);

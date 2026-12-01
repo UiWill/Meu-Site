@@ -107,10 +107,12 @@ da caveira mostra a etiqueta de entrega). A selfie antiga saiu do site (está no
 
 ## 1e. Fotos com o Imp (30/11)
 
-- [ ] Série nova no Editorial: **Series 003 — "Strange Company."** (6 fotos suas com o gato: fotografando você na moto, apontando na sinuca, com pipoca na luz vermelha, levando susto no aquário, acenando no muro e de guarda com o tridente na tempestade).
-- [ ] Você não foi alterado: o gato, a sombra dele e uma luz de contorno são colocados por cima. As fotos originais continuam iguais nas outras séries, na capa e no About.
-- [ ] Título "Strange Company.", frase "Nine lives, no rules." e subtítulo "Fotografia e desenho animado na mesma página." — revise.
-- [ ] Para mudar posição/tamanho do gato em uma foto: editar a cena em `assets-src/imp/scripts/compose.mjs` e rodar `node assets-src/imp/scripts/compose.mjs`.
+- [ ] A pedido seu, o gato aparece **só em 3 fotos**, onde há espaço livre e combina com a cena, dentro das séries
+      que já existiam: After Hours — Plate I (fotografando você na moto à noite) e Plate III (pipoca na luz
+      vermelha); The Art of Being Undefined — Plate I (de guarda com o tridente na tempestade).
+- [ ] Você não foi alterado: o gato, a sombra e uma luz de contorno ficam por cima. A folha de contato, a capa e o
+      About continuam com as fotos originais.
+- [ ] As cenas do aquário, da sinuca e do muro ficaram guardadas (`off`) em `assets-src/imp/scripts/compose.mjs`.
 
 ## 2. Dados profissionais (`src/data/profile.ts`)
 

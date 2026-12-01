@@ -18,13 +18,11 @@
 import type { L } from '@/i18n/t';
 import type { ImageMetadata } from 'astro';
 import { photos, type Photo } from './photos';
-// Fotos com o Imp (montagem autorizada pelo William em 30/11/2026): o gato é colocado
-// por cima da foto original, sem alterar a pessoa. Gerador: assets-src/imp/scripts/compose.mjs
+// Fotos com o Imp (montagem autorizada pelo William em 30/11/2026): o gato aparece só
+// em algumas fotos, onde há espaço e combina — por cima da foto original, sem alterar a
+// pessoa. Gerador: assets-src/imp/scripts/compose.mjs
 import impMotoNight from '@/assets/photos/imp/moto-night-camera.webp';
-import impPool from '@/assets/photos/imp/pool-night-point.webp';
 import impSpotlight from '@/assets/photos/imp/red-spotlight-popcorn.webp';
-import impAquarium from '@/assets/photos/imp/aquarium-startled.webp';
-import impStoneWall from '@/assets/photos/imp/stone-wall-wave.webp';
 import impStorm from '@/assets/photos/imp/moto-storm-hero.webp';
 
 export type Plate = {
@@ -37,11 +35,8 @@ export type Plate = {
 const plate = (p: Photo, caption: string): Plate => ({ src: p.src, alt: p.alt, focus: p.focus, caption });
 
 const withImp = {
-  motoNight: { src: impMotoNight, alt: 'William deitado na moto à noite; no asfalto, o Imp, gato de desenho animado, fotografa a cena', focus: '50% 52%' },
-  pool: { src: impPool, alt: 'William na mesa de sinuca; o Imp, de pé na borda da mesa, aponta para ele', focus: '50% 55%' },
+  motoNight: { src: impMotoNight, alt: 'William deitado na moto à noite; no asfalto, o Imp, gato de desenho animado, fotografa a cena', focus: '50% 50%' },
   spotlight: { src: impSpotlight, alt: 'William largado na poltrona sob o feixe de luz; no chão, o Imp assiste com um balde de pipoca', focus: '45% 95%' },
-  aquarium: { src: impAquarium, alt: 'William diante do aquário de tubarões; ao lado dele, o Imp pula de susto', focus: '50% 40%' },
-  stoneWall: { src: impStoneWall, alt: 'William caminhando pela rua junto ao muro de pedra; o Imp acena para a câmera', focus: '55% 60%' },
   storm: { src: impStorm, alt: 'William sentado na moto sob o céu de tempestade; o Imp monta guarda com o tridente', focus: '40% 88%' },
 } satisfies Record<string, Photo>;
 
@@ -71,12 +66,16 @@ export const essays: Essay[] = [
     title: 'After Hours.',
     status: 'published',
     season: 'Vol. 01',
-    credits: [{ role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' }],
+    credits: [
+      { role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' },
+      { role: { pt: 'Personagem', en: 'Character' }, name: 'The Imp' },
+    ],
     blocks: [
-      { type: 'center', plate: plate(photos.motoNight, 'Plate I') },
+      // still: sem o zoom do parallax, para caber o William e o gato no recorte
+      { type: 'center', plate: plate(withImp.motoNight, 'Plate I'), still: true },
       {
         type: 'pair',
-        plates: [plate(photos.poolNight, 'Plate II'), plate(photos.redSpotlight, 'Plate III')],
+        plates: [plate(photos.poolNight, 'Plate II'), plate(withImp.spotlight, 'Plate III')],
       },
       {
         type: 'tall-text',
@@ -96,36 +95,20 @@ export const essays: Essay[] = [
     title: 'The Art of Being Undefined.',
     status: 'published',
     season: 'Vol. 01',
-    credits: [{ role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' }],
+    credits: [
+      { role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' },
+      { role: { pt: 'Personagem', en: 'Character' }, name: 'The Imp' },
+    ],
     blocks: [
       {
         type: 'pair',
-        plates: [plate(photos.motoStorm, 'Plate I'), plate(photos.stoneWall, 'Plate II')],
+        plates: [plate(withImp.storm, 'Plate I'), plate(photos.stoneWall, 'Plate II')],
       },
       { type: 'center', plate: plate(photos.aquarium, 'Plate III') },
       {
         type: 'trio',
         plates: [plate(photos.motoStanding, 'Plate IV'), plate(photos.farmDog, 'Plate V'), plate(photos.boat, 'Plate VI')],
       },
-    ],
-  },
-  {
-    slug: 'strange-company',
-    number: '003',
-    title: 'Strange Company.',
-    subtitle: { pt: 'Fotografia e desenho animado na mesma página.', en: 'Photography and cartoon on the same page.' },
-    status: 'published',
-    season: 'Vol. 01',
-    credits: [
-      { role: { pt: 'Modelo e direção', en: 'Model & direction' }, name: 'William Martins' },
-      { role: { pt: 'Personagem', en: 'Character' }, name: 'The Imp' },
-    ],
-    blocks: [
-      // a moto à noite vai num díptico (3:4, sem parallax) para não cortar ninguém
-      { type: 'pair', plates: [plate(withImp.motoNight, 'Plate I'), plate(withImp.pool, 'Plate II')] },
-      { type: 'tall-text', side: 'left', plate: plate(withImp.aquarium, 'Plate III'), title: 'Nine lives, no rules.' },
-      { type: 'pair', plates: [plate(withImp.spotlight, 'Plate IV'), plate(withImp.storm, 'Plate V')] },
-      { type: 'center', plate: plate(withImp.stoneWall, 'Plate VI'), still: true },
     ],
   },
 ];
