@@ -172,7 +172,7 @@ WM NOIR, não é linkada pelo site, fica fora do sitemap e com `noindex`.
 
 - **Link do grupo, frase e produtos:** `src/data/bruto.ts`.
 - **Fixar um produto:** foto em `src/assets/bruto/produtos/`, importar em `bruto.ts` e acrescentar em `products`
-  (`name`, `store`, `href`, `image`; `price` só se conferido; `affiliate: true` mostra o aviso de afiliado). Lista vazia =
+  (`name`, `store`, `href`, `image`; `description` = uma frase que vende, só com o que o anúncio comprova; `price` só se conferido; `affiliate: true` mostra o aviso de afiliado). Lista vazia =
   a área não aparece.
 - **Página:** `src/pages/bruto.astro`. **Ícone e imagem de compartilhamento:** `node scripts/build-bruto.mjs`.
 

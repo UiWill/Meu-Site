@@ -9,13 +9,16 @@
  * Com a lista vazia, a área de produtos não aparece.
  */
 import type { ImageMetadata } from 'astro';
+import sabonete from '@/assets/bruto/produtos/sabonete-deep-blue.webp';
 
 export type BrutoProduct = {
   name: string;
-  /** Loja onde está à venda (ex.: "Mercado Livre"). */
+  /** Para onde o link leva (ex.: "Ver no Mercado Livre"). */
   store: string;
   href: string;
   image: ImageMetadata;
+  /** Uma frase que vende (até ~90 caracteres). Só o que dá para comprovar no anúncio. */
+  description?: string;
   /** Só com preço conferido. Preço muda: se não for atualizar, deixe sem. */
   price?: string;
   /** Link de afiliado? Mostra o aviso no fim da lista. */
@@ -29,4 +32,15 @@ export const bruto = {
   group: 'https://chat.whatsapp.com/FsTjg7nvdVKCfFPID5DE7T?s=cl&p=i&iam=2',
 };
 
-export const products: BrutoProduct[] = [];
+export const products: BrutoProduct[] = [
+  {
+    // Fatos conferidos em 22/12/2026: anúncio (print do William) e properjack.com.br
+    // (carvão ativado, fragrância amadeirada, barra de 120 g, kit com 2).
+    name: 'Kit 2 sabonetes Deep Blue, da Proper Jack',
+    description: 'Larga o sabonete de florzinha. Esse tem carvão ativado e cheiro amadeirado.',
+    store: 'Ver no Mercado Livre',
+    href: 'https://meli.la/1oRv2NM',
+    image: sabonete,
+    affiliate: true,
+  },
+];

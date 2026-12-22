@@ -78,14 +78,15 @@ const hasAffiliate = products.some((p) => p.affiliate);
           {
             products.length > 0 ? (
               <section class="pins" aria-labelledby="pins-title">
-                <h2 id="pins-title">Produtos fixados</h2>
+                <h2 id="pins-title">{products.length > 1 ? 'Produtos fixados' : 'Produto fixado'}</h2>
                 <ul role="list">
                   {products.map((p) => (
                     <li>
                       <a class="card" href={p.href} target="_blank" rel={p.affiliate ? 'noopener sponsored' : 'noopener'}>
-                        <Image class="card-img" src={p.image} alt="" widths={[120, 240]} sizes="96px" quality={84} loading="lazy" />
+                        <Image class="card-img" src={p.image} alt="" widths={[120, 240, 320]} sizes="96px" quality={86} loading="lazy" />
                         <span class="card-text">
                           <span class="card-name">{p.name}</span>
+                          {p.description && <span class="card-desc">{p.description}</span>}
                           <span class="card-store">
                             {p.price && <strong>{p.price}</strong>} {p.store}
                           </span>
@@ -98,7 +99,7 @@ const hasAffiliate = products.some((p) => p.affiliate);
                   ))}
                 </ul>
                 <p class="fine">
-                  Preço e estoque são da loja e podem mudar.{hasAffiliate && ' Alguns links são de afiliado.'}
+                  Preço e estoque são da loja e podem mudar.{hasAffiliate && (products.length > 1 ? ' Alguns links são de afiliado.' : ' Link de afiliado.')}
                 </p>
               </section>
             ) : (
@@ -380,9 +381,17 @@ const hasAffiliate = products.some((p) => p.affiliate);
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
+  .card-desc {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
   .card-store {
     font-size: 1.05rem;
+    font-weight: 700;
     line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
   .card-store strong {
     margin-right: 0.35rem;
