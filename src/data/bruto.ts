@@ -40,7 +40,8 @@ export const products: BrutoProduct[] = [
     name: 'Parafusadeira e furadeira sem fio, da MyMotors',
     description: 'Para de pedir a do vizinho. Vem com 2 baterias e maleta, e já passou de 50 mil vendidas.',
     store: 'Ver no Mercado Livre',
-    href: 'https://www.mercadolivre.com.br/parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio/up/MLBU3584842699?pdp_filters=item_id%3AMLB4317803385',
+    href: 'https://meli.la/1DL1VMF',
     image: furadeira,
+    affiliate: true,
   },
 ];
