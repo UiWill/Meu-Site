@@ -9,7 +9,7 @@
  * Com a lista vazia, a área de produtos não aparece.
  */
 import type { ImageMetadata } from 'astro';
-import sabonete from '@/assets/bruto/produtos/sabonete-deep-blue.webp';
+import furadeira from '@/assets/bruto/produtos/furadeira-mymotors.webp';
 
 export type BrutoProduct = {
   name: string;
@@ -34,13 +34,13 @@ export const bruto = {
 
 export const products: BrutoProduct[] = [
   {
-    // Fatos conferidos em 22/12/2026: anúncio (print do William) e properjack.com.br
-    // (carvão ativado, fragrância amadeirada, barra de 120 g, kit com 2).
-    name: 'Kit 2 sabonetes Deep Blue, da Proper Jack',
-    description: 'Larga o sabonete de florzinha. Esse tem carvão ativado e cheiro amadeirado.',
+    // Conferido em 22/12/2026 pelo anúncio (print do William): 2 baterias, maleta com
+    // acessórios, +50 mil vendidos. O "48V" do nome ficou de fora de propósito: guias
+    // de compra dizem que não é a tensão real da bateria.
+    name: 'Parafusadeira e furadeira sem fio, da MyMotors',
+    description: 'Para de pedir a do vizinho. Vem com 2 baterias e maleta, e já passou de 50 mil vendidas.',
     store: 'Ver no Mercado Livre',
-    href: 'https://meli.la/1oRv2NM',
-    image: sabonete,
-    affiliate: true,
+    href: 'https://www.mercadolivre.com.br/parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio/up/MLBU3584842699?pdp_filters=item_id%3AMLB4317803385',
+    image: furadeira,
   },
 ];
