@@ -24,7 +24,7 @@ export type BrutoProduct = {
 
 export const bruto = {
   name: 'Clube do Bruto',
-  line: 'Promoção de ferramenta, cuidado pessoal e peça de carro e moto.',
+  line: 'Promoção de tudo que é coisa de homem.',
   motto: 'Se vira, rapaz.',
   group: 'https://chat.whatsapp.com/FsTjg7nvdVKCfFPID5DE7T?s=cl&p=i&iam=2',
 };
