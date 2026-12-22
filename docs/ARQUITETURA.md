@@ -165,6 +165,17 @@ A estrutura de dados está em `src/data/journal.ts` (volume, edição, data, cap
 projetos). Quando houver a primeira edição: criar `src/pages/journal/index.astro` e
 `src/pages/journal/[issue].astro`. A Home pode então receber a capa da edição atual.
 
+## Clube do Bruto — wmnoir.com.br/bruto (projeto separado)
+
+Página de links para a bio do Instagram do grupo de promoções. Usa só o domínio: não tem menu, fontes nem estilo da
+WM NOIR, não é linkada pelo site, fica fora do sitemap e com `noindex`.
+
+- **Link do grupo, frase e produtos:** `src/data/bruto.ts`.
+- **Fixar um produto:** foto em `src/assets/bruto/produtos/`, importar em `bruto.ts` e acrescentar em `products`
+  (`name`, `store`, `href`, `image`; `price` só se conferido; `affiliate: true` mostra o aviso de afiliado). Lista vazia =
+  a área não aparece.
+- **Página:** `src/pages/bruto.astro`. **Ícone e imagem de compartilhamento:** `node scripts/build-bruto.mjs`.
+
 ## Publicação — wmnoir.com.br no GitHub Pages
 
 Hospedagem: **GitHub Pages** do próprio repositório (grátis, HTTPS automático).

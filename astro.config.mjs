@@ -13,7 +13,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // /bruto é a página de links do Clube do Bruto (projeto separado): fora do sitemap da WM NOIR
+  integrations: [sitemap({ filter: (page) => !page.includes('/bruto') })],
   redirects: { '/dev': '/projects' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: { format: 'directory', inlineStylesheets: 'auto' },
